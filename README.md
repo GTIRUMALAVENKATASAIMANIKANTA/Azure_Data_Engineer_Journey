@@ -193,6 +193,63 @@ Advanced SQL, Azure deployment, and AI implementation remain in progress.
 **Status:** Day 4 local SQL practicals completed and verified.
 Advanced SQL and Azure AI implementation remain in progress.
 
+### Day 5 — SQL Subqueries and Data Validation
+
+**Environment:** Microsoft SQL Server 2025, Ubuntu 24.04, RetailOps360 database.
+
+**SQL Script:** [`sql/day05_subqueries.sql`](sql/day05_subqueries.sql)
+
+#### Topics Practiced
+
+- Scalar subqueries in SELECT and WHERE clauses
+- Above-average order analysis
+- Multi-row subqueries using IN and NOT IN
+- Duplicate values in subquery results
+- EXISTS and NOT EXISTS
+- SQL NULL handling and three-valued logic
+- Correlated subqueries
+- Customer-wise order counts
+- LEFT JOIN and GROUP BY comparisons
+- COUNT(*) versus COUNT(column)
+- SQL troubleshooting and result validation
+
+#### Verified Practical Results
+
+| Validation | Result |
+|---|---|
+| Total customers | 8 |
+| Total orders | 5 |
+| Customers with delivered orders | 3 |
+| Customers without orders | 4 |
+| NOT IN with simulated NULL | 0 rows |
+| NOT EXISTS with simulated NULL | 4 rows |
+| NULL-filtered NOT IN | 4 rows |
+| Correlated customer order count | 8 rows |
+| LEFT JOIN customer order count | 8 rows |
+
+#### SQL Troubleshooting
+
+- Investigated scalar subqueries returning multiple rows (SQL Server Msg 512).
+- Demonstrated the NULL-related NOT IN reporting problem.
+- Compared equivalent SQL approaches for business correctness.
+- Verified why COUNT(*) and COUNT(column) differ with LEFT JOIN.
+
+#### Production Engineering Lessons
+
+- SQL queries must implement verified business requirements.
+- Successful query execution does not guarantee correct business results.
+- NULL values require explicit data quality investigation.
+- Unmatched records must not inflate business metrics.
+- Query performance should be evaluated using execution plans and representative datasets.
+
+#### Validation
+
+The Day 5 SQL script was executed against the local RetailOps360 database using sqlcmd with error checking enabled.
+
+**Execution status:** Successful (exit code 0).
+
+**Scope:** Local SQL Server practical. Azure cloud and AI implementation remain planned.
+
 ## Flagship Project — RetailOps 360
 
 ### Production-Style Azure Data Reliability and Revenue Analytics Platform

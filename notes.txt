@@ -3313,3 +3313,1109 @@ Source data reconciliation must distinguish genuine missing relationships from i
 Q: Why do we use FULL OUTER JOIN instead of INNER JOIN for reconciliation?
 
 A: INNER JOIN excludes unmatched records. FULL OUTER JOIN preserves unmatched rows from both sources, allowing missing relationships to be investigated.
+
+# DAY 05 — TOPIC 01: SQL SUBQUERIES (THEORY)
+
+## 1. Definition
+A subquery is a SQL query written inside another SQL statement.
+
+The result of the inner query is used by the surrounding query.
+
+## 2. Why Do We Need Subqueries?
+- To avoid hardcoding dynamic values.
+- To compare rows against aggregate values.
+- To filter data based on another query's result.
+- To implement analytical and data quality rules.
+
+## 3. Components
+- Inner Query: Nested SQL query.
+- Outer Query: Surrounding SQL query that uses the inner query's result.
+
+## 4. Basic Syntax
+
+```sql
+SELECT column_name
+FROM table_name
+WHERE column_name > (
+    SELECT AVG(column_name)
+    FROM table_name
+);
+```
+
+## 5. Scalar Subquery
+A scalar subquery returns one column and at most one row.
+
+Example:
+```sql
+SELECT AVG(order_amount)
+FROM dbo.orders;
+```
+
+RetailOps360 sample average: 1280.000000.
+
+## 6. RetailOps360 Business Requirement
+Find orders with order_amount greater than the average order amount.
+
+```sql
+SELECT
+    order_id,
+    customer_id,
+    order_amount
+FROM dbo.orders
+WHERE order_amount >
+(
+    SELECT AVG(order_amount)
+    FROM dbo.orders
+)
+ORDER BY order_amount DESC;
+GO
+```
+
+Expected qualifying orders:
+- 1002: 2500.00
+- 1001: 1500.00
+
+## 7. Important Rules
+- Use parentheses to enclose subquery expressions.
+- A scalar subquery must return one column and at most one row.
+- A scalar subquery returning more than one row causes an error.
+- A scalar subquery returning zero rows evaluates to NULL.
+- Aggregate functions cannot normally be used directly in WHERE.
+- SQL Server Query Optimizer chooses the physical execution plan.
+
+## 8. Business Logic
+The current example includes all order statuses in average calculation.
+
+Production reports must confirm whether CANCELLED and PENDING orders should count.
+
+## 9. Data Engineering Use Case
+Ticket DE-401: Identify above-average orders dynamically for sales reporting.
+
+## 10. AI Integration
+AI can help generate SQL, but a Data Engineer must validate source data, filters, aggregates, business rules and results.
+
+## 11. Interview Questions
+Q: What is a subquery?
+A: A nested SQL query used by another SQL statement.
+
+Q: What is a scalar subquery?
+A: A subquery returning one column and at most one row.
+
+Q: Why use subqueries instead of hardcoded values?
+A: To calculate values dynamically from current data.
+
+Q: Are subqueries always slower than JOINs?
+A: No. Performance depends on the optimizer, query plan, data and indexes.
+
+## Progress
+Theory reviewed. Hands-on execution and verification pending.
+
+### Day 05 — Practical 2 Verified
+
+- Topic: Scalar subquery for above-average order filtering
+- Average order amount: 1280.00
+- Verified result: 2 rows
+- Order 1002: 2500.00 — PENDING
+- Order 1001: 1500.00 — DELIVERED
+- Lesson: Dynamic filtering avoids hardcoded thresholds.
+- Important: The current average includes all order statuses.
+
+### Practical 3 — JOIN + Subquery
+
+Business ticket DE-402: Show customer names for orders above the overall average.
+
+INNER JOIN combines customers and orders.
+
+Scalar subquery calculates the overall average.
+
+WHERE filters qualifying orders.
+
+Status: Awaiting execution and verification.
+
+### Day 05 — Topic 01: Subqueries — Practical 3 & 4
+
+**Practical 3 — JOIN + Scalar Subquery (Verified)**
+
+- Business requirement: Find above-average orders with customer names.
+- Overall average: 1280.00
+- Returned 2 orders:
+  - SAI — 1002 — 2500.00 — PENDING
+  - RAVI — 1001 — 1500.00 — DELIVERED
+- INNER JOIN combines customers and orders.
+- Scalar subquery supplies the dynamic comparison threshold.
+
+**Practical 4 — Business Logic Validation**
+
+Business requirement: Find delivered orders above the delivered-order average.
+
+```sql
+SELECT
+    c.customer_id,
+    c.customer_name,
+    o.order_id,
+    o.order_amount,
+    o.order_status
+FROM dbo.customers AS c
+INNER JOIN dbo.orders AS o
+    ON c.customer_id = o.customer_id
+WHERE o.order_status = N'DELIVERED'
+  AND o.order_amount >
+(
+    SELECT AVG(o2.order_amount)
+    FROM dbo.orders AS o2
+    WHERE o2.order_status = N'DELIVERED'
+)
+ORDER BY o.order_amount DESC;
+GO
+```
+
+- Delivered orders total: 3500.00
+- Delivered orders count: 3
+- Delivered order average: approximately 1166.67
+- Expected qualifying orders: RAVI (1500), SUVARNA (1250)
+
+**Critical lesson:**
+Inner WHERE controls the dataset used for calculating the average.
+Outer WHERE controls the final rows returned.
+
+Incorrect placement or omission of status filters can produce financially misleading reports.
+
+**Interview Q&A**
+
+Q: Why apply the same status filter to the inner and outer queries?
+
+A: To ensure the threshold and returned records both follow the delivered-sales business definition.
+
+**Status:** Practical 4 awaiting execution and verification.
+
+## Day 05 — Topic 01: Scalar Subqueries — Practical 4 to 8
+
+### Practical 4 — Delivered Orders Above Delivered Average (Verified)
+
+Business requirement: Find delivered orders above the average amount of delivered orders.
+
+- Delivered order count: 3
+- Delivered total: 3500.00
+- Delivered average: 1166.666666
+- RAVI — Order 1001 — 1500.00
+- SUVARNA — Order 1005 — 1250.00
+- Actual result: 2 rows — PASSED
+
+**Key lesson:** Inner WHERE controls the records used for calculating the average. Outer WHERE controls the records displayed in the final result.
+
+### Practical 5 — Scalar Subquery in SELECT (Verified)
+
+```sql
+SELECT
+    o.order_id,
+    o.order_amount,
+    (
+        SELECT AVG(o2.order_amount)
+        FROM dbo.orders AS o2
+        WHERE o2.order_status = N'DELIVERED'
+    ) AS delivered_average
+FROM dbo.orders AS o
+WHERE o.order_status = N'DELIVERED'
+ORDER BY o.order_amount DESC;
+GO
+```
+
+Verified output:
+
+- 1001 — 1500.00 — Average 1166.666666
+- 1005 — 1250.00 — Average 1166.666666
+- 1003 — 750.00 — Average 1166.666666
+- Total: 3 rows — PASSED
+
+**Key lesson:**
+- Scalar subquery in WHERE: Used for filtering.
+- Scalar subquery in SELECT: Used for generating a calculated output column.
+
+### Practical 6 — Scalar Subquery Returning Zero Rows (Verified)
+
+```sql
+SELECT
+    (
+        SELECT order_amount
+        FROM dbo.orders
+        WHERE order_id = 9999
+    ) AS missing_order_amount;
+GO
+```
+
+Verified result: NULL — one outer result row.
+
+**Key lesson:** If a scalar subquery returns zero rows, its value becomes NULL. NULL is not the same as numeric zero.
+
+### Practical 7 — Scalar Subquery Returning Multiple Rows (Verified)
+
+```sql
+SELECT
+    (
+        SELECT order_amount
+        FROM dbo.orders
+        WHERE order_status = N'DELIVERED'
+    ) AS delivered_amount;
+GO
+```
+
+Verified error:
+
+`Msg 512 — Subquery returned more than 1 value.`
+
+**Root cause:** The subquery returned three delivered order amounts, but the surrounding expression required one value.
+
+Important rules:
+- Zero rows → NULL
+- One row → Single value
+- Multiple rows → Msg 512 in a scalar context
+
+**Production lesson:** Never blindly use TOP 1 to hide this error. Fix the query according to the actual business requirement.
+
+### Practical 8 — Fixing Msg 512 Using AVG (Verified)
+
+```sql
+SELECT
+    (
+        SELECT AVG(order_amount)
+        FROM dbo.orders
+        WHERE order_status = N'DELIVERED'
+    ) AS delivered_average;
+GO
+```
+
+Verified output: 1166.666666 — one row.
+
+**Key lesson:** AVG without GROUP BY combines qualifying values into one aggregate result, satisfying the scalar subquery requirement.
+
+### Interview Questions and Answers
+
+**Q1: Can a scalar subquery be used in SELECT?**
+
+A: Yes. It can provide a calculated value as an output column.
+
+**Q2: What happens if a scalar subquery returns no rows?**
+
+A: It evaluates to NULL.
+
+**Q3: What causes SQL Server Msg 512?**
+
+A: A scalar subquery returns more than one row.
+
+**Q4: Why did AVG fix our error?**
+
+A: The business needed one average value, so AVG combined multiple amounts into one aggregate result.
+
+**Q5: Should we always use TOP 1 to fix Msg 512?**
+
+A: No. TOP 1 may hide incorrect business logic. We must choose the correct calculation or filtering method.
+
+**Topic 01 Status:** Scalar Subquery practicals 1–8 completed and verified.
+
+---
+
+## Day 05 — Topic 02: Multi-Row Subqueries — IN Operator
+
+### Definition
+
+A multi-row subquery can return multiple rows. The IN operator checks whether a value matches any value returned by a one-column subquery.
+
+### Why Use IN?
+
+- To compare against multiple possible values.
+- To avoid hardcoded lists.
+- To filter records using another table's data.
+- To identify customers with qualifying transactions.
+
+### General Syntax
+
+```sql
+SELECT column_name
+FROM table_name
+WHERE column_name IN
+(
+    SELECT related_column
+    FROM another_table
+);
+```
+
+### RetailOps360 — Ticket DE-405
+
+Requirement: Find customers having at least one delivered order.
+
+```sql
+SELECT
+    c.customer_id,
+    c.customer_name
+FROM dbo.customers AS c
+WHERE c.customer_id IN
+(
+    SELECT o.customer_id
+    FROM dbo.orders AS o
+    WHERE o.order_status = N'DELIVERED'
+)
+ORDER BY c.customer_id;
+GO
+```
+
+Expected:
+- 101 — RAVI
+- 103 — MANI
+- 104 — SUVARNA
+
+### Important Rules
+
+1. IN can match against multiple possible values.
+2. The IN subquery in this example returns one column.
+3. Repeated inner values do not duplicate outer rows.
+4. Using = with a multi-row scalar subquery can cause Msg 512.
+5. NULL handling needs special attention, especially with NOT IN.
+6. IN is not automatically faster or slower than JOIN.
+
+### Interview Questions
+
+**Q1: What is a multi-row subquery?**
+
+A: A subquery that can return multiple result rows.
+
+**Q2: What is the difference between = and IN?**
+
+A: = compares against one value; IN checks membership among multiple possible values.
+
+**Q3: Does IN duplicate outer rows?**
+
+A: No. Repeated values in the inner query do not multiply outer rows.
+
+**Topic 02 Status:** Theory completed. Practical 9 awaiting execution.
+
+==================================================
+DAY 05 — TOPIC 02: MULTI-ROW SUBQUERIES
+PRACTICAL 10: IN WITH DUPLICATE VALUES
+==================================================
+
+Concept:
+IN checks whether an outer query value matches
+any value returned by a subquery.
+
+Example:
+
+SELECT
+    c.customer_id,
+    c.customer_name
+FROM dbo.customers AS c
+WHERE c.customer_id IN
+(
+    SELECT o.customer_id
+    FROM dbo.orders AS o
+)
+ORDER BY c.customer_id;
+
+Inner query customer IDs:
+101, 102, 103, 101, 104
+
+Actual output:
+101 RAVI
+102 SAI
+103 MANI
+104 SUVARNA
+
+Total rows: 4
+
+Key learning:
+1. IN checks membership.
+2. Duplicate values in the subquery do not
+   multiply outer query rows.
+3. IN does not automatically remove duplicates
+   already present in the outer query.
+4. Customer 101 has two orders but appears once
+   because the customers table has one row
+   per customer_id.
+
+Real-world use case:
+Find customers who have placed at least one order.
+
+Interview:
+Q: Does IN produce duplicate matches when the
+subquery contains duplicate values?
+
+A: No. Duplicate subquery values do not multiply
+the matching outer rows.
+
+Status: Practiced and verified.
+==================================================
+
+==================================================
+DAY 05 — TOPIC 02
+PRACTICAL 11: IN vs INNER JOIN
+==================================================
+
+IN:
+Checks whether a value exists in a subquery result.
+
+INNER JOIN:
+Combines matching records from two tables.
+
+Verified results:
+
+IN query:
+4 customer records.
+
+INNER JOIN query:
+5 customer-order records.
+
+Reason:
+Customer 101 (RAVI) has two orders:
+1001 and 1004.
+
+IN returns RAVI once because the outer customers
+table contains one row for customer 101.
+
+INNER JOIN returns RAVI twice because two
+matching order records exist.
+
+Real-world use cases:
+
+IN:
+Identify customers who placed at least one order.
+
+INNER JOIN:
+Display each customer's order details.
+
+Important learning:
+SQL queries must match business requirements.
+Incorrect join logic may produce inaccurate counts.
+
+Interview:
+Q: Why did INNER JOIN return more rows than IN?
+
+A: INNER JOIN returned one row per matching
+customer-order pair, while IN only tested
+whether each customer had at least one order.
+
+Status: Completed and verified.
+==================================================
+
+==================================================
+DAY 05 — TOPIC 02
+PRACTICAL 12: NOT IN SUBQUERY
+==================================================
+
+Concept:
+
+NOT IN returns records whose values are
+not present in the subquery result.
+
+Business Requirement:
+
+Find registered customers who have not
+placed any orders.
+
+SQL Query:
+
+SELECT
+    c.customer_id,
+    c.customer_name
+FROM dbo.customers AS c
+WHERE c.customer_id NOT IN
+(
+    SELECT o.customer_id
+    FROM dbo.orders AS o
+)
+ORDER BY c.customer_id ASC;
+
+Verified Results:
+
+105 - SIVA
+106 - PARVATHI
+107 - SUNNY
+108 - AKHIL
+
+Total customers without orders: 4
+
+IN:
+Checks whether a value exists in a list.
+
+NOT IN:
+Checks whether a value does not exist in a list.
+
+Real-world Use Case:
+
+Identify customers without orders for
+marketing analysis and reporting.
+
+Important:
+
+NOT IN can behave unexpectedly when
+the subquery contains NULL values.
+
+Interview Question:
+
+Q: What is the difference between IN and NOT IN?
+
+A: IN checks for matching values.
+NOT IN checks for values absent from the list,
+subject to SQL NULL semantics.
+
+Status: Completed and verified.
+==================================================
+
+==================================================
+DAY 05 — TOPIC 02
+PRACTICAL 13: NOT IN WITH NULL
+==================================================
+
+Concept:
+
+NOT IN can produce unexpected results when
+the subquery contains NULL values.
+
+NULL:
+Represents an unknown or missing value.
+
+SQL uses three-valued logic:
+
+1. TRUE
+2. FALSE
+3. UNKNOWN
+
+Example:
+
+105 NOT IN (101, 102, 103, 104, NULL)
+
+The comparison:
+
+105 <> NULL
+
+produces UNKNOWN.
+
+Therefore:
+
+TRUE AND TRUE AND UNKNOWN = UNKNOWN
+
+A WHERE clause returns only rows where
+the condition evaluates to TRUE.
+
+Verified Practical:
+
+A NULL value was added using a temporary CTE.
+
+Previous NOT IN result:
+4 customers.
+
+NOT IN with NULL result:
+0 customers.
+
+Important:
+
+The simulation did not modify the actual
+customers or orders tables.
+
+Real-world problem:
+
+A source dataset may contain missing customer
+IDs. Using NOT IN without handling NULL values
+can produce incorrect reports.
+
+Business impact:
+
+- Incorrect customer reporting
+- Missing customer segments
+- Data quality problems
+
+Solutions:
+
+1. Exclude NULL values from the subquery.
+2. Use an appropriate NOT EXISTS query.
+
+Interview:
+
+Q: Why does NOT IN behave unexpectedly
+when a subquery contains NULL?
+
+A: Comparisons with NULL evaluate to UNKNOWN,
+and WHERE excludes UNKNOWN conditions.
+
+Status: Completed and verified.
+==================================================
+
+==================================================
+DAY 05 — TOPIC 02
+PRACTICAL 14: NOT EXISTS AND CORRELATED SUBQUERY
+==================================================
+
+Concept:
+
+NOT EXISTS checks whether a subquery returns
+zero matching rows.
+
+EXISTS:
+TRUE when a subquery returns at least one row.
+
+NOT EXISTS:
+TRUE when a subquery returns no rows.
+
+SQL Query:
+
+WITH sample_order_customers AS
+(
+    SELECT customer_id
+    FROM dbo.orders
+
+    UNION ALL
+
+    SELECT CAST(NULL AS INT)
+)
+SELECT
+    c.customer_id,
+    c.customer_name
+FROM dbo.customers AS c
+WHERE NOT EXISTS
+(
+    SELECT 1
+    FROM sample_order_customers AS o
+    WHERE o.customer_id = c.customer_id
+)
+ORDER BY c.customer_id;
+
+Verified Output:
+
+105 - SIVA
+106 - PARVATHI
+107 - SUNNY
+108 - AKHIL
+
+Total: 4 rows
+
+IMPORTANT CONCEPTS:
+
+1. EXISTS checks for matching rows.
+
+2. NOT EXISTS checks for absence of matching rows.
+
+3. SELECT 1 is commonly used because EXISTS
+   only checks whether rows exist.
+
+4. A correlated subquery references a column
+   from the outer query.
+
+5. NULL does not satisfy the equality condition
+   o.customer_id = c.customer_id.
+
+6. NOT EXISTS can safely handle nullable
+   subquery values in this matching pattern.
+
+VERIFIED COMPARISON:
+
+NOT IN without NULL = 4 rows
+NOT IN with NULL = 0 rows
+NOT EXISTS with NULL = 4 rows
+
+REAL-WORLD USE CASE:
+
+Identify customers who have not placed orders.
+
+DATA QUALITY:
+
+Missing customer IDs in source orders must
+be investigated separately.
+
+INTERVIEW:
+
+Q: What is a correlated subquery?
+
+A: A subquery that references columns from
+the outer query.
+
+Q: Why use NOT EXISTS?
+
+A: To identify outer records for which no
+matching inner records exist.
+
+STATUS:
+Completed and verified.
+==================================================
+
+==================================================
+DAY 05 — TOPIC 02
+PRACTICAL 15: NULL-SAFE NOT IN
+==================================================
+
+Problem:
+
+NOT IN can return unexpected results when
+a subquery contains NULL values.
+
+Solution:
+
+Filter NULL values inside the subquery.
+
+SQL Query:
+
+WITH sample_order_customers AS
+(
+    SELECT customer_id
+    FROM dbo.orders
+
+    UNION ALL
+
+    SELECT CAST(NULL AS INT)
+)
+SELECT
+    c.customer_id,
+    c.customer_name
+FROM dbo.customers AS c
+WHERE c.customer_id NOT IN
+(
+    SELECT customer_id
+    FROM sample_order_customers
+    WHERE customer_id IS NOT NULL
+)
+ORDER BY c.customer_id;
+
+Verified Output:
+
+105 - SIVA
+106 - PARVATHI
+107 - SUNNY
+108 - AKHIL
+
+Total: 4 rows
+
+Key Concepts:
+
+1. IS NOT NULL excludes NULL values.
+
+2. Filtering NULL inside the subquery
+   prevents the NOT IN NULL problem.
+
+3. This approach is suitable when the
+   outer comparison column is NOT NULL.
+
+4. Filtering NULL does not delete or
+   modify source data.
+
+5. Data quality problems should still
+   be investigated.
+
+Comparison:
+
+NOT IN with NULL = 0 rows
+NOT EXISTS with NULL = 4 rows
+NOT IN with NULL filtered = 4 rows
+
+Real-world Use Case:
+
+Identify customers without orders while
+handling missing values in source data.
+
+Interview:
+
+Q: How do we handle NULL inside NOT IN?
+
+A: Exclude NULL values in the subquery
+or use a suitable NOT EXISTS query.
+
+Status: Completed and verified.
+==================================================
+
+==================================================
+DAY 05 — TOPIC 02
+PRACTICAL 16: EXISTS WITH BUSINESS FILTER
+==================================================
+
+Concept:
+
+EXISTS checks whether a subquery returns
+at least one matching row.
+
+Business Requirement:
+
+Identify customers who have at least one
+DELIVERED order.
+
+SQL Query:
+
+SELECT
+    c.customer_id,
+    c.customer_name
+FROM dbo.customers AS c
+WHERE EXISTS
+(
+    SELECT 1
+    FROM dbo.orders AS o
+    WHERE o.customer_id = c.customer_id
+      AND o.order_status = N'DELIVERED'
+)
+ORDER BY c.customer_id;
+
+Verified Results:
+
+101 - RAVI
+103 - MANI
+104 - SUVARNA
+
+Total: 3 customers
+
+Key Learning:
+
+1. EXISTS checks for matching rows.
+
+2. EXISTS does not multiply outer rows
+   because of multiple inner matches.
+
+3. SELECT 1 is commonly used inside EXISTS.
+
+4. Correlated subqueries reference values
+   from the outer query.
+
+5. Business filters can be applied inside
+   EXISTS using AND.
+
+Real-world Use Cases:
+
+- Customer segmentation
+- Loyalty program eligibility
+- Marketing reporting
+- Identifying customers with qualifying orders
+
+Interview:
+
+Q: Why use EXISTS?
+
+A: To check whether at least one matching
+record exists without returning the
+matching records themselves.
+
+Status: Completed and verified.
+==================================================
+
+==================================================
+DAY 05 — TOPIC 03
+PRACTICAL 17: CORRELATED SUBQUERY
+==================================================
+
+Definition:
+
+A correlated subquery references columns
+from its outer query.
+
+SQL Query:
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    (
+        SELECT COUNT(*)
+        FROM dbo.orders AS o
+        WHERE o.customer_id = c.customer_id
+    ) AS total_orders
+FROM dbo.customers AS c
+ORDER BY c.customer_id;
+
+Verified Output:
+
+101 RAVI       2
+102 SAI        1
+103 MANI       1
+104 SUVARNA    1
+105 SIVA       0
+106 PARVATHI   0
+107 SUNNY      0
+108 AKHIL      0
+
+Total records: 8
+
+Important Concepts:
+
+1. Outer query retrieves customer records.
+
+2. Inner query calculates matching order counts.
+
+3. The inner query references the outer
+   customer_id column.
+
+4. COUNT(*) returns 0 when no rows match.
+
+5. Correlated subqueries can calculate
+   customer-specific metrics.
+
+6. SQL Server may optimize correlated
+   subqueries during query execution.
+
+7. Correlated subqueries are not always
+   slower than JOIN queries.
+
+Real-world Use Cases:
+
+- Customer order counts
+- Customer segmentation
+- Business analytics
+- AI/ML feature preparation
+
+Interview:
+
+Q: What is a correlated subquery?
+
+A: A subquery that references columns
+from its outer query.
+
+Q: Why does COUNT(*) return 0?
+
+A: No matching records were found.
+
+Q: Are correlated subqueries always slow?
+
+A: No. Performance depends on execution
+plans, indexing, and data characteristics.
+
+Status: Completed and verified.
+==================================================
+
+==================================================
+DAY 05 — TOPIC 03
+PRACTICAL 18: CORRELATED SUBQUERY VS LEFT JOIN
+==================================================
+
+Business Requirement:
+
+Calculate total orders for every customer,
+including customers without orders.
+
+Approach 1:
+
+Correlated Subquery with COUNT(*).
+
+Approach 2:
+
+LEFT JOIN with GROUP BY and COUNT(order_id).
+
+LEFT JOIN Query:
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    COUNT(o.order_id) AS total_orders
+FROM dbo.customers AS c
+LEFT JOIN dbo.orders AS o
+    ON c.customer_id = o.customer_id
+GROUP BY
+    c.customer_id,
+    c.customer_name
+ORDER BY c.customer_id;
+
+Verified Output:
+
+101 RAVI       2
+102 SAI        1
+103 MANI       1
+104 SUVARNA    1
+105 SIVA       0
+106 PARVATHI   0
+107 SUNNY      0
+108 AKHIL      0
+
+Total customers: 8
+
+Key Learning:
+
+1. Both approaches produced identical results.
+
+2. LEFT JOIN includes customers without orders.
+
+3. GROUP BY calculates customer-wise metrics.
+
+4. COUNT(*) counts rows, including NULL-extended
+   rows created by LEFT JOIN.
+
+5. COUNT(o.order_id) excludes NULL order IDs.
+
+6. When counting orders, COUNT(o.order_id)
+   gives zero for customers without orders.
+
+7. Correctness must be verified before
+   comparing query performance.
+
+Real-world Use Case:
+
+Customer-wise order reporting and reconciliation.
+
+Interview:
+
+Q: Why use COUNT(o.order_id) with LEFT JOIN?
+
+A: To avoid counting NULL-extended rows as
+actual orders.
+
+Status: Completed and verified.
+==================================================
+
+==================================================
+DAY 05 — TOPIC 03
+PRACTICAL 19: COUNT(*) VS COUNT(COLUMN)
+==================================================
+
+Concept:
+
+COUNT(*) counts all rows.
+
+COUNT(column) counts only non-NULL values
+in the specified column.
+
+SQL Query:
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    COUNT(*) AS joined_rows,
+    COUNT(o.order_id) AS total_orders
+FROM dbo.customers AS c
+LEFT JOIN dbo.orders AS o
+    ON c.customer_id = o.customer_id
+GROUP BY
+    c.customer_id,
+    c.customer_name
+ORDER BY c.customer_id;
+
+Verified Results:
+
+Customer       joined_rows    total_orders
+
+RAVI                 2              2
+SAI                  1              1
+MANI                 1              1
+SUVARNA              1              1
+SIVA                 1              0
+PARVATHI             1              0
+SUNNY                1              0
+AKHIL                1              0
+
+Key Learning:
+
+1. LEFT JOIN preserves unmatched left rows.
+
+2. Unmatched rows contain NULL values
+   for right-table columns.
+
+3. COUNT(*) counts these unmatched rows.
+
+4. COUNT(o.order_id) ignores NULL order IDs.
+
+5. For customer-wise order counts,
+   COUNT(o.order_id) returns correct zeros.
+
+Real-world Lesson:
+
+Incorrect aggregate functions can
+produce inaccurate business reports.
+
+Interview:
+
+Q: Why does COUNT(*) return 1 for
+a customer without orders?
+
+A: LEFT JOIN creates a NULL-extended
+row for the unmatched customer.
+COUNT(*) counts that row.
+
+Status: Completed and verified.
+==================================================
