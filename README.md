@@ -250,6 +250,45 @@ The Day 5 SQL script was executed against the local RetailOps360 database using 
 
 **Scope:** Local SQL Server practical. Azure cloud and AI implementation remain planned.
 
+### Day 6 — SQL Common Table Expressions (CTEs)
+
+**Environment:** Ubuntu 24.04 LTS, Microsoft SQL Server 2025 Developer Edition, RetailOps360 database.
+
+**Focus:** Organizing SQL transformations using Common Table Expressions and comparing CTEs with derived-table subqueries.
+
+**Completed Hands-on Exercises:**
+
+- Created a CTE to retrieve delivered orders.
+- Filtered business records using `WHERE` conditions inside a CTE.
+- Referenced a named CTE from an outer query.
+- Calculated delivered order counts using `COUNT(*)`.
+- Calculated delivered order amounts using `SUM()`.
+- Implemented equivalent reporting logic using a derived-table subquery.
+- Compared query structure, readability, and CTE scope.
+
+**Verified Results:**
+
+| Validation | Actual Result |
+|---|---|
+| Delivered orders | 3 |
+| Delivered order amount | 3500.00 |
+| CTE aggregation | Passed |
+| Derived-table aggregation | Passed |
+| CTE and subquery result comparison | Matched |
+
+**Engineering Lessons:**
+
+- CTEs help structure readable SQL transformations.
+- A CTE is scoped to the immediately following SQL statement.
+- CTEs do not create permanent database tables.
+- CTEs and derived tables can produce equivalent results.
+- CTEs do not automatically guarantee better query performance.
+- Business calculations must be validated against source records.
+
+**SQL Implementation:** `sql/day06_cte_fundamentals.sql`
+
+**Status:** Day 6 Topic 1 completed and verified. Additional Day 6 SQL practice remains in progress.
+
 ## Flagship Project — RetailOps 360
 
 ### Production-Style Azure Data Reliability and Revenue Analytics Platform

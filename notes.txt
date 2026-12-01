@@ -4419,3 +4419,396 @@ COUNT(*) counts that row.
 
 Status: Completed and verified.
 ==================================================
+
+============================================================
+DAY 06 — TOPIC 01
+COMMON TABLE EXPRESSIONS (CTE)
+AZURE DATA ENGINEERING + AI JOURNEY
+============================================================
+
+1. WHAT IS A CTE?
+-----------------
+
+CTE stands for Common Table Expression.
+
+A CTE is a named query expression defined using the WITH
+keyword.
+
+Simple Meaning:
+
+We write a query, give its result a temporary name,
+and reference that name in the following SQL statement.
+
+A CTE does NOT create a permanent database table.
+
+In SQL Server, a CTE is available to the single statement
+immediately following its definition.
+
+
+2. WHY DO WE USE CTEs?
+----------------------
+
+CTEs help organize complex SQL queries into readable
+logical steps.
+
+Real-world uses:
+
+- Filtering valid business records
+- Preparing intermediate reporting datasets
+- Organizing multiple transformation steps
+- Performing calculations on filtered records
+- Improving SQL code readability and maintenance
+
+Important:
+
+A CTE does not automatically improve query performance.
+
+For simple requirements, a normal SELECT statement
+may be sufficient.
+
+
+3. BASIC CTE SYNTAX
+-------------------
+
+WITH cte_name AS
+(
+    SELECT
+        column_name
+    FROM table_name
+    WHERE condition
+)
+SELECT
+    column_name
+FROM cte_name;
+
+Explanation:
+
+WITH:
+Starts the CTE definition.
+
+cte_name:
+A meaningful name given to the CTE.
+
+AS:
+Associates the CTE name with its query definition.
+
+( ):
+Contains the CTE query.
+
+SELECT:
+Specifies required columns.
+
+FROM:
+Specifies the data source.
+
+WHERE:
+Filters records based on a condition.
+
+
+4. HANDS-ON ENVIRONMENT
+-----------------------
+
+Operating System:
+Ubuntu 24.04 LTS
+
+Database Engine:
+Microsoft SQL Server 2025 Developer Edition
+
+Database:
+RetailOps360
+
+Source Table:
+dbo.orders
+
+SQL Client:
+sqlcmd
+
+Business Requirement:
+
+Identify successfully delivered orders and calculate
+their total count and sales amount.
+
+
+5. PRACTICAL 1 — FILTER DELIVERED ORDERS USING CTE
+--------------------------------------------------
+
+SQL Query:
+
+WITH delivered_orders AS
+(
+    SELECT
+        o.order_id,
+        o.customer_id,
+        o.order_amount
+    FROM dbo.orders AS o
+    WHERE o.order_status = N'DELIVERED'
+)
+SELECT
+    d.order_id,
+    d.customer_id,
+    d.order_amount
+FROM delivered_orders AS d
+ORDER BY d.order_id;
+GO
+
+Explanation:
+
+1. WITH defines the CTE.
+2. delivered_orders is the CTE name.
+3. The inner SELECT retrieves order information.
+4. WHERE filters only DELIVERED orders.
+5. The outer SELECT reads data from the CTE.
+6. ORDER BY sorts the result by order ID.
+7. GO executes the SQL batch in sqlcmd.
+
+Verified Output:
+
+order_id | customer_id | order_amount
+---------|-------------|-------------
+1001     | 101         | 1500.00
+1003     | 103         | 750.00
+1005     | 104         | 1250.00
+
+Total:
+3 delivered orders
+
+Status:
+Completed and verified.
+
+
+6. PRACTICAL 2 — AGGREGATIONS USING CTE
+---------------------------------------
+
+Business Requirement:
+
+Calculate:
+- Total delivered orders
+- Total delivered order amount
+
+SQL Query:
+
+WITH delivered_orders AS
+(
+    SELECT
+        o.order_amount
+    FROM dbo.orders AS o
+    WHERE o.order_status = N'DELIVERED'
+)
+SELECT
+    COUNT(*) AS total_delivered_orders,
+    SUM(d.order_amount) AS total_delivered_amount
+FROM delivered_orders AS d;
+GO
+
+Explanation:
+
+CTE:
+Filters successfully delivered orders.
+
+COUNT(*):
+Counts all rows in the CTE result.
+
+SUM(d.order_amount):
+Calculates the total order amount from the CTE.
+
+AS:
+Assigns readable names to output columns.
+
+Verified Output:
+
+total_delivered_orders = 3
+total_delivered_amount = 3500.00
+
+Status:
+Completed and verified.
+
+
+7. PRACTICAL 3 — SAME REQUIREMENT USING SUBQUERY
+------------------------------------------------
+
+SQL Query:
+
+SELECT
+    COUNT(*) AS total_delivered_orders,
+    SUM(d.order_amount) AS total_delivered_amount
+FROM
+(
+    SELECT
+        o.order_amount
+    FROM dbo.orders AS o
+    WHERE o.order_status = N'DELIVERED'
+) AS d;
+GO
+
+Explanation:
+
+The inner query retrieves delivered order amounts.
+
+The outer query calculates COUNT and SUM.
+
+AS d:
+Assigns an alias to the derived table.
+
+Verified Output:
+
+total_delivered_orders = 3
+total_delivered_amount = 3500.00
+
+Status:
+Completed and verified.
+
+
+8. CTE VS SUBQUERY
+------------------
+
+CTE:
+
+- Uses the WITH keyword.
+- Has a meaningful name.
+- Is defined before the statement that uses it.
+- Helps organize complex SQL transformations.
+- Is scoped to one immediately following statement.
+
+Subquery:
+
+- Is a query nested inside another query.
+- Can be used in different SQL clauses.
+- A subquery inside FROM is called a derived table.
+- Derived tables require an alias in SQL Server.
+
+Both techniques can produce identical results.
+
+Choosing between them depends on readability,
+business requirements and query design.
+
+Do not assume that a CTE is always faster.
+
+
+9. IMPORTANT SQL CONCEPTS
+-------------------------
+
+COUNT(*):
+Counts rows.
+
+SUM(column):
+Adds non-NULL numerical values.
+
+WHERE:
+Filters records.
+
+ORDER BY:
+Sorts results.
+
+AS:
+Provides an alias or output column name.
+
+GO:
+SQL batch separator recognized by sqlcmd.
+
+A CTE does not permanently store data.
+
+A CTE must be defined again when needed in another
+independent SQL statement.
+
+
+10. REAL-WORLD DATA ENGINEERING USE CASE
+----------------------------------------
+
+Scenario:
+
+An e-commerce company wants to calculate its delivered
+sales metrics.
+
+Engineering Approach:
+
+Step 1:
+Identify orders with DELIVERED status.
+
+Step 2:
+Use the filtered data to calculate order count.
+
+Step 3:
+Calculate delivered order amount.
+
+Step 4:
+Validate the output against source records.
+
+Verified Business Results:
+
+Delivered Orders = 3
+Delivered Amount = 3500.00
+
+Important:
+
+Revenue recognition rules depend on the business.
+Do not automatically treat all delivered order amounts
+as final recognized revenue without confirming
+business rules.
+
+
+11. INTERVIEW QUESTIONS AND ANSWERS
+-----------------------------------
+
+Q1. What is a CTE?
+
+Answer:
+A Common Table Expression is a named query expression
+defined using WITH and referenced by the immediately
+following SQL statement.
+
+
+Q2. Does a CTE create a permanent table?
+
+Answer:
+No. A CTE does not create a permanent database table.
+
+
+Q3. What is the difference between a CTE and subquery?
+
+Answer:
+A CTE defines a named query expression before the main
+statement. A subquery is nested inside another query.
+
+Both can solve similar problems, but CTEs often improve
+readability for multi-step transformations.
+
+
+Q4. Does a CTE always improve performance?
+
+Answer:
+No. SQL Server optimizes the query, and performance
+depends on the execution plan and workload.
+
+
+Q5. Where are CTEs useful in data engineering?
+
+Answer:
+CTEs are useful for organizing filtering,
+transformations, aggregations, data quality checks
+and reporting logic.
+
+
+12. PRACTICAL STATUS
+--------------------
+
+CTE Practical 1:
+Completed and verified.
+
+CTE Practical 2:
+Completed and verified.
+
+Subquery Comparison:
+Completed and verified.
+
+Database:
+RetailOps360
+
+Day 06 Topic 01:
+Foundational CTE concepts and three hands-on
+exercises completed.
+
+Further CTE practice is pending.
+
+============================================================
+END OF DAY 06 — TOPIC 01 NOTES
+============================================================
