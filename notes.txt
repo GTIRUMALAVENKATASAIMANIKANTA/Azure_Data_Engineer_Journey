@@ -5109,3 +5109,302 @@ Completed.
 ============================================================
 END OF DAY 06 — TOPIC 02 NOTES
 ============================================================
+
+============================================================
+DAY 06 — TOPIC 03: MULTIPLE CTES
+============================================================
+
+PROJECT: RetailOps360
+DATABASE: Microsoft SQL Server 2025
+ENVIRONMENT: Ubuntu 24.04 LTS
+
+TOPIC 3.1 — SINGLE CTE RECAP
+
+CTE full form:
+Common Table Expression
+
+A CTE is a named query expression that can be referenced
+by the immediately following SQL statement.
+
+A CTE does not create a permanent database table.
+
+Basic syntax:
+
+WITH cte_name AS
+(
+    SELECT ...
+    FROM ...
+    WHERE ...
+)
+SELECT *
+FROM cte_name;
+
+Real-world use case:
+Organize filtering and transformation logic into readable
+SQL statements.
+
+
+TOPIC 3.2 — MULTIPLE CTES
+
+Multiple CTEs allow us to define more than one named
+query expression within the same WITH statement.
+
+Syntax:
+
+WITH first_cte AS
+(
+    SELECT ...
+),
+second_cte AS
+(
+    SELECT ...
+    FROM first_cte
+)
+SELECT *
+FROM second_cte;
+
+Important:
+A comma separates the CTE definitions.
+
+The second CTE can reference the first CTE.
+
+Business requirement:
+Retrieve delivered orders and calculate customer-wise
+delivered order counts and total amounts.
+
+CTE 1:
+delivered_orders
+
+Purpose:
+Filter orders where order_status = 'DELIVERED'.
+
+CTE 2:
+customer_totals
+
+Purpose:
+Use the first CTE and calculate customer-wise metrics
+using COUNT(), SUM(), and GROUP BY.
+
+Verified RetailOps360 results:
+
+Customer 101:
+Delivered orders = 1
+Delivered amount = 1500.00
+
+Customer 103:
+Delivered orders = 1
+Delivered amount = 750.00
+
+Customer 104:
+Delivered orders = 1
+Delivered amount = 1250.00
+
+
+TOPIC 3.3 — BUSINESS FILTERING PRACTICALS
+
+3.3.1 — Customer Total Threshold
+
+Requirement:
+Display customers whose delivered order totals
+are greater than or equal to 1000.
+
+Verified customers:
+101 — 1500.00
+104 — 1250.00
+
+Total matching customers = 2.
+
+
+3.3.2 — INDIVIDUAL AMOUNT VS CUSTOMER TOTAL
+
+Individual order filtering:
+WHERE order_amount >= 1000
+
+Customer total filtering:
+HAVING SUM(order_amount) >= 1000
+
+Alternative:
+Calculate totals in a CTE and filter using an outer WHERE.
+
+These operations can produce different results.
+
+
+3.3.3 — TWO CTES WITH SIMULATED DATA
+
+Sample customer: 105
+
+Order amounts:
+600.00
+500.00
+
+Customer total:
+1100.00
+
+Verified output:
+customer_id = 105
+total_orders = 2
+total_amount = 1100.00
+
+The data was simulated using SELECT and UNION ALL.
+No permanent database records were inserted.
+
+
+3.3.4 — INCORRECT BUSINESS FILTERING
+
+Condition:
+WHERE order_amount >= 1000
+
+The two individual amounts (600 and 500) do not
+satisfy the condition.
+
+Verified result:
+0 rows.
+
+SQL executed successfully, but the result did not
+satisfy the customer-total business requirement.
+
+
+3.3.5 — HAVING PRACTICAL
+
+Correct condition:
+HAVING SUM(order_amount) >= 1000
+
+Verified result:
+Customer 105
+Total orders = 2
+Total amount = 1100.00
+
+HAVING filters grouped results.
+
+WHERE generally filters individual source rows before
+GROUP BY within the same SELECT statement.
+
+
+3.3.6 — MULTIPLE CUSTOMERS PRACTICAL
+
+Sample data:
+
+Customer 105:
+600.00 + 500.00 = 1100.00
+
+Customer 106:
+300.00 + 200.00 = 500.00
+
+Verified output:
+
+105 | 2 orders | 1100.00
+106 | 2 orders | 500.00
+
+GROUP BY customer_id calculates separate totals
+for each customer.
+
+A second CTE is not restricted to one specific customer.
+It processes the records provided by the previous CTE.
+
+
+IMPORTANT SQL COMMANDS AND USE CASES
+
+WITH:
+Starts the definition of one or more CTEs.
+
+AS:
+Assigns a name to a CTE or a result column.
+
+SELECT:
+Retrieves the required columns or expressions.
+
+FROM:
+Specifies the source of the records.
+
+WHERE:
+Filters rows based on a condition.
+
+UNION ALL:
+Combines results without removing duplicate rows.
+
+COUNT(*):
+Counts rows within each group.
+
+SUM():
+Calculates the total of numeric values.
+
+GROUP BY:
+Groups rows that share the specified column values.
+
+HAVING:
+Filters grouped results using aggregate conditions.
+
+ORDER BY:
+Sorts the final result.
+
+GO:
+SQLCMD batch separator used to execute the SQL batch.
+
+
+SQL ERROR INVESTIGATION — MSG 207
+
+Incorrect:
+
+SELECT
+    SUM(order_amount) AS total_amount
+FROM sample_orders
+HAVING total_amount >= 600;
+
+Problem:
+The SELECT alias total_amount cannot be directly
+referenced in HAVING within the same SELECT statement.
+
+Correct:
+
+HAVING SUM(order_amount) >= 600
+
+Alternative:
+Calculate total_amount in a CTE and use the alias
+in an outer WHERE clause.
+
+
+TOPIC 3.4 — INTERVIEW Q&A
+
+Q1:
+Can one CTE reference another CTE?
+
+Answer:
+Yes. A later CTE can reference a previously defined CTE
+in the same WITH statement.
+
+Q2:
+How do we filter customer totals?
+
+Answer:
+Use HAVING with an aggregate expression, or calculate
+the total inside a CTE and filter from an outer query.
+
+Q3:
+Can a SELECT alias be used directly in HAVING
+in SQL Server?
+
+Answer:
+No. Use the aggregate expression or an outer query.
+
+Interview Q&A Score:
+3 out of 3 correct.
+
+
+PRODUCTION ENGINEERING LESSONS
+
+1. Understand the business requirement before writing SQL.
+2. Individual-row filtering and group-total filtering differ.
+3. SQL success does not guarantee correct business results.
+4. CTEs improve query organization and readability.
+5. CTEs do not create permanent tables.
+6. CTE results are not automatically materialized.
+7. Validate totals against expected business results.
+8. Use simulated data to test edge cases safely.
+9. Document errors and their verified corrections.
+10. Preserve source data when practicing reporting queries.
+
+STATUS:
+Topic 3.1–3.4 hands-on and interview practice completed.
+
+Azure deployment and advanced CTE topics remain pending.
+============================================================

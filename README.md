@@ -351,6 +351,39 @@ The Day 5 SQL script was executed against the local RetailOps360 database using 
 
 **Status:** Topic 2 hands-on implementation completed and verified. Azure cloud deployment remains pending.
 
+#### Topic 3 — Multiple CTEs and Business Filtering
+
+**Environment:** SQL Server 2025, RetailOps360 database.
+
+**Completed Practical Skills:**
+
+- Single CTE recap and multiple CTE definitions.
+- Referencing a previous CTE from another CTE.
+- Customer-wise reporting using COUNT, SUM, and GROUP BY.
+- Filtering calculated totals using an outer WHERE.
+- Comparing individual-row WHERE and grouped-total HAVING.
+- Simulating multiple customer orders without modifying source tables.
+- Investigating SQL Server Msg 207 involving SELECT aliases.
+
+**Verified Results:**
+
+| Practical | Result |
+|---|---|
+| Delivered customer report | 3 customers |
+| Delivered totals >= 1000 | Customers 101 and 104 |
+| Simulated customer 105 | 2 orders, 1100.00 |
+| Incorrect individual-order filtering | 0 rows |
+| Correct HAVING filtering | Customer 105, 1100.00 |
+| Multiple simulated customers | 105: 1100.00; 106: 500.00 |
+| Interview Q&A | 3/3 correct |
+
+**SQL Implementation:** `sql/day06_multiple_ctes.sql`
+
+**Scope:** Local SQL Server practice. Original database records were not modified.
+
+**Status:** Day 6 Topic 3 completed and verified.
+
+
 ## Flagship Project — RetailOps 360
 
 ### Production-Style Azure Data Reliability and Revenue Analytics Platform
