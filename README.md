@@ -289,6 +289,42 @@ The Day 5 SQL script was executed against the local RetailOps360 database using 
 
 **Status:** Day 6 Topic 1 completed and verified. Additional Day 6 SQL practice remains in progress.
 
+#### Topic 2 — CTE-Based Customer Reporting
+
+**Business Requirement:** Generate a customer-wise report showing successfully delivered order counts and total delivered order amounts.
+
+**Implementation:**
+
+- Filtered delivered orders using a Common Table Expression.
+- Joined the filtered CTE result with the customers table.
+- Retrieved customer names and delivered order amounts.
+- Calculated customer-wise order counts using `COUNT(*)`.
+- Calculated customer-wise totals using `SUM()`.
+- Grouped results using `GROUP BY`.
+- Validated grouping rules and investigated SQL Server error Msg 8120.
+
+**Verified Results:**
+
+| Customer | Delivered Orders | Delivered Amount |
+|---|---:|---:|
+| RAVI | 1 | 1500.00 |
+| MANI | 1 | 750.00 |
+| SUVARNA | 1 | 1250.00 |
+
+**Engineering Insights:**
+
+- CTEs can be joined with database tables to build business reports.
+- Aggregation levels must match business reporting requirements.
+- Incorrect grouping can cause SQL errors or inaccurate metrics.
+- Customers without matching delivered orders are excluded by the current `INNER JOIN`.
+- Delivered order amounts should not automatically be treated as recognized revenue without confirmed business rules.
+
+**SQL Implementation:** `sql/day06_cte_customer_reporting.sql`
+
+**Environment:** Local SQL Server 2025 on Ubuntu 24.04 LTS.
+
+**Status:** Topic 2 hands-on implementation completed and verified. Azure cloud deployment remains pending.
+
 ## Flagship Project — RetailOps 360
 
 ### Production-Style Azure Data Reliability and Revenue Analytics Platform

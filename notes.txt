@@ -4812,3 +4812,300 @@ Further CTE practice is pending.
 ============================================================
 END OF DAY 06 — TOPIC 01 NOTES
 ============================================================
+
+============================================================
+DAY 06 — TOPIC 02
+CTE WITH JOIN AND GROUP BY
+============================================================
+
+1. TOPIC OBJECTIVE
+------------------
+
+Learn how to combine:
+
+- Common Table Expressions (CTE)
+- INNER JOIN
+- GROUP BY
+- COUNT(*)
+- SUM()
+
+These concepts are frequently used together in
+business reporting and data transformation.
+
+
+2. BUSINESS REQUIREMENT
+-----------------------
+
+RetailOps360 needs a customer-wise delivered orders report.
+
+Required columns:
+
+- Customer ID
+- Customer Name
+- Delivered Order Count
+- Delivered Order Amount
+
+Business Rule:
+
+Include only orders with status DELIVERED.
+
+
+3. WHY DO WE USE A CTE?
+-----------------------
+
+The CTE filters delivered orders before the final report.
+
+CTE Name:
+delivered_orders
+
+The CTE provides a named query result that can be
+referenced by the following SQL statement.
+
+
+4. WHY DO WE USE INNER JOIN?
+----------------------------
+
+Customer names are stored in dbo.customers.
+
+Order information is stored in dbo.orders.
+
+INNER JOIN connects customer records with delivered
+order records using customer_id.
+
+Only matching records are included.
+
+
+5. WHY DO WE USE GROUP BY?
+--------------------------
+
+GROUP BY combines records into groups based on
+specified column values.
+
+In this report, we group by:
+
+- customer_id
+- customer_name
+
+This produces customer-wise calculations.
+
+COUNT(*) calculates the delivered order count.
+
+SUM(order_amount) calculates delivered order amounts.
+
+
+6. VERIFIED SQL QUERY
+---------------------
+
+WITH delivered_orders AS
+(
+    SELECT
+        o.customer_id,
+        o.order_amount
+    FROM dbo.orders AS o
+    WHERE o.order_status = N'DELIVERED'
+)
+SELECT
+    c.customer_id,
+    c.customer_name,
+    COUNT(*) AS delivered_order_count,
+    SUM(d.order_amount) AS delivered_total_amount
+FROM dbo.customers AS c
+INNER JOIN delivered_orders AS d
+    ON c.customer_id = d.customer_id
+GROUP BY
+    c.customer_id,
+    c.customer_name
+ORDER BY c.customer_id;
+GO
+
+
+7. QUERY EXECUTION LOGIC
+------------------------
+
+Step 1:
+Retrieve delivered orders using the CTE.
+
+Step 2:
+Connect the CTE with the customers table.
+
+Step 3:
+Match records using customer_id.
+
+Step 4:
+Group matching records customer-wise.
+
+Step 5:
+Calculate COUNT(*) and SUM().
+
+Step 6:
+Display the final report sorted by customer ID.
+
+
+8. VERIFIED RESULTS
+-------------------
+
+Customer ID: 101
+Customer Name: RAVI
+Delivered Order Count: 1
+Delivered Total Amount: 1500.00
+
+Customer ID: 103
+Customer Name: MANI
+Delivered Order Count: 1
+Delivered Total Amount: 750.00
+
+Customer ID: 104
+Customer Name: SUVARNA
+Delivered Order Count: 1
+Delivered Total Amount: 1250.00
+
+Total Customer Groups: 3
+
+All results verified in SQL Server.
+
+
+9. IMPORTANT GROUP BY RULE
+--------------------------
+
+In SQL Server, normal columns selected alongside
+aggregate calculations must be included in GROUP BY
+unless they are themselves aggregated.
+
+Example:
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    COUNT(*) AS total_rows
+FROM dbo.customers AS c
+GROUP BY
+    c.customer_id,
+    c.customer_name;
+GO
+
+Verified Result:
+
+8 customers.
+Each customer has total_rows = 1.
+
+Reason:
+
+customer_id is the primary key, so each customer
+appears once in the customers table.
+
+This query counts customer records, not orders.
+
+
+10. COMMON SQL ERROR
+--------------------
+
+SQL Server Error:
+Msg 8120
+
+Cause:
+
+A normal column appears in SELECT but is missing
+from GROUP BY and is not aggregated.
+
+Example:
+
+SELECT
+    c.customer_id,
+    c.customer_name,
+    COUNT(*)
+FROM dbo.customers AS c
+GROUP BY c.customer_id;
+
+The query is invalid because customer_name is
+missing from GROUP BY.
+
+Solution:
+
+Include both customer_id and customer_name
+in GROUP BY.
+
+
+11. REAL-WORLD ENGINEERING LESSONS
+----------------------------------
+
+1. Understand the business requirement first.
+
+2. Confirm which order statuses should be included.
+
+3. Filter records according to business rules.
+
+4. Join tables using the correct relationship keys.
+
+5. Define the expected reporting level.
+
+6. Use GROUP BY for customer-wise calculations.
+
+7. Validate aggregates against source records.
+
+8. Verify whether the report should include customers
+   without matching orders.
+
+9. Do not confuse customer counts with order counts.
+
+
+12. INTERVIEW QUESTIONS
+-----------------------
+
+Q1. Why do we combine CTE and JOIN?
+
+Answer:
+A CTE organizes intermediate query logic.
+JOIN combines related data from multiple sources.
+
+
+Q2. Why is GROUP BY required?
+
+Answer:
+GROUP BY creates groups of records so aggregate
+functions can calculate results per group.
+
+
+Q3. What happens if a normal selected column is
+missing from GROUP BY in SQL Server?
+
+Answer:
+SQL Server raises an error when the column is
+neither grouped nor aggregated.
+
+
+Q4. Why did the customers-only GROUP BY query
+return total_rows = 1 for every customer?
+
+Answer:
+Each customer_id is unique in the customers table.
+
+
+Q5. Why are customers without delivered orders
+missing from the current report?
+
+Answer:
+INNER JOIN includes only customers with matching
+records in the delivered_orders CTE.
+
+
+13. PRACTICAL STATUS
+--------------------
+
+CTE Filtering:
+Completed and verified.
+
+CTE with INNER JOIN:
+Completed and verified.
+
+CTE with JOIN and GROUP BY:
+Completed and verified.
+
+GROUP BY Column Validation:
+Completed and verified.
+
+Day 06 Topic 02:
+Completed.
+
+============================================================
+END OF DAY 06 — TOPIC 02 NOTES
+============================================================
