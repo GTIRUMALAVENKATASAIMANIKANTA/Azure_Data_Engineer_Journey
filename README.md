@@ -10,28 +10,40 @@ The goal is to develop skills in data ingestion, transformation, storage, data q
 
 The learning roadmap includes:
 
-- **SQL:** Relational databases, joins, window functions, and data modeling.
-- **Python:** Data processing, automation, and ETL development.
-- **Azure Data Factory:** Data ingestion, orchestration, and pipeline monitoring.
-- **Azure Data Lake Storage Gen2:** Cloud storage and data lake architecture.
-- **Azure Databricks:** Distributed data processing.
-- **PySpark:** Data transformations and large-scale processing.
-- **Delta Lake:** Reliable data storage and incremental processing.
-- **Git and GitHub:** Version control and project documentation.
+- **SQL Server:** Advanced SQL, joins, CTEs, window functions, and query optimization.
+- **Python:** Programming, Pandas, REST APIs, ETL, and automation.
+- **Azure:** Azure SQL, ADLS Gen2, Azure Data Factory, and cloud fundamentals.
+- **Azure Databricks:** PySpark, distributed processing, and Delta Lake.
+- **Data Architecture:** Medallion architecture, incremental loading, and CDC.
+- **Data Modeling:** Fact tables, dimension tables, star schemas, and SCD.
+- **Power BI:** Power Query, DAX, dashboards, and data visualization.
+- **Azure AI:** Azure AI Search, embeddings, RAG, and AI-assisted analytics.
+- **Production Engineering:** Data quality, testing, monitoring, security, and CI/CD.
+- **Git and GitHub:** Version control and technical documentation.
 
 ## Learning Progress
 
 | Module | Status |
 |---|---|
 | 01 — Data Engineering Fundamentals | Completed |
-| 02 — SQL and Database Development | In progress |
-| 03 — Python for Data Engineering | Planned |
-| 04 — Azure Storage and ADLS Gen2 | Planned |
+| 02 — SQL and Advanced Database Development | In Progress |
+| 03 — Python, Pandas, APIs, and ETL | Planned |
+| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Planned |
 | 05 — Azure Data Factory | Planned |
 | 06 — Azure Databricks and PySpark | Planned |
-| 07 — Delta Lake and Medallion Architecture | Planned |
-| 08 — Production Reliability and Monitoring | Planned |
-| 09 — RetailOps 360 Capstone Project | Planned |
+| 07 — Delta Lake, Medallion Architecture, and CDC | Planned |
+| 08 — Data Modeling and Data Warehousing | Planned |
+| 09 — Power BI, Power Query, and DAX | Planned |
+| 10 — Security, Monitoring, Testing, and CI/CD | Planned |
+| 11 — Azure AI, Embeddings, and RAG | Planned |
+| 12 — RetailOps 360 Capstone Project | Planned |
+
+**Target Completion:** January 31, 2027
+
+**Daily Study Target:** 8 hours
+
+Every module includes deep learning, industry use cases, hands-on labs,
+troubleshooting, interview Q&A, notes, and GitHub documentation.
 
 ## Module 01 — Data Engineering Fundamentals
 
@@ -341,6 +353,10 @@ The planned capstone will simulate a retail business processing orders, customer
 - Late-arriving data processing
 - Pipeline failure investigation and recovery
 - Monitoring and operational documentation
+- Power BI dashboards and DAX business metrics
+- Fact and dimension data modeling
+- Security, CI/CD, and production reliability
+- Azure AI-powered incident investigation and RAG
 
 Implementation details and verified results will be added as the project progresses.
 
