@@ -10,40 +10,54 @@ The goal is to develop skills in data ingestion, transformation, storage, data q
 
 The learning roadmap includes:
 
-- **SQL Server:** Advanced SQL, joins, CTEs, window functions, and query optimization.
-- **Python:** Programming, Pandas, REST APIs, ETL, and automation.
-- **Azure:** Azure SQL, ADLS Gen2, Azure Data Factory, and cloud fundamentals.
-- **Azure Databricks:** PySpark, distributed processing, and Delta Lake.
-- **Data Architecture:** Medallion architecture, incremental loading, and CDC.
-- **Data Modeling:** Fact tables, dimension tables, star schemas, and SCD.
-- **Power BI:** Power Query, DAX, dashboards, and data visualization.
-- **Azure AI:** Azure AI Search, embeddings, RAG, and AI-assisted analytics.
-- **Production Engineering:** Data quality, testing, monitoring, security, and CI/CD.
-- **Git and GitHub:** Version control and technical documentation.
+- **SQL Server:** T-SQL, joins, CTEs, window functions, views, stored procedures, transactions, indexes, execution plans, and performance tuning.
+- **Python:** Programming fundamentals, virtual environments, Pandas, REST APIs, CSV, JSON, Parquet, logging, testing, and ETL automation.
+- **Azure Fundamentals:** Azure Portal, Azure CLI, subscriptions, resource groups, regions, networking basics, and cost management.
+- **Azure Storage:** Azure SQL, ADLS Gen2, storage accounts, containers, RBAC, and ACLs.
+- **Azure Data Factory:** Linked services, datasets, integration runtimes, copy activities, parameters, triggers, monitoring, and error handling.
+- **Azure Databricks:** PySpark, Spark SQL, distributed processing, Auto Loader, Unity Catalog, Lakeflow Jobs, and Lakeflow Pipelines.
+- **Delta Lake:** Medallion architecture, MERGE, incremental loading, CDC, checkpointing, schema evolution, and optimization.
+- **Data Modeling:** Fact tables, dimension tables, star schemas, surrogate keys, SCD Type 1 and Type 2, and data warehousing.
+- **Power BI:** Power Query, DAX, semantic models, dashboards, Power BI Service, scheduled refresh, and row-level security.
+- **Production Engineering:** Data quality, automated testing, GitHub Actions, CI/CD, monitoring, security, governance, recovery, and cost optimization.
+- **Azure AI:** Microsoft Foundry, Azure OpenAI, Azure AI Search, embeddings, vector search, RAG, evaluation, and AI-assisted analytics.
+- **Git and GitHub:** Version control, branching, pull requests, project documentation, and collaborative development.
 
 ## Learning Progress
 
-| Module | Status |
-|---|---|
-| 01 — Data Engineering Fundamentals | Completed |
-| 02 — SQL and Advanced Database Development | In Progress |
-| 03 — Python, Pandas, APIs, and ETL | Planned |
-| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Planned |
-| 05 — Azure Data Factory | Planned |
-| 06 — Azure Databricks and PySpark | Planned |
-| 07 — Delta Lake, Medallion Architecture, and CDC | Planned |
-| 08 — Data Modeling and Data Warehousing | Planned |
-| 09 — Power BI, Power Query, and DAX | Planned |
-| 10 — Security, Monitoring, Testing, and CI/CD | Planned |
-| 11 — Azure AI, Embeddings, and RAG | Planned |
-| 12 — RetailOps 360 Capstone Project | Planned |
+| Module | Core Topics and Tools | Status |
+|---|---|---|
+| 01 — Data Engineering Fundamentals | ETL/ELT, OLTP/OLAP, batch/streaming, business requirements, SLAs, data contracts, file formats | Completed |
+| 02 — SQL and Advanced Database Development | SQL Server, joins, CTEs, window functions, views, stored procedures, transactions, indexes, execution plans, query tuning | In Progress |
+| 03 — Python, Pandas, APIs, and ETL | Python, Pandas, Requests, PyArrow, Pytest, CSV/JSON/Parquet, logging, exception handling | Planned |
+| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security | Planned |
+| 05 — Azure Data Factory | Linked services, datasets, integration runtimes, copy activities, data flows, parameters, triggers, retries, monitoring | Planned |
+| 06 — Azure Databricks and PySpark | Spark architecture, DataFrames, transformations, joins, partitioning, shuffles, Unity Catalog, Auto Loader, Lakeflow Jobs | Planned |
+| 07 — Delta Lake, Medallion Architecture, and CDC | Bronze/Silver/Gold, Delta MERGE, UPSERT, CDC, watermarks, checkpointing, schema evolution, OPTIMIZE, VACUUM | Planned |
+| 08 — Data Modeling and Data Warehousing | Facts, dimensions, star schema, snowflake schema, surrogate keys, SCD Type 1/2, data marts, reconciliation | Planned |
+| 09 — Power BI, Power Query, and DAX | Power BI Desktop, Power Query, DAX, semantic models, KPIs, dashboards, Power BI Service, refresh, RLS | Planned |
+| 10 — Security, Monitoring, Testing, and CI/CD | Key Vault, Managed Identity, Microsoft Entra ID, GitHub Actions, Azure Monitor, Log Analytics, alerts, governance, lineage, costs | Planned |
+| 11 — Azure AI, Embeddings, and RAG | Microsoft Foundry, Azure OpenAI, Azure AI Search, chunking, embeddings, hybrid/vector search, RAG, evaluation, AI security | Planned |
+| 12 — RetailOps 360 Capstone Project | End-to-end Azure pipelines, data quality, incremental loads, Power BI, AI integration, monitoring, security, testing, documentation | Planned |
 
 **Target Completion:** January 31, 2027
 
-**Daily Study Target:** 8 hours
+**Daily Study Target:** 10 hours
 
-Every module includes deep learning, industry use cases, hands-on labs,
-troubleshooting, interview Q&A, notes, and GitHub documentation.
+Every module follows the complete learning workflow:
+
+1. Deep theoretical explanation from beginner level.
+2. Real-world business requirements and industry use cases.
+3. Detailed query/code explanation and visualization.
+4. Hands-on implementation and output verification.
+5. Troubleshooting, performance, and security practices.
+6. Technical interview questions and answers.
+7. Practical notes in notes.txt.
+8. SQL, Python, and project source files.
+9. Professional README documentation.
+10. Git commit and GitHub push.
+
+A topic is marked completed only after hands-on verification.
 
 ## Module 01 — Data Engineering Fundamentals
 
@@ -345,18 +359,22 @@ The planned capstone will simulate a retail business processing orders, customer
 
 **Planned capabilities:**
 
-- Multi-source data ingestion
-- Incremental data loading
-- Bronze, Silver, and Gold data layers
-- Data validation and duplicate detection
-- Revenue and refund reconciliation
-- Late-arriving data processing
-- Pipeline failure investigation and recovery
-- Monitoring and operational documentation
-- Power BI dashboards and DAX business metrics
-- Fact and dimension data modeling
-- Security, CI/CD, and production reliability
-- Azure AI-powered incident investigation and RAG
+- Multi-source retail data ingestion from SQL databases, files, and APIs
+- Azure Data Factory pipeline development and orchestration
+- Azure Data Lake Storage Gen2 integration
+- Bronze, Silver, and Gold Delta Lake architecture
+- Databricks and PySpark transformations
+- Incremental processing, CDC, and late-arriving data handling
+- Duplicate detection, missing-value checks, and data quality validation
+- Fact and dimension modeling with SCD implementation
+- Revenue, payment, and refund reconciliation
+- Power BI sales, revenue, and operational dashboards
+- Pipeline monitoring, alerting, retries, and failure recovery
+- Azure Key Vault, managed identities, and secure data access
+- GitHub-based version control, testing, and CI/CD
+- Data governance, lineage, and cloud cost monitoring
+- Azure AI Search, embeddings, and RAG-based incident investigation
+- Production documentation, architecture diagrams, and interview demonstrations
 
 Implementation details and verified results will be added as the project progresses.
 
