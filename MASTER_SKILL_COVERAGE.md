@@ -1,0 +1,241 @@
+# Master Skill Coverage, Prerequisite Audit & Job-Readiness Tracker
+
+**Track:** Azure Data Engineering + AI + Power BI | **Audit date:** 2026-12-04 | **Goal:** 2027-01-31 for core job-readiness, with extended rare/legacy reference study thereafter.
+
+> This is the consolidated syllabus and evidence tracker for the existing 12-module learning journey. `README.md`, `notes.txt` and all previous SQL practicals remain authoritative historical records. This tracker does not claim that every vendor feature has been mastered or can be exhaustively practiced within the target date.
+
+## Non-negotiable teaching rules
+
+1. **Mentioned ≠ taught ≠ exercised ≠ verified ≠ job-ready.** A feature used incidentally in another SQL query does not count as a completed lesson.
+2. Prerequisite-first learning: terminology, all relevant options/parameters, syntax, internal behavior, real industry use, when/not to use, security, performance, edge cases, error handling, Q&A and hands-on output.
+3. **One small hands-on exercise at a time** in beginner-friendly Romanized Telugu-English. Verify the user's output and debug before the next exercise.
+4. Each verified concept gets `notes.txt`, safe runnable SQL/Python/project source, expected/actual output, README entry and explicit Git commit. No secrets/logs staged.
+5. Track core, advanced, niche/obscure, platform-specific, legacy and deprecated features separately. Deprecated, costly, inaccessible or unsafe features may be **REFERENCE REVIEWED** or **LAB BLOCKED**; never mark such items VERIFIED.
+6. Before beginning each module, compare current official vendor references, version/release notes and the syllabus. Add newly discovered subfeatures into this tracker. No finite course can guarantee every undocumented or future feature.
+7. A local SQL Server simulation is not an Azure cloud deployment. Do not infer practical cloud experience from notes alone.
+8. Two objectives: **A. Independently perform actual data engineering work** (deadline priority) and **B. Broad specialist/obscure reference mastery** (extended track). Both remain visible.
+
+**Status legend:** `NOT STARTED`, `PARTIAL`, `IN PROGRESS`, `VERIFIED LOCAL`, `VERIFIED CLOUD`, `REFERENCE REVIEWED`, `LAB BLOCKED`, `JOB READY`.
+
+## Current 12-module roadmap
+
+| Module | Coverage | Actual status |
+|---|---|---|
+| 01 | DE fundamentals, ETL/ELT, system and data concepts | Intro completed locally |
+| 02 | Microsoft SQL Server 2025 and T-SQL | Day 1–6 Topic 4 verified; prerequisites/advanced pending |
+| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | Planned in this repository |
+| 04 | Azure foundation, Azure SQL, ADLS Gen2 | Planned |
+| 05 | Azure Data Factory, orchestration and integration runtimes | Planned |
+| 06 | Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow | Planned |
+| 07 | Delta Lake, Medallion, CDC and incremental processing | Planned |
+| 08 | Data modeling, SQL warehousing, star schemas, SCD | Planned |
+| 09 | Power BI Desktop/Service, Power Query M, DAX | Planned |
+| 10 | Security, monitoring, data quality, testing, CI/CD | Planned |
+| 11 | Azure OpenAI/Foundry, Azure AI Search, embeddings, RAG | Planned |
+| 12 | RetailOps360 production-style capstone and job preparation | Planned |
+
+## Verified historical work — preserve, do not redo unnecessarily
+
+- [x] Day 1: database/table creation, INSERT/SELECT, primary key duplicate rejection, counts.
+- [x] Day 2: comparisons/logical filters, ORDER BY, DISTINCT, SQL NULL vs blank, data quality.
+- [x] Day 3: `dbo.orders` and sample order constraints, SUM/AVG/MIN/MAX/COUNT, GROUP BY/HAVING.
+- [x] Day 4: INNER/LEFT/RIGHT/FULL joins, anti joins, ON vs WHERE, simulated orphan reconciliation.
+- [x] Day 5: scalar/multi-row/correlated subqueries, IN/NOT IN/EXISTS and NULL behavior.
+- [x] Day 6 Topic 1: CTE fundamentals and derived-table comparison.
+- [x] Day 6 Topic 2: CTE with INNER JOIN and aggregation.
+- [x] Day 6 Topic 3: multiple CTEs and business-total filtering; Q&A.
+- [x] Day 6 Topic 4: CTE with LEFT JOIN; COUNT(*) vs COUNT(column), ON vs WHERE; Q&A and script test.
+
+**Source evidence:** `notes.txt`, `README.md` and nine `sql/day01_*.sql` to `sql/day06_*.sql` files already tracked. The presence of a script proves only its described exercise, not all adjacent language features.
+
+**Exact pause point:** Day 6 Topic 5 — CTE vs temporary table: introduction given; first temp-table practical **NOT YET VERIFIED**. Repair foundational gaps before resuming.
+
+## Prerequisite repair — 22 grouped SQL gaps
+
+| ID | Topic that still needs complete theory + lab + Q&A | Audit status |
+|---|---|---|
+| F01 | Data types: all families, signed/unsigned ranges, storage sizes, type choices | PARTIAL |
+| F02 | Precision, scale, decimal/money vs float, rounding and overflow | PARTIAL |
+| F03 | Unicode, CHAR/VARCHAR/NCHAR/NVARCHAR, bytes, collation | PARTIAL |
+| F04 | CAST/CONVERT/TRY_CAST/TRY_CONVERT, style codes, implicit conversion | PARTIAL |
+| F05 | CREATE/ALTER/DROP/TRUNCATE, safe schema evolution | NOT STARTED |
+| F06 | IDENTITY, DEFAULT, UNIQUE, composite keys, constraints and cascades | PARTIAL |
+| F07 | INSERT...SELECT, DELETE, UPDATE safely, OUTPUT clause, validation | PARTIAL |
+| F08 | BETWEEN, LIKE patterns/ESCAPE, TOP, OFFSET/FETCH | PARTIAL |
+| F09 | CASE WHEN, IIF and conditional expressions | NOT STARTED |
+| F10 | ISNULL, COALESCE, NULLIF and NULL-safe metrics | NOT STARTED |
+| F11 | String functions, TRIM, SUBSTRING, CONCAT, REPLACE, CHARINDEX, STRING_AGG | PARTIAL |
+| F12 | Date/time functions DATEADD, DATEDIFF, DATEPART, EOMONTH, UTC | NOT STARTED |
+| F13 | Arithmetic, ROUND, CEILING, FLOOR, integer division, overflow | NOT STARTED |
+| F14 | SELF JOIN, CROSS JOIN, composite joins, duplication traps | NOT STARTED |
+| F15 | ER diagrams, PK/FK modeling, normalization 1NF/2NF/3NF | NOT STARTED |
+| F16 | Conditional aggregates and reconciled business metrics | NOT STARTED |
+| F17 | UNION, UNION ALL, EXCEPT, INTERSECT | PARTIAL |
+| F18 | Metadata: INFORMATION_SCHEMA, sys schema/catalog views | PARTIAL |
+| F19 | T-SQL DECLARE, SET, IF/ELSE, WHILE, batches and GO | NOT STARTED |
+| F20 | SQL permissions, parameterization, injection defense | PARTIAL |
+| F21 | Daily/monthly and fiscal-date reporting | NOT STARTED |
+| F22 | Reproducible schema, seed data, integration checks, clean-up | NOT STARTED |
+
+**Repair order:** F01–F04 → F05–F07 → F08–F13 → F14–F18 → F19–F22. The statuses describe **structured teaching/lab evidence**, not whether a function was ever mentioned.
+
+## Full feature inventory by technology
+
+All checkboxes start unchecked unless explicitly verified above. Break grouped categories into granular per-feature/per-option child items during each module, using the correct official version reference.
+
+### SQL Server 2025 / T-SQL — core, advanced, obscure and legacy
+
+- [ ] Exact/approximate numeric, date/time, character/binary, Unicode, JSON/vector/version, XML, GUID, rowversion, hierarchyid, geography/geometry, sql_variant, user-defined data types.
+- [ ] Legacy types `text`, `ntext`, `image`; syntax deprecations, compatibility levels, data-type conversion consequences.
+- [ ] Database and table DDL, constraints, IDENTITY, sequences, computed columns, DEFAULT, CHECK, FK, cascade, schema migrations.
+- [ ] DML/queries: INSERT/SELECT/UPDATE/DELETE/OUTPUT/TRUNCATE/MERGE, sorting, pagination, filters, NULL/UNKNOWN, types of expressions.
+- [ ] Full scalar functions: text, numeric, date/time, system, JSON/XML, conversion and NULL-handling families.
+- [ ] Aggregate and grouping extensions: DISTINCT, conditional aggregations, GROUPING SETS/ROLLUP/CUBE.
+- [ ] JOINs including SELF/CROSS/semi/anti/APPLY, join grain/cardinality, composite keys; subqueries and set operators.
+- [ ] CTE single/multiple/recursive, MAXRECURSION/scope, temp tables, table variables, TVPs and tempdb.
+- [ ] OVER/window functions: ROW_NUMBER/RANK/DENSE_RANK/NTILE/LAG/LEAD, frames, running totals, PIVOT and UNPIVOT.
+- [ ] Programmability: variables/control flow, stored procedures, views, indexed views, UDFs, dynamic SQL and safe parameterization.
+- [ ] Transactions, ACID, isolation, locking/deadlocks, snapshot, error-handling TRY/CATCH/THROW, savepoints.
+- [ ] Clustered/nonclustered/filtered/columnstore indexes, statistics, plans, Query Store, SARGability, parallel plans, partitioning, compression.
+- [ ] CDC, Change Tracking, temporal tables, bulk load, SQL Agent, catalog/DMV monitoring, permissions, RLS, encryption, backups/recovery.
+- [ ] Less-used SQL features: graph, triggers, cursors, CLR, Service Broker, linked servers, XQuery, spatial and specialized administrative APIs.
+- [ ] SQL production project: stable retail dataset, full schema, audit metrics, edge cases, tests, tuning and incident runbook.
+
+### Python, APIs, Pandas, NumPy, Arrow, Parquet
+
+- [ ] Python grammar, types, casting, truthiness, operators, functions, comprehensions, generator/iterator protocol, closures, decorators, classes, dataclasses.
+- [ ] Standard library modules, pathlib/IO, CSV/JSON, datetime/time zones, regular expressions, logging, argparse, typing, context managers, errors.
+- [ ] venv, pip, pyproject, packaging, dependency pinning, tests/pytest, mocks, security and configuration.
+- [ ] Threading, multiprocessing, asyncio, interpreter/memory internals, performance profiling and rare advanced language constructs.
+- [ ] REST/HTTP API methods, headers, pagination, OAuth, rate limits, retries, timeouts, error codes, idempotent extraction.
+- [ ] SQL connectivity, parameterized statements, transactions, connection pools, bulk inserts.
+- [ ] NumPy ndarray/dtypes/shape/broadcasting/vectorization; Pandas Series/DataFrame, join/groupby/window/missing values, schemas.
+- [ ] Arrow columnar structures and Parquet schema, compression, row groups, partitions, null/dictionary encodings and compatibility.
+- [ ] Independent ticket: paginated API -> validated, reliable Parquet output + SQL audit with unit/integration tests.
+
+### Linux, Git, GitHub and real team workflow
+
+- [ ] Shell, filesystem, permissions, pipelines, redirects, sed/awk/grep, systemctl, cron, logs, networking and Bash scripting.
+- [ ] Git init/add/commit/log/diff, branch/merge/rebase/stash/reset/reflog, recovery, bisect, cherry-pick, tags and rare plumbing commands.
+- [ ] GitHub branches, PRs, reviews, issues, protected secrets, releases, GitHub Actions, CI/CD and workflows.
+- [ ] Product tickets, Definition of Done, acceptance criteria, daily standups, runbooks, code review and postmortems.
+
+### Azure Foundation, Azure SQL and ADLS Gen2
+
+- [ ] Tenant/subscription/resource groups/regions/tags, Azure Portal, CLI, resource deployment, Bicep, budgets, quotas and safe clean-up.
+- [ ] Microsoft Entra ID, RBAC, Azure ADLS ACLs, managed identity, service principal, Key Vault, least privilege.
+- [ ] VNet, subnets, private endpoints, DNS, storage firewall, endpoints, TLS and troubleshooting.
+- [ ] ADLS hierarchical namespace, containers/filesystems, directories, lifecycle, tiers, redundancy, encryption, versioning and soft delete.
+- [ ] Azure SQL connections, scaling, performance, backups, monitoring, migration, Azure-vs-SQL Server differences, auth and auditing.
+- [ ] Advanced cloud permissions, policy, diagnostic settings, resource locks and deployment recovery.
+
+### Azure Data Factory
+
+- [ ] Factory, pipelines, datasets, linked services, Azure/self-hosted/SSIS integration runtimes, Copy Activity.
+- [ ] Connectors (SQL/REST/Blob/ADLS etc), datasets, mappings, file formats, schema drift, secure parameters, dynamic expressions.
+- [ ] All relevant control-flow activity families: Lookup, Get Metadata, ForEach, Until, Switch, If, Web, Fail, Execute Pipeline, variables.
+- [ ] Mapping Data Flows, Spark compute, transformations, debug, optimization, supported features.
+- [ ] Schedule/tumbling/event triggers, watermark incremental ingestion, concurrency, backfill, retry, timeout and dependency handling.
+- [ ] Monitoring, alerts, secrets, managed networks, Git integration, publish/CI-CD, deployment templates, connector-specific rare options.
+- [ ] Ticket: safely recover failed SQL-to-ADLS incremental loads without duplication.
+
+### Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow
+
+- [ ] Workspaces, jobs, notebooks, clusters/serverless, access modes, cluster policies, Git folders and cost.
+- [ ] Spark architecture: driver, executors, jobs/stages/tasks, DAG, lazy evaluation, Catalyst and physical plans.
+- [ ] DataFrames, RDD, Spark SQL, schemas, null/ANSI behavior, arrays/maps/structs and supported APIs.
+- [ ] DataFrame transformations/joins/groupby/windows/UDF, streaming microbatches, checkpointing, watermark and state stores.
+- [ ] Performance: partitions, shuffle, skew, broadcast, caching, spills, AQE and OOM troubleshooting.
+- [ ] Unity Catalog privileges, tables, volumes, lineage, Auto Loader/cloudFiles, Lakeflow Jobs/Pipelines and expectations.
+- [ ] Advanced Spark SQL functions, API-specific options, platform versions and operational failure drills.
+
+### Delta Lake, Warehousing and Modeling
+
+- [ ] Bronze/Silver/Gold, Delta log/ACID, snapshots, schema enforcement/evolution, writes, MERGE/UPSERT, CDC/change data feed.
+- [ ] SCD1/SCD2, watermarks, late-arriving events, reruns, checkpoint/restart, idempotency and reconciliation.
+- [ ] OPTIMIZE, VACUUM, time travel, retention, compaction, clustering/ZORDER and Delta protocol/version features.
+- [ ] ERDs, 1NF/2NF/3NF, OLTP/OLAP, star/snowflake, fact/dimension grain, surrogate keys, date dimension and bridge tables.
+
+### Power BI, Power Query M and DAX
+
+- [ ] Power BI Desktop/Service, workspaces, data modes (Import/DirectQuery/Direct Lake), gateways, refresh and licensing.
+- [ ] Power Query M syntax, types, transforms, joins, functions, query folding and incremental refresh.
+- [ ] Relationships, cardinality, cross-filtering, model quality; DAX filter/row context, CALCULATE, iterators, dates, advanced functions.
+- [ ] Measures/columns/tables, calculation groups, dynamic formats, virtual tables, semantics and DAX performance.
+- [ ] Reports, accessibility, visuals, drillthrough/bookmarks, RLS/OLS, deployment, XMLA and REST APIs.
+
+### Fabric, Synapse, KQL and streaming
+
+- [ ] Fabric OneLake, Lakehouse/Warehouse, shortcuts, mirroring, capacity, governance, SQL endpoints.
+- [ ] Synapse serverless/dedicated SQL, external tables, lake queries and version/service differences.
+- [ ] Azure Event Hubs, eventstreams, Eventhouse, KQL, Structured Streaming, late events and backpressure.
+
+### Production Engineering, Azure AI and RAG
+
+- [ ] Data contracts, unit/integration/E2E tests, CI/CD, IaC, approvals, dev/test/prod security and rollback.
+- [ ] Data SLAs/SLOs, freshness/completeness, logs, metrics, alerts, incident triage and postmortems.
+- [ ] Purview/catalog/lineage, encryption/RBAC, private networking, cost controls, disaster recovery.
+- [ ] Azure OpenAI/Foundry, API versions/models, embeddings, vector similarity, chunking and Azure AI Search index fields.
+- [ ] Keyword/vector/hybrid/semantic retrieval, RAG grounding and evaluation, prompt injection defense, PII and access control.
+- [ ] RetailOps360 capstone: SQL/API/CSV -> ADLS -> ADF -> PySpark -> Delta -> Warehouse -> Power BI -> RAG with full operational runbooks.
+
+## Job-readiness tickets and acceptance criteria
+
+| Ticket | Work a team may assign | Observable passing proof |
+|---|---|---|
+| T01 | Fix duplicate customers, missing keys, wrong delivered-order counts | Correct SQL, counts, unit tests, explanation |
+| T02 | Load external API to raw data | Pagination, rate limits, backoff, timeout, logs, validated file |
+| T03 | Implement secure ADLS ingestion | ACL/RBAC + identity, correct raw structure, cost/teardown |
+| T04 | Build ADF incremental pipeline | Watermark, schedule, recovery, safe rerun |
+| T05 | Transform data with PySpark | Bronze/Silver tests, partition/skew evidence |
+| T06 | Implement Delta MERGE and SCD2 | No duplicates, correct history, late-data test |
+| T07 | Model a data warehouse | Fact/dimension grain, metrics reconciliation |
+| T08 | Build Power BI reporting | DAX metric checks, refresh, permission tests |
+| T09 | Troubleshoot broken production pipeline | Root-cause timeline, repair, incident report |
+| T10 | Optimize slow query/Spark job | Before/after benchmark and plan |
+| T11 | Deploy securely via CI/CD | Tests, secrets handling, PR, approvals, rollback |
+| T12 | Build RAG incident search | Retrieval/grounding evaluation and access control |
+
+**JOB READY gate:** Independently clarify requirements, plan, implement, test negative cases, debug a deliberately broken pipeline, measure cost/performance, explain each design choice, commit reviewed code, deploy/monitor and communicate as a professional. Practice mock SQL/Python/Azure/Spark/Power BI/AI technical interviews and a full project walkthrough.
+
+## Evidence template for every individual feature
+
+```text
+Feature ID + technology/version:
+Official documentation URL + checked date:
+Preconditions / dependencies:
+Definition, syntax, documented options and alternatives:
+When to use / when not to use:
+Internals, security, performance and cost:
+Business ticket + input data:
+Expected result:
+User-verified actual result:
+Negative/edge-case tests + troubleshooting:
+Interview Q&A / independent challenge:
+notes.txt / source path / README / commit SHA:
+Status (NOT STARTED / PARTIAL / IN PROGRESS / VERIFIED LOCAL / VERIFIED CLOUD / REFERENCE REVIEWED / LAB BLOCKED / JOB READY):
+```
+
+## Official source of truth for version-specific details
+
+- [SQL Server 2025 T-SQL language reference](https://learn.microsoft.com/en-us/sql/t-sql/language-reference?view=sql-server-ver17)
+- [SQL Server 2025 release changes](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025?view=sql-server-ver17)
+- [Python language reference](https://docs.python.org/3/reference/)
+- [Python standard library](https://docs.python.org/3/library/)
+- [Pandas reference](https://pandas.pydata.org/docs/reference/index.html)
+- [PyArrow Python](https://arrow.apache.org/docs/python/)
+- [Azure Data Factory docs](https://learn.microsoft.com/en-us/azure/data-factory/)
+- [Azure Databricks docs](https://learn.microsoft.com/en-us/azure/databricks/)
+- [ADLS Gen2 introduction](https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction)
+- [PySpark reference](https://spark.apache.org/docs/latest/api/python/reference/index.html)
+- [Delta Lake docs](https://docs.delta.io/)
+- [Power BI docs](https://learn.microsoft.com/en-us/power-bi/)
+- [DAX function reference](https://learn.microsoft.com/en-us/dax/dax-function-reference)
+- [Microsoft Fabric docs](https://learn.microsoft.com/en-us/fabric/)
+- [Fabric Data Engineer DP-700 skills](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700)
+- [Azure AI Search docs](https://learn.microsoft.com/en-us/azure/search/)
+- [Microsoft Foundry docs](https://learn.microsoft.com/en-us/azure/ai-foundry/)
+- [Git reference](https://git-scm.com/docs)
+- [GitHub Actions docs](https://docs.github.com/en/actions)
+
+**Review rule:** New version -> new audit -> update feature inventory. A checked heading is not proof of every parameter; break down each source's feature/options when that technology starts.

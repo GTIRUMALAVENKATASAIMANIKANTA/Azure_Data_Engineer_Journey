@@ -1,5 +1,7 @@
 # Azure Data Engineering Journey
 
+> **Master skill coverage + job-readiness tracker:** [MASTER_SKILL_COVERAGE.md](MASTER_SKILL_COVERAGE.md) — official references, full curriculum, SQL gap audit, practice evidence and work tickets.
+
 ## About This Repository
 
 This repository documents my structured, hands-on learning journey in Azure Data Engineering, progressing from foundational concepts to practical data pipelines and production-style engineering scenarios.
