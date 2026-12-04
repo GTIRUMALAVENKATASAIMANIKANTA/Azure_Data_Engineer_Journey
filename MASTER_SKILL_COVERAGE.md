@@ -1,6 +1,6 @@
 # Master Skill Coverage, Prerequisite Audit & Job-Readiness Tracker
 
-**Track:** Azure Data Engineering + AI + Power BI | **Audit date:** 2026-12-04 | **Goal:** 2027-01-31 for core job-readiness, with extended rare/legacy reference study thereafter.
+**Track:** Azure Data Engineering + AI + Power BI | **Audit date:** 2026-12-04 | **Coverage:** Core, advanced, rare and legacy features.
 
 > This is the consolidated syllabus and evidence tracker for the existing 12-module learning journey. `README.md`, `notes.txt` and all previous SQL practicals remain authoritative historical records. This tracker does not claim that every vendor feature has been mastered or can be exhaustively practiced within the target date.
 

@@ -42,7 +42,6 @@ The learning roadmap includes:
 | 11 — Azure AI, Embeddings, and RAG | Microsoft Foundry, Azure OpenAI, Azure AI Search, chunking, embeddings, hybrid/vector search, RAG, evaluation, AI security; Azure AI Search hybrid/vector, retrieval evaluation, prompt-injection defenses and token cost | Planned |
 | 12 — RetailOps 360 Capstone Project | End-to-end Azure pipelines, data quality, incremental loads, Power BI, AI integration, monitoring, security, testing, documentation; real sprint tickets, failure drills, independent debugging, operational runbooks and interviews | Planned |
 
-**Target Completion:** January 31, 2027
 
 **Daily Study Target:** 10 hours
 
