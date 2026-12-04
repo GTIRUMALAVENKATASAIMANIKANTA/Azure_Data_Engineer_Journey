@@ -1,6 +1,6 @@
 # Azure Data Engineering Journey
 
-> **Master skill coverage + job-readiness tracker:** [MASTER_SKILL_COVERAGE.md](MASTER_SKILL_COVERAGE.md) — official references, full curriculum, SQL gap audit, practice evidence and work tickets.
+> **Detailed concept-by-concept coverage & job-readiness evidence:** [MASTER_SKILL_COVERAGE.md](MASTER_SKILL_COVERAGE.md). This expands the original 12-module plan; no new roadmap or reset.
 
 ## About This Repository
 
@@ -29,18 +29,18 @@ The learning roadmap includes:
 
 | Module | Core Topics and Tools | Status |
 |---|---|---|
-| 01 — Data Engineering Fundamentals | ETL/ELT, OLTP/OLAP, batch/streaming, business requirements, SLAs, data contracts, file formats | Completed |
-| 02 — SQL and Advanced Database Development | SQL Server, joins, CTEs, window functions, views, stored procedures, transactions, indexes, execution plans, query tuning | In Progress |
-| 03 — Python, Pandas, APIs, and ETL | Python, Pandas, Requests, PyArrow, Pytest, CSV/JSON/Parquet, logging, exception handling | Planned |
-| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security | Planned |
-| 05 — Azure Data Factory | Linked services, datasets, integration runtimes, copy activities, data flows, parameters, triggers, retries, monitoring | Planned |
-| 06 — Azure Databricks and PySpark | Spark architecture, DataFrames, transformations, joins, partitioning, shuffles, Unity Catalog, Auto Loader, Lakeflow Jobs | Planned |
-| 07 — Delta Lake, Medallion Architecture, and CDC | Bronze/Silver/Gold, Delta MERGE, UPSERT, CDC, watermarks, checkpointing, schema evolution, OPTIMIZE, VACUUM | Planned |
-| 08 — Data Modeling and Data Warehousing | Facts, dimensions, star schema, snowflake schema, surrogate keys, SCD Type 1/2, data marts, reconciliation | Planned |
-| 09 — Power BI, Power Query, and DAX | Power BI Desktop, Power Query, DAX, semantic models, KPIs, dashboards, Power BI Service, refresh, RLS | Planned |
-| 10 — Security, Monitoring, Testing, and CI/CD | Key Vault, Managed Identity, Microsoft Entra ID, GitHub Actions, Azure Monitor, Log Analytics, alerts, governance, lineage, costs | Planned |
-| 11 — Azure AI, Embeddings, and RAG | Microsoft Foundry, Azure OpenAI, Azure AI Search, chunking, embeddings, hybrid/vector search, RAG, evaluation, AI security | Planned |
-| 12 — RetailOps 360 Capstone Project | End-to-end Azure pipelines, data quality, incremental loads, Power BI, AI integration, monitoring, security, testing, documentation | Planned |
+| 01 — Data Engineering Fundamentals | ETL/ELT, OLTP/OLAP, batch/streaming, business requirements, SLAs, data contracts, file formats; Linux/bash, Git/GitHub workflow; requirements and data contracts | Completed |
+| 02 — SQL and Advanced Database Development | SQL Server, joins, CTEs, window functions, views, stored procedures, transactions, indexes, execution plans, query tuning; data types, type conversions, DDL/DML, conditional/date/string functions, NULL semantics; advanced/rare SQL reference | In Progress |
+| 03 — Python, Pandas, APIs, and ETL | Python, Pandas, Requests, PyArrow, Pytest, CSV/JSON/Parquet, logging, exception handling; Python types/OOP/typing/async, API pagination/auth/retries, NumPy, Arrow/Parquet internals, automated tests | Planned |
+| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security; Entra ID/managed identity, Key Vault, private endpoints/DNS, cost budgets, ADLS ACLs and Azure SQL performance | Planned |
+| 05 — Azure Data Factory | Linked services, datasets, integration runtimes, copy activities, data flows, parameters, triggers, retries, monitoring; control-flow activities, expressions, schema drift, self-hosted IR, idempotent replay, managed VNet | Planned |
+| 06 — Azure Databricks and PySpark | Spark architecture, DataFrames, transformations, joins, partitioning, shuffles, Unity Catalog, Auto Loader, Lakeflow Jobs; Spark driver/executors/Catalyst, shuffle/skew/AQE, Structured Streaming, state/checkpoints, Unity Catalog | Planned |
+| 07 — Delta Lake, Medallion Architecture, and CDC | Bronze/Silver/Gold, Delta MERGE, UPSERT, CDC, watermarks, checkpointing, schema evolution, OPTIMIZE, VACUUM; Delta transaction log, time travel, schema enforcement, SCD2, idempotent CDC replay, clustering/retention | Planned |
+| 08 — Data Modeling and Data Warehousing | Facts, dimensions, star schema, snowflake schema, surrogate keys, SCD Type 1/2, data marts, reconciliation; ER diagrams, normalization, dimensional grain, bridge/factless facts, late-arriving dimensions | Planned |
+| 09 — Power BI, Power Query, and DAX | Power BI Desktop, Power Query, DAX, semantic models, KPIs, dashboards, Power BI Service, refresh, RLS; Power Query M/folding, DAX context, time intelligence, RLS/OLS, Direct Lake, XMLA and tuning | Planned |
+| 10 — Security, Monitoring, Testing, and CI/CD | Key Vault, Managed Identity, Microsoft Entra ID, GitHub Actions, Azure Monitor, Log Analytics, alerts, governance, lineage, costs; data contracts, freshness SLAs, Purview lineage, incident recovery, IaC, CI/CD and security | Planned |
+| 11 — Azure AI, Embeddings, and RAG | Microsoft Foundry, Azure OpenAI, Azure AI Search, chunking, embeddings, hybrid/vector search, RAG, evaluation, AI security; Azure AI Search hybrid/vector, retrieval evaluation, prompt-injection defenses and token cost | Planned |
+| 12 — RetailOps 360 Capstone Project | End-to-end Azure pipelines, data quality, incremental loads, Power BI, AI integration, monitoring, security, testing, documentation; real sprint tickets, failure drills, independent debugging, operational runbooks and interviews | Planned |
 
 **Target Completion:** January 31, 2027
 
@@ -112,6 +112,40 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 **Scope:** Local SQL Server learning lab. Azure cloud deployment is planned for future modules.
 
 ## Module 02 — SQL and Database Development
+
+
+<!-- BEGIN SUPPLEMENTARY SQL PREREQUISITES -->
+### Supplementary Day 1–5 SQL foundations — pending prerequisite repairs
+
+**Original Day 1–6 lab history remains completed where verified.** These are *additional prerequisites discovered during the audit*, not new course modules or completed exercises. Finish them before resuming Day 6 Topic 5 (CTE vs temporary tables). A feature used in a query does not mean its full syntax/options have been taught.
+
+| ID | Existing lesson gap to repair | Status |
+|---|---|---|
+| F01 | All SQL data types: numeric, string, binary, date/time and specialized types | Partial |
+| F02 | Decimal precision/scale, rounding, overflow and storage | Partial |
+| F03 | CHAR/VARCHAR/NCHAR/NVARCHAR, Unicode/UTF-8 and collations | Partial |
+| F04 | CAST, CONVERT, TRY_CAST, TRY_CONVERT and implicit conversions | Partial |
+| F05 | CREATE/ALTER/DROP/TRUNCATE and safe schema changes | Not started |
+| F06 | DEFAULT, UNIQUE, IDENTITY, composite keys and FK cascades | Partial |
+| F07 | INSERT...SELECT, UPDATE/DELETE safety and OUTPUT | Partial |
+| F08 | BETWEEN, LIKE/ESCAPE, TOP and OFFSET/FETCH | Partial |
+| F09 | CASE WHEN, IIF and conditional logic | Not started |
+| F10 | ISNULL, COALESCE and NULLIF | Not started |
+| F11 | TRIM, SUBSTRING, REPLACE, CONCAT and other string functions | Partial |
+| F12 | DATEADD, DATEDIFF, DATEPART, EOMONTH and time zones | Not started |
+| F13 | ROUND, CEILING, FLOOR, numeric edge cases and safe division | Not started |
+| F14 | SELF/CROSS/composite-key JOINs | Not started |
+| F15 | ER diagrams, relations and 1NF/2NF/3NF | Not started |
+| F16 | Conditional aggregation and KPI validation | Not started |
+| F17 | UNION/UNION ALL, EXCEPT, INTERSECT | Partial |
+| F18 | sys catalogs, INFORMATION_SCHEMA and database metadata | Partial |
+| F19 | DECLARE/SET, IF/ELSE, WHILE and batch scope | Not started |
+| F20 | Parameterized queries, basic permissions and SQL injection protection | Partial |
+| F21 | Date-wise/month-wise trend reporting and fiscal boundaries | Not started |
+| F22 | Reproducible schema/seed scripts, cleanup, negative tests, data dictionary | Not started |
+
+**Sequence:** F01–F04 → F05–F07 → F08–F13 → F14–F18 → F19–F22. Each item requires simple teaching, hands-on proof, Q&A and repository documentation. Use separate safe test data; preserve historical RetailOps360 records.
+<!-- END SUPPLEMENTARY SQL PREREQUISITES -->
 
 ### Day 2 — SQL Querying and Data Quality (Completed)
 
@@ -410,6 +444,31 @@ reporting delivered order counts.
 **SQL File:** `sql/day06_cte_left_join.sql`
 
 **Status:** Hands-on verified; saved SQL script validation pending.
+
+
+<!-- BEGIN REMAINING ADVANCED SQL -->
+### Day 6 continuation and remaining advanced SQL — planned, not yet verified
+
+| ID | Planned coverage |
+|---|---|
+| A01 | CTE scope, recursive CTEs, MAXRECURSION and errors |
+| A02 | Local/global temporary tables, table variables, TVPs and tempdb |
+| A03 | ROW_NUMBER, RANK, DENSE_RANK, NTILE and ties |
+| A04 | LAG/LEAD, window frames and running totals |
+| A05 | PIVOT/UNPIVOT, CROSS APPLY/OUTER APPLY |
+| A06 | ROLLUP, CUBE, GROUPING SETS |
+| A07 | Views, UDFs, procedures and parameterized dynamic SQL |
+| A08 | ACID transactions, isolation, locks and deadlocks |
+| A09 | TRY/CATCH, THROW, XACT_STATE, savepoints and recovery |
+| A10 | Indexes, statistics, execution plans, Query Store and tuning |
+| A11 | Columnstore, partitioning, compression and bulk load |
+| A12 | JSON/XML, OPENJSON/OPENROWSET and SQL Server 2025-specific features |
+| A13 | Watermarks, CDC/Change Tracking, MERGE/UPSERT and temporal tables |
+| A14 | Roles, permissions, encryption, RLS, masking and auditing |
+| A15 | Data warehouse SQL, facts/dimensions, SCD and reconciliation |
+
+**Rare/legacy/reference coverage** is also tracked: spatial, hierarchyid, vector/version support, graph, cursors, triggers, linked servers, CLR, Service Broker, XQuery, legacy types, server backup and recovery. Official version-specific references determine lab suitability. Detailed subfeature and parameter checkboxes are in [MASTER_SKILL_COVERAGE.md](MASTER_SKILL_COVERAGE.md).
+<!-- END REMAINING ADVANCED SQL -->
 
 
 ## Flagship Project — RetailOps 360
