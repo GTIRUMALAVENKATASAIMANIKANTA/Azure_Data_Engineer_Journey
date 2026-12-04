@@ -384,6 +384,32 @@ The Day 5 SQL script was executed against the local RetailOps360 database using 
 **Status:** Day 6 Topic 3 completed and verified.
 
 
+
+#### Topic 4 — CTE + LEFT JOIN Reporting
+
+**Business Requirement:** Preserve all customers while
+reporting delivered order counts.
+
+**Completed Practicals:**
+
+- 4.1.1 — CTE + LEFT JOIN: 8 customers.
+- 4.1.2 — COUNT(*) vs COUNT(column): NULL handling.
+- 4.1.3 — Filtering in ON: 8 rows retained.
+- 4.1.4 — Filtering in WHERE: 1 matching row.
+- 4.2 — Interview Q&A: 3/3 correct.
+
+**Engineering Lessons:**
+
+- LEFT JOIN preserves unmatched left-side records.
+- COUNT(column) ignores NULL values.
+- Filtering in ON and WHERE can produce different results.
+- Validate business metrics and row counts.
+
+**SQL File:** `sql/day06_cte_left_join.sql`
+
+**Status:** Hands-on verified; saved SQL script validation pending.
+
+
 ## Flagship Project — RetailOps 360
 
 ### Production-Style Azure Data Reliability and Revenue Analytics Platform

@@ -5408,3 +5408,71 @@ Topic 3.1–3.4 hands-on and interview practice completed.
 
 Azure deployment and advanced CTE topics remain pending.
 ============================================================
+
+============================================================
+DAY 06 — TOPIC 04: CTE WITH LEFT JOIN
+============================================================
+
+Database: RetailOps360
+Environment: SQL Server 2025, Ubuntu 24.04
+
+BUSINESS REQUIREMENT
+Show all customers and their delivered order counts.
+Customers without delivered orders must also appear.
+
+4.1.1 — CTE + LEFT JOIN
+- CTE filters orders where status = DELIVERED.
+- LEFT JOIN preserves all rows from dbo.customers.
+- Verified: 8 customers, 3 with delivered orders,
+  5 with zero delivered orders.
+
+4.1.2 — COUNT(*) vs COUNT(d.order_id)
+- COUNT(*) counts joined result rows.
+- COUNT(column) counts non-NULL column values.
+- For SAI, COUNT(*) = 1 but COUNT(d.order_id) = 0.
+- Use COUNT(d.order_id) for matched order counts.
+
+4.1.3 — Filter in ON
+- Condition: AND d.order_id = 1001
+- All 8 customers were preserved.
+- RAVI matched order 1001.
+- Other customers showed NULL.
+- Verified: 8 rows.
+
+4.1.4 — Filter in WHERE
+- Condition: WHERE d.order_id = 1001
+- Unmatched rows were removed because the condition
+  evaluates to UNKNOWN for NULL order IDs.
+- Verified: only RAVI, 1 row.
+
+IMPORTANT DIFFERENCE
+ON determines matching conditions.
+WHERE filters the result rows.
+Right-side filtering in WHERE may remove unmatched
+customers from a LEFT JOIN result.
+
+4.2 — INTERVIEW Q&A
+Q1: What happens to unmatched LEFT JOIN customers?
+A: They remain, with NULL right-side columns.
+
+Q2: How to count matched delivered orders correctly?
+A: COUNT(d.order_id).
+
+Q3: How many customers were returned with the
+    order_id = 1001 condition inside ON?
+A: 8 customers.
+
+Interview score: 3/3 correct.
+
+REAL-WORLD DATA ENGINEERING LESSONS
+1. Preserve unmatched source records when required.
+2. Avoid misleading counts in LEFT JOIN reporting.
+3. Filter placement changes business results.
+4. Validate row counts and expected NULL values.
+5. Query execution success does not guarantee
+   business correctness.
+
+STATUS
+Topic 4 practicals and interview Q&A verified.
+SQL script, README update, and Git push pending.
+============================================================
