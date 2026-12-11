@@ -5476,3 +5476,52 @@ STATUS
 Topic 4 practicals and interview Q&A verified.
 SQL script, README update, and Git push pending.
 ============================================================
+
+============================================================
+SUPPLEMENTARY SQL FOUNDATIONS F01-F09 — DECEMBER 2026
+Environment: SQL Server 2025, Ubuntu, RetailOps360
+============================================================
+F01-F03 — DATA TYPES / PRECISION / CHARACTER TYPES (concept review; audit remains partial)
+- Use appropriate numeric, string, date/time and binary types for source/target contracts.
+- DECIMAL(p,s): p total digits, s fractional digits. DECIMAL(5,2) permits up to 999.99; 125.789 rounds to 125.79; 1500.50 overflows.
+- CHAR/NCHAR fixed length; VARCHAR/NVARCHAR variable length. Unicode support and byte limits depend on data type/collation; review UTF-8 and storage details as needed.
+- UNIQUEIDENTIFIER stores GUIDs; NEWID generates a GUID. BINARY fixed length; VARBINARY variable length.
+- ROWVERSION changes on inserts/updates of a row with this column; not a date/time. JSON for modern APIs, XML for some enterprise integrations. SQL_VARIANT supports multiple eligible base types; HIERARCHYID represents tree positions; GEOGRAPHY/GEOMETRY represent spatial data; VECTOR stores numeric embeddings.
+- Legacy TEXT/NTEXT/IMAGE -> VARCHAR(MAX)/NVARCHAR(MAX)/VARBINARY(MAX). Check dependencies and validate migration before changing a production schema. UDDT is an alias type, not automatic business validation.
+F04 — CONVERSIONS (concept coverage; full lab evidence pending)
+- CAST and CONVERT transform expressions; TRY variants return NULL for supported conversions that fail, but explicitly disallowed conversions can still error.
+- SELECT conversion does not change stored data. INSERT/UPDATE can persist converted values; ALTER changes the schema.
+- Implicit conversions are automatic; explicit conversions specify a target type. Mismatched types can hurt index usage.
+- Date styles: 23 ISO date, 103 DD/MM/YYYY, 101 MM/DD/YYYY, 112 YYYYMMDD, 120 date/time.
+- Reject or quarantine malformed source records; reconcile accepted and rejected counts. Do not silently discard NULL conversion results.
+F05 — DDL (interactive local verification)
+- CREATE defines a table; ALTER ADD/ALTER COLUMN/DROP COLUMN changes its structure; TRUNCATE removes all rows; DROP removes the table itself.
+- Verified schema_test email added, length changed 255->320, then removed. Three rows inserted, TRUNCATE left zero; table deleted. Use staging/test tables and approved schema changes.
+F06 — CONSTRAINTS (interactive local verification plus overview)
+- PRIMARY KEY, FOREIGN KEY, NOT NULL, CHECK, UNIQUE; IDENTITY is a property; DEFAULT supplies an omitted value.
+- CHECK amount >= 0 with NOT NULL: 1500 accepted, -500 rejected (547). CHECK alone allows UNKNOWN.
+- IDENTITY(1,1) generated 1,2,3. DEFAULT active applied to four rows. UNIQUE duplicate name rejected (2627); names only used for demonstration, not a real uniqueness rule.
+- Composite PRIMARY KEY(order_id, product_id): three combinations accepted; repeated (101,P01) rejected (2627).
+- FK NO ACTION, CASCADE, SET NULL, SET DEFAULT reviewed conceptually; check nullable/default eligibility and business requirements, especially transaction history.
+F07 — DML (interactive local verification plus overview)
+- INSERT INTO ... SELECT copied two records with quantity >= 2 without modifying source.
+- Safe UPDATE: SELECT matching business key, UPDATE quantity 2->5, SELECT to confirm other row unchanged.
+- Safe DELETE: SELECT target 102/P01, DELETE one row, SELECT to verify remaining 101/P01 quantity 5. Production also needs appropriate transactions/concurrency control and authorization.
+- OUTPUT uses inserted/deleted logical rows; OUTPUT INTO can capture changes for auditing. Returned output alone does not prove commit success. Overview only in interactive session.
+F08 — FILTERS AND PAGINATION (interactive local verification plus overview)
+- BETWEEN inclusive: orders 1001,1005; NOT BETWEEN: 1002,1003,1004. NULL is UNKNOWN. Prefer half-open ranges for timestamps.
+- LIKE R% -> RAVI; %A -> SUVARNA,SIVA; %AN% -> MANI; ____ -> RAVI,MANI,SIVA; ___ -> SAI. % is zero or more chars, _ one char.
+- Bracket/range/negation patterns, ESCAPE and NOT LIKE reviewed. Collation affects matching.
+- TOP(2) with descending amount and order_id tie-breaker -> 1002,1001. TOP PERCENT, WITH TIES and OFFSET/FETCH reviewed; stable ordering is important. Prefer key/watermark methods for large incremental extraction when appropriate.
+F09 — CASE / IIF (seven interactive local exercises verified)
+1. Searched CASE: high >=2000 (1), medium >=1000 (2), low (2).
+2. Reversed conditions: order 1002 incorrectly classified Medium, illustrating first match and logical error validation.
+3. Simple CASE: DELIVERED->Completed (3), PENDING->Processing (1), CANCELLED->Failed (1), illustrative mapping only.
+4. No ELSE: unmatched PENDING and CANCELLED -> NULL (2).
+5. CASE with NULL: 6 nonblank cities, SUNNY empty, AKHIL NULL. A nonblank city is not proof of geographic validity.
+6. Nested CASE: delivered high (2), delivered low (1), not completed (2).
+7. IIF >=1000: high (3), low (2). FALSE/UNKNOWN takes false branch.
+- CASE expressions in SELECT do not modify source data; use explicit NULL rules when needed.
+Evidence: user-reported interactive SQL outputs. Consolidated replay script is separate; results must be checked locally before claiming replay verification.
+Next: F10 ISNULL, COALESCE, NULLIF. Advanced Day 6 Topic 5 remains pending.
+============================================================

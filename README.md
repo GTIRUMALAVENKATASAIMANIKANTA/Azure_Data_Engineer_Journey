@@ -120,15 +120,15 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 
 | ID | Existing lesson gap to repair | Status |
 |---|---|---|
-| F01 | All SQL data types: numeric, string, binary, date/time and specialized types | Partial |
-| F02 | Decimal precision/scale, rounding, overflow and storage | Partial |
-| F03 | CHAR/VARCHAR/NCHAR/NVARCHAR, Unicode/UTF-8 and collations | Partial |
-| F04 | CAST, CONVERT, TRY_CAST, TRY_CONVERT and implicit conversions | Partial |
-| F05 | CREATE/ALTER/DROP/TRUNCATE and safe schema changes | Not started |
-| F06 | DEFAULT, UNIQUE, IDENTITY, composite keys and FK cascades | Partial |
-| F07 | INSERT...SELECT, UPDATE/DELETE safety and OUTPUT | Partial |
-| F08 | BETWEEN, LIKE/ESCAPE, TOP and OFFSET/FETCH | Partial |
-| F09 | CASE WHEN, IIF and conditional logic | Not started |
+| F01 | All SQL data types: numeric, string, binary, date/time and specialized types | Partial — concept review |
+| F02 | Decimal precision/scale, rounding, overflow and storage | Partial — concept review |
+| F03 | CHAR/VARCHAR/NCHAR/NVARCHAR, Unicode/UTF-8 and collations | Partial — concept review |
+| F04 | CAST, CONVERT, TRY_CAST, TRY_CONVERT and implicit conversions | Concept reviewed — lab pending |
+| F05 | CREATE/ALTER/DROP/TRUNCATE and safe schema changes | Verified local — practiced subset |
+| F06 | DEFAULT, UNIQUE, IDENTITY, composite keys and FK cascades | Verified local — core labs; cascades reviewed |
+| F07 | INSERT...SELECT, UPDATE/DELETE safety and OUTPUT | Verified local — core labs; OUTPUT reviewed |
+| F08 | BETWEEN, LIKE/ESCAPE, TOP and OFFSET/FETCH | Verified local — core labs; remaining options reviewed |
+| F09 | CASE WHEN, IIF and conditional logic | Verified local — 7 practicals |
 | F10 | ISNULL, COALESCE and NULLIF | Not started |
 | F11 | TRIM, SUBSTRING, REPLACE, CONCAT and other string functions | Partial |
 | F12 | DATEADD, DATEDIFF, DATEPART, EOMONTH and time zones | Not started |
@@ -145,6 +145,20 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 
 **Sequence:** F01–F04 → F05–F07 → F08–F13 → F14–F18 → F19–F22. Each item requires simple teaching, hands-on proof, Q&A and repository documentation. Use separate safe test data; preserve historical RetailOps360 records.
 <!-- END SUPPLEMENTARY SQL PREREQUISITES -->
+
+<!-- BEGIN F01-F09 PROGRESS -->
+### Supplementary foundations F01–F09 — interactive practice update
+
+- F01–F04: concept review, with remaining detailed audit/verification gaps recorded above.
+- F05: CREATE/ALTER/TRUNCATE/DROP tested on a separate table.
+- F06: CHECK, IDENTITY, DEFAULT, UNIQUE and composite keys tested; FK cascade rules reviewed.
+- F07: INSERT...SELECT copied 2 rows; UPDATE and DELETE each affected 1 intended row; OUTPUT reviewed.
+- F08: BETWEEN (2 rows), NOT BETWEEN (3), LIKE patterns, TOP (2); additional options reviewed.
+- F09: all seven CASE/IIF exercises verified against the existing retail seed data. City validation: 6 nonblank, 1 empty, 1 NULL; IIF: 3 high, 2 low.
+- Replay script: [`sql/f01_f09_foundations.sql`](sql/f01_f09_foundations.sql). Interactive evidence is distinct from consolidated replay validation. The script uses session-local test tables and reads the original customers/orders without changing them.
+- Next supplementary topic: F10 — ISNULL, COALESCE, NULLIF. Day 6 Topic 5 remains pending.
+<!-- END F01-F09 PROGRESS -->
+
 
 ### Day 2 — SQL Querying and Data Quality (Completed)
 

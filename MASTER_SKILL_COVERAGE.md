@@ -50,19 +50,21 @@
 
 **Exact pause point:** Day 6 Topic 5 — CTE vs temporary table: introduction given; first temp-table practical **NOT YET VERIFIED**. Repair foundational gaps before resuming.
 
+**Current supplementary checkpoint: F10 — ISNULL, COALESCE, NULLIF.** F01–F09 interactive coverage is summarized in README and notes; remaining audit gaps and the consolidated replay must be tracked separately.
+
 ## Prerequisite repair — 22 grouped SQL gaps
 
 | ID | Topic that still needs complete theory + lab + Q&A | Audit status |
 |---|---|---|
-| F01 | Data types: all families, signed/unsigned ranges, storage sizes, type choices | PARTIAL |
-| F02 | Precision, scale, decimal/money vs float, rounding and overflow | PARTIAL |
-| F03 | Unicode, CHAR/VARCHAR/NCHAR/NVARCHAR, bytes, collation | PARTIAL |
-| F04 | CAST/CONVERT/TRY_CAST/TRY_CONVERT, style codes, implicit conversion | PARTIAL |
-| F05 | CREATE/ALTER/DROP/TRUNCATE, safe schema evolution | NOT STARTED |
-| F06 | IDENTITY, DEFAULT, UNIQUE, composite keys, constraints and cascades | PARTIAL |
-| F07 | INSERT...SELECT, DELETE, UPDATE safely, OUTPUT clause, validation | PARTIAL |
-| F08 | BETWEEN, LIKE patterns/ESCAPE, TOP, OFFSET/FETCH | PARTIAL |
-| F09 | CASE WHEN, IIF and conditional expressions | NOT STARTED |
+| F01 | Data types: all families, signed/unsigned ranges, storage sizes, type choices | PARTIAL — CONCEPT REVIEW |
+| F02 | Precision, scale, decimal/money vs float, rounding and overflow | PARTIAL — CONCEPT REVIEW |
+| F03 | Unicode, CHAR/VARCHAR/NCHAR/NVARCHAR, bytes, collation | PARTIAL — CONCEPT REVIEW |
+| F04 | CAST/CONVERT/TRY_CAST/TRY_CONVERT, style codes, implicit conversion | CONCEPT REVIEWED — LAB PENDING |
+| F05 | CREATE/ALTER/DROP/TRUNCATE, safe schema evolution | VERIFIED LOCAL — PRACTICED SUBSET |
+| F06 | IDENTITY, DEFAULT, UNIQUE, composite keys, constraints and cascades | VERIFIED LOCAL — CORE LABS; CASCADES REVIEWED |
+| F07 | INSERT...SELECT, DELETE, UPDATE safely, OUTPUT clause, validation | VERIFIED LOCAL — CORE LABS; OUTPUT REVIEWED |
+| F08 | BETWEEN, LIKE patterns/ESCAPE, TOP, OFFSET/FETCH | VERIFIED LOCAL — CORE LABS; REMAINING OPTIONS REVIEWED |
+| F09 | CASE WHEN, IIF and conditional expressions | VERIFIED LOCAL — 7 PRACTICALS |
 | F10 | ISNULL, COALESCE, NULLIF and NULL-safe metrics | NOT STARTED |
 | F11 | String functions, TRIM, SUBSTRING, CONCAT, REPLACE, CHARINDEX, STRING_AGG | PARTIAL |
 | F12 | Date/time functions DATEADD, DATEDIFF, DATEPART, EOMONTH, UTC | NOT STARTED |
