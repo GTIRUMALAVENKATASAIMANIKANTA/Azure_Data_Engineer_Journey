@@ -50,7 +50,7 @@
 
 **Exact pause point:** Day 6 Topic 5 — CTE vs temporary table: introduction given; first temp-table practical **NOT YET VERIFIED**. Repair foundational gaps before resuming.
 
-**Current supplementary checkpoint: F10 — ISNULL, COALESCE, NULLIF.** F01–F09 interactive coverage is summarized in README and notes; remaining audit gaps and the consolidated replay must be tracked separately.
+**Current supplementary checkpoint: F11 — String Functions (partial).** F01–F10 interactive coverage is summarized in README and notes; F10 has 10 verified practicals and assessment 8/8. Remaining audit gaps and consolidated replay evidence are tracked separately. Day 6 Topic 5 remains pending.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
@@ -65,7 +65,7 @@
 | F07 | INSERT...SELECT, DELETE, UPDATE safely, OUTPUT clause, validation | VERIFIED LOCAL — CORE LABS; OUTPUT REVIEWED |
 | F08 | BETWEEN, LIKE patterns/ESCAPE, TOP, OFFSET/FETCH | VERIFIED LOCAL — CORE LABS; REMAINING OPTIONS REVIEWED |
 | F09 | CASE WHEN, IIF and conditional expressions | VERIFIED LOCAL — 7 PRACTICALS |
-| F10 | ISNULL, COALESCE, NULLIF and NULL-safe metrics | NOT STARTED |
+| F10 | ISNULL, COALESCE, NULLIF and NULL-safe metrics | VERIFIED LOCAL — 10 PRACTICALS; ASSESSMENT 8/8 |
 | F11 | String functions, TRIM, SUBSTRING, CONCAT, REPLACE, CHARINDEX, STRING_AGG | PARTIAL |
 | F12 | Date/time functions DATEADD, DATEDIFF, DATEPART, EOMONTH, UTC | NOT STARTED |
 | F13 | Arithmetic, ROUND, CEILING, FLOOR, integer division, overflow | NOT STARTED |

@@ -129,7 +129,7 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 | F07 | INSERT...SELECT, UPDATE/DELETE safety and OUTPUT | Verified local — core labs; OUTPUT reviewed |
 | F08 | BETWEEN, LIKE/ESCAPE, TOP and OFFSET/FETCH | Verified local — core labs; remaining options reviewed |
 | F09 | CASE WHEN, IIF and conditional logic | Verified local — 7 practicals |
-| F10 | ISNULL, COALESCE and NULLIF | Not started |
+| F10 | ISNULL, COALESCE and NULLIF | Verified locally — 10 practicals; assessment 8/8 |
 | F11 | TRIM, SUBSTRING, REPLACE, CONCAT and other string functions | Partial |
 | F12 | DATEADD, DATEDIFF, DATEPART, EOMONTH and time zones | Not started |
 | F13 | ROUND, CEILING, FLOOR, numeric edge cases and safe division | Not started |
@@ -157,8 +157,16 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 - F08: BETWEEN (2 rows), NOT BETWEEN (3), LIKE patterns, TOP (2); additional options reviewed.
 - F09: all seven CASE/IIF exercises verified against the existing retail seed data. City validation: 6 nonblank, 1 empty, 1 NULL; IIF: 3 high, 2 low.
 - Replay script: [`sql/f01_f09_foundations.sql`](sql/f01_f09_foundations.sql). Interactive evidence is distinct from consolidated replay validation. The script uses session-local test tables and reads the original customers/orders without changing them.
-- Next supplementary topic: F10 — ISNULL, COALESCE, NULLIF. Day 6 Topic 5 remains pending.
+- F10 subsequently completed; see F10 progress below. Day 6 Topic 5 remains pending.
 <!-- END F01-F09 PROGRESS -->
+
+<!-- BEGIN F10 PROGRESS -->
+### F10 — NULL handling functions
+- ISNULL, COALESCE, NULLIF: 10 interactive SQL practicals verified against user-reported outputs; assessment 8/8.
+- Covered NULL replacement, numeric calculations, return type/length, silent truncation, ordered fallback, zero and empty strings, standardization, nested functions and division-by-zero prevention.
+- SQL practice: [`sql/f10_null_handling.sql`](sql/f10_null_handling.sql). Consolidated F10 replay validation is separate from interactive evidence.
+- Next supplementary topic: F11 — String Functions (existing partial coverage). Day 6 Topic 5 remains pending.
+<!-- END F10 PROGRESS -->
 
 
 ### Day 2 — SQL Querying and Data Quality (Completed)

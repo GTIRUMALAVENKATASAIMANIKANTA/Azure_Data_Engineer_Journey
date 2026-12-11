@@ -5527,3 +5527,51 @@ F09 — CASE / IIF (seven interactive local exercises verified)
 Evidence: user-reported interactive SQL outputs. Consolidated replay script is separate; results must be checked locally before claiming replay verification.
 Next: F10 ISNULL, COALESCE, NULLIF. Advanced Day 6 Topic 5 remains pending.
 ============================================================
+
+============================================================
+F10 — NULL HANDLING FUNCTIONS
+Status: VERIFIED LOCAL — 10 interactive practicals; assessment 8/8.
+Priority: High — production data cleaning and SQL transformations.
+
+CONCEPTS
+- NULL represents a missing/unknown value; zero and empty string are not NULL.
+- ISNULL(expression, replacement): replaces NULL; normally returns the first argument's type and length. A literal NULL first argument is an exception: the replacement determines the type when supplied. Long replacements can be silently truncated.
+- COALESCE(value1, value2, ...): first non-NULL value in argument order, not the maximum. If all are NULL, returns NULL (at least one typed NULL is needed when all arguments are NULL). Uses SQL type precedence; mixed types can cause conversion errors. With VARCHAR arguments in the length example, the longer length is retained. Do not assume every expression is evaluated only once.
+- NULLIF(a, b): returns NULL if equal, otherwise a; first expression determines the return type.
+- SQL Server ISNULL is vendor-specific; COALESCE and NULLIF are standard SQL.
+- SELECT expressions do not permanently update source records.
+
+INTERACTIVE PRACTICAL EVIDENCE (user-reported outputs)
+1. ISNULL(city, 'Unknown'): 6 nonblank cities unchanged; SUNNY remains empty; AKHIL receives replacement.
+2. Numeric NULL: 1500 - NULL -> NULL; 1500 - ISNULL(NULL, 0) -> 1500.
+3. Silent truncation: VARCHAR(3) -> 'unk'; VARCHAR(20) -> 'unknown'.
+4. COALESCE fallback: Hyderabad, Vijayawada, Unknown, NULL (case normalized here).
+5. Empty string is not NULL: Guntur, Vijaywada (user's alternate input), empty string. Replay uses Mangalagiri as in the teaching example.
+6. NULLIF comparison: NULL, 100, 200, NULL, NULL, 25.
+7. NULLIF(city, ''): SUNNY and AKHIL -> NULL; 6 other cities unchanged.
+8. COALESCE(NULLIF(city, ''), 'Unknown'): 2 missing cities receive replacement, 6 unchanged. User output had 'unkown'; canonical replay corrects spelling to 'Unknown'.
+9. Safe division: 10000, 60000, NULL. NULL indicates undefined metric, not zero. Use decimal arithmetic when fractional results matter.
+10. ISNULL vs COALESCE: VARCHAR(3) truncates; COALESCE preserves full replacement in this example. User output had 'unkown'; canonical replay uses 'Unknown'.
+
+PRODUCTION GUIDANCE
+- Apply default values only under approved business rules; never blindly replace missing money with zero.
+- Standardize missing-value representations; retain raw data and monitor missing counts.
+- SQL Server string comparisons can treat space-only values as equal to an empty string; explicit whitespace normalization is a separate string-functions topic.
+- Verify data types, output length, spelling, NULL counts and downstream expectations before deployment.
+- NULLIF(denominator, 0) prevents divide-by-zero for that denominator; it is not a general error handler.
+- In Azure data pipelines, use these transformations in the SQL processing layer when appropriate; equivalent functions vary by execution engine.
+
+INTERVIEW Q&A
+1. ISNULL? Replaces NULL with a specified value.
+2. COALESCE? First non-NULL expression in argument order.
+3. NULLIF? NULL when equal, first expression otherwise.
+4. ISNULL vs COALESCE? Two vs multiple arguments; return type and length rules differ.
+5. Does COALESCE skip zero/empty string? No.
+6. Prevent divide-by-zero? Divide by NULLIF(denominator, 0).
+7. Handle empty strings and NULL? COALESCE(NULLIF(city, ''), 'Unknown').
+8. Does SELECT with ISNULL change source data? No.
+
+ASSESSMENT: 8/8 (100%). Answers: B, B, B, A, C, C, B, A.
+Evidence: interactive outputs verified; consolidated F10 replay is separate.
+Next: F11 String Functions. Advanced Day 6 Topic 5 remains pending.
+============================================================
