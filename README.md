@@ -123,7 +123,7 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 | F01 | All SQL data types: numeric, string, binary, date/time and specialized types | Partial — concept review |
 | F02 | Decimal precision/scale, rounding, overflow and storage | Partial — concept review |
 | F03 | CHAR/VARCHAR/NCHAR/NVARCHAR, Unicode/UTF-8 and collations | Partial — concept review |
-| F04 | CAST, CONVERT, TRY_CAST, TRY_CONVERT and implicit conversions | Concept reviewed — lab pending |
+| F04 | CAST, CONVERT, TRY_CAST, TRY_CONVERT and implicit conversions | Verified locally — 8/8 tests passed |
 | F05 | CREATE/ALTER/DROP/TRUNCATE and safe schema changes | Verified local — practiced subset |
 | F06 | DEFAULT, UNIQUE, IDENTITY, composite keys and FK cascades | Verified local — core labs; cascades reviewed |
 | F07 | INSERT...SELECT, UPDATE/DELETE safety and OUTPUT | Verified local — core labs; OUTPUT reviewed |
@@ -149,7 +149,8 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 <!-- BEGIN F01-F09 PROGRESS -->
 ### Supplementary foundations F01–F09 — interactive practice update
 
-- F01–F04: concept review, with remaining detailed audit/verification gaps recorded above.
+- F01–F03: concept review; remaining verification gaps recorded above.
+- F04: conversion practical verified locally; 8/8 tests passed.
 - F05: CREATE/ALTER/TRUNCATE/DROP tested on a separate table.
 - F06: CHECK, IDENTITY, DEFAULT, UNIQUE and composite keys tested; FK cascade rules reviewed.
 - F07: INSERT...SELECT copied 2 rows; UPDATE and DELETE each affected 1 intended row; OUTPUT reviewed.

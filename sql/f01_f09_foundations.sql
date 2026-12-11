@@ -124,3 +124,15 @@ SELECT order_id,order_status,order_amount,CASE WHEN order_status='DELIVERED' THE
 SELECT order_id,order_amount,IIF(order_amount>=1000,'High Value','Low Value') AS order_category FROM dbo.orders ORDER BY order_id;
 PRINT 'F01-F09 replay finished. Compare read-only results against documented seed-data expectations.';
 GO
+
+-- F04: Verified conversion tests (8/8 passed).
+SELECT
+    CAST('2500' AS INT) AS Cast_Result,
+    CONVERT(INT, '1500') AS Convert_Result,
+    TRY_CAST('ABC' AS INT) AS Try_Cast_Result,
+    TRY_CONVERT(DATE, '09/12/2026', 103) AS Date_Result,
+    TRY_CONVERT(DATE, '35/12/2026', 103) AS Invalid_Date,
+    CAST(125.789 AS DECIMAL(5,2)) AS Rounded_Value,
+    TRY_CAST(1500.50 AS DECIMAL(5,2)) AS Overflow_Result,
+    100 + 50.5 AS Implicit_Result;
+GO

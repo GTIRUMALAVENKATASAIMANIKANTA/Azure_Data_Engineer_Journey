@@ -59,7 +59,7 @@
 | F01 | Data types: all families, signed/unsigned ranges, storage sizes, type choices | PARTIAL — CONCEPT REVIEW |
 | F02 | Precision, scale, decimal/money vs float, rounding and overflow | PARTIAL — CONCEPT REVIEW |
 | F03 | Unicode, CHAR/VARCHAR/NCHAR/NVARCHAR, bytes, collation | PARTIAL — CONCEPT REVIEW |
-| F04 | CAST/CONVERT/TRY_CAST/TRY_CONVERT, style codes, implicit conversion | CONCEPT REVIEWED — LAB PENDING |
+| F04 | CAST/CONVERT/TRY_CAST/TRY_CONVERT, style codes, implicit conversion | VERIFIED LOCAL — 8/8 tests passed |
 | F05 | CREATE/ALTER/DROP/TRUNCATE, safe schema evolution | VERIFIED LOCAL — PRACTICED SUBSET |
 | F06 | IDENTITY, DEFAULT, UNIQUE, composite keys, constraints and cascades | VERIFIED LOCAL — CORE LABS; CASCADES REVIEWED |
 | F07 | INSERT...SELECT, DELETE, UPDATE safely, OUTPUT clause, validation | VERIFIED LOCAL — CORE LABS; OUTPUT REVIEWED |

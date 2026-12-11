@@ -5488,7 +5488,9 @@ F01-F03 — DATA TYPES / PRECISION / CHARACTER TYPES (concept review; audit rema
 - UNIQUEIDENTIFIER stores GUIDs; NEWID generates a GUID. BINARY fixed length; VARBINARY variable length.
 - ROWVERSION changes on inserts/updates of a row with this column; not a date/time. JSON for modern APIs, XML for some enterprise integrations. SQL_VARIANT supports multiple eligible base types; HIERARCHYID represents tree positions; GEOGRAPHY/GEOMETRY represent spatial data; VECTOR stores numeric embeddings.
 - Legacy TEXT/NTEXT/IMAGE -> VARCHAR(MAX)/NVARCHAR(MAX)/VARBINARY(MAX). Check dependencies and validate migration before changing a production schema. UDDT is an alias type, not automatic business validation.
-F04 — CONVERSIONS (concept coverage; full lab evidence pending)
+F04 — CONVERSIONS (VERIFIED LOCAL)
+Practical results: 2500, 1500, NULL, 2026-12-09, NULL, 125.79, NULL, 150.5.
+All eight expected results matched.
 - CAST and CONVERT transform expressions; TRY variants return NULL for supported conversions that fail, but explicitly disallowed conversions can still error.
 - SELECT conversion does not change stored data. INSERT/UPDATE can persist converted values; ALTER changes the schema.
 - Implicit conversions are automatic; explicit conversions specify a target type. Mismatched types can hurt index usage.
