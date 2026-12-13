@@ -50,7 +50,7 @@
 
 **Exact pause point:** Day 6 Topic 5 — CTE vs temporary table: introduction given; first temp-table practical **NOT YET VERIFIED**. Repair foundational gaps before resuming.
 
-**Current supplementary checkpoint: F11 — String Functions (partial).** F01–F10 interactive coverage is summarized in README and notes; F10 has 10 verified practicals and assessment 8/8. Remaining audit gaps and consolidated replay evidence are tracked separately. Day 6 Topic 5 remains pending.
+**Current learning checkpoint: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).** F11–F22 selected labs and concept review recorded in README and notes. Detailed audit gaps, F01–F03 partial coverage and advanced A-topics remain tracked separately; consolidated replay evidence is separate.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
@@ -66,18 +66,18 @@
 | F08 | BETWEEN, LIKE patterns/ESCAPE, TOP, OFFSET/FETCH | VERIFIED LOCAL — CORE LABS; REMAINING OPTIONS REVIEWED |
 | F09 | CASE WHEN, IIF and conditional expressions | VERIFIED LOCAL — 7 PRACTICALS |
 | F10 | ISNULL, COALESCE, NULLIF and NULL-safe metrics | VERIFIED LOCAL — 10 PRACTICALS; ASSESSMENT 8/8 |
-| F11 | String functions, TRIM, SUBSTRING, CONCAT, REPLACE, CHARINDEX, STRING_AGG | PARTIAL |
-| F12 | Date/time functions DATEADD, DATEDIFF, DATEPART, EOMONTH, UTC | NOT STARTED |
-| F13 | Arithmetic, ROUND, CEILING, FLOOR, integer division, overflow | NOT STARTED |
-| F14 | SELF JOIN, CROSS JOIN, composite joins, duplication traps | NOT STARTED |
-| F15 | ER diagrams, PK/FK modeling, normalization 1NF/2NF/3NF | NOT STARTED |
-| F16 | Conditional aggregates and reconciled business metrics | NOT STARTED |
-| F17 | UNION, UNION ALL, EXCEPT, INTERSECT | PARTIAL |
-| F18 | Metadata: INFORMATION_SCHEMA, sys schema/catalog views | PARTIAL |
-| F19 | T-SQL DECLARE, SET, IF/ELSE, WHILE, batches and GO | NOT STARTED |
-| F20 | SQL permissions, parameterization, injection defense | PARTIAL |
-| F21 | Daily/monthly and fiscal-date reporting | NOT STARTED |
-| F22 | Reproducible schema, seed data, integration checks, clean-up | NOT STARTED |
+| F11 | String functions, TRIM, SUBSTRING, CONCAT, REPLACE, CHARINDEX, STRING_AGG | VERIFIED LOCAL — selected labs; remaining functions concept reviewed |
+| F12 | Date/time functions DATEADD, DATEDIFF, DATEPART, EOMONTH, UTC | VERIFIED LOCAL — 3 labs; other functions concept reviewed |
+| F13 | Arithmetic, ROUND, CEILING, FLOOR, integer division, overflow | VERIFIED LOCAL — ROUND lab; remaining numeric topics concept reviewed / audit gaps retained |
+| F14 | SELF JOIN, CROSS JOIN, composite joins, duplication traps | CONCEPT REVIEWED — JOIN labs not run |
+| F15 | ER diagrams, PK/FK modeling, normalization 1NF/2NF/3NF | CONCEPT REVIEWED — modeling labs deferred |
+| F16 | Conditional aggregates and reconciled business metrics | VERIFIED LOCAL — status-count practical |
+| F17 | UNION, UNION ALL, EXCEPT, INTERSECT | CONCEPT REVIEWED — no new lab |
+| F18 | Metadata: INFORMATION_SCHEMA, sys schema/catalog views | CONCEPT REVIEWED — no new lab |
+| F19 | T-SQL DECLARE, SET, IF/ELSE, WHILE, batches and GO | CONCEPT REVIEWED — batch scope and detailed error handling pending |
+| F20 | SQL permissions, parameterization, injection defense | CONCEPT REVIEWED — permissions and parameterization labs deferred |
+| F21 | Daily/monthly and fiscal-date reporting | CONCEPT REVIEWED — fiscal boundaries pending |
+| F22 | Reproducible schema, seed data, integration checks, clean-up | CONCEPT REVIEWED — detailed seed/cleanup/integration/data dictionary work pending |
 
 **Repair order:** F01–F04 → F05–F07 → F08–F13 → F14–F18 → F19–F22. The statuses describe **structured teaching/lab evidence**, not whether a function was ever mentioned.
 

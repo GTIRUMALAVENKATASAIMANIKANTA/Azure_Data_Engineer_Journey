@@ -5575,3 +5575,65 @@ ASSESSMENT: 8/8 (100%). Answers: B, B, B, A, C, C, B, A.
 Evidence: interactive outputs verified; consolidated F10 replay is separate.
 Next: F11 String Functions. Advanced Day 6 Topic 5 remains pending.
 ============================================================
+
+============================================================
+BEGIN F11-F22 LEARNING RECORD
+F11 — STRING FUNCTIONS
+- TRIM removes default spaces at both ends, not internal spaces. LTRIM removes leading spaces; RTRIM trailing spaces. LTRIM/RTRIM concept checks correct; no separate output supplied.
+- UPPER/LOWER standardize letter case. NULL remains NULL and empty stays empty. Both queries verified on 8 customers.
+- LEN counts characters excluding trailing spaces; DATALENGTH counts bytes including trailing spaces. In the existing NVARCHAR names, English letters occupy two bytes each. LEN(city) for SUNNY=0, AKHIL=NULL. Verified name lengths: 4,3,4,7,4,8,5,5; bytes: 8,6,8,14,8,16,10,10 (IDs 101–108).
+- REPLACE replaces matching occurrences; NULL stays NULL. Illustrative KAILASAM->KAILASH for IDs 105/106 verified; not a real geographic correction. SELECT does not mutate source data.
+- SUBSTRING(text,start,length) is 1-based. Actual first-two-city output: MA, VI, GU, GA, KA, KA, empty, NULL. Middle (4,4): GALA, AYAW, TUR, NAVA, LASA, LASA, empty, NULL. Short remaining text returns available characters. Both outputs verified.
+- LEFT/RIGHT extract first/last N characters. CONCAT joins values, treating NULL as empty; CONCAT_WS uses a separator and skips NULL but not empty strings. CHARINDEX finds first position or 0 when absent. STRING_SPLIT turns delimited text into rows (default order not guaranteed); STRING_AGG combines rows per group, ignores NULL, and can use WITHIN GROUP for explicit ordering. User correctly identified STRING_SPLIT. These are conceptual, not verified labs.
+- PATINDEX finds a wildcard pattern position; STUFF deletes a portion and inserts replacement; REVERSE reverses; REPLICATE repeats; SPACE generates spaces. Conceptual only.
+Production: clean source data, standardize codes, validate lengths, split tags and build grouped reports. Be careful with collation, Unicode bytes and meaningful spaces.
+Interview: LEN vs DATALENGTH? Characters excluding trailing spaces vs bytes including trailing spaces. CONCAT vs CONCAT_WS? Separator and NULL-handling rules. STRING_SPLIT vs STRING_AGG? One string to rows vs rows to one string per group.
+
+F12 — DATE AND TIME FUNCTIONS
+- GETDATE/SYSDATETIME return system timestamps; GETUTCDATE/SYSUTCDATETIME return UTC. datetime2(7) offers higher fractional-second precision. Prefer explicit UTC timestamps for pipeline audit; system time is not necessarily IST. Time-zone conversion depth pending.
+- YEAR/MONTH/DAY, DATEPART and DATENAME extract components. Verified 5 orders: 2026, October (10), days 20–24, quarter 4. Names depend on language settings; weekday numbering may depend on DATEFIRST.
+- DATEADD adds/subtracts time. Verified +3 days (Oct 23–27) and -7 days (Oct 13–17). DATEDIFF counts datepart boundaries, not necessarily exact elapsed duration. Verified differences to Oct 25: 5,4,3,2,1.
+- EOMONTH returns last day of month; DATEFROMPARTS builds a date; DATETRUNC returns start of time unit; FORMAT produces display text (can be expensive). Conceptual only.
+Production: incremental windows, timestamps, SLA monitoring and month grouping. DATEADD alone is not a reliable change watermark; use source change timestamps/keys and durable bounds where appropriate.
+Interview: DATEADD vs DATEDIFF? Add/subtract vs count boundaries. EOMONTH vs DATETRUNC(MONTH)? Month end vs month start.
+
+F13 — NUMERIC FUNCTIONS
+- ROUND(value,places) rounds but retains decimal scale. Verified 7.5% sample discounts for 5 orders: 112.50000,187.50000,56.25000,30.00000,93.75000. CAST to DECIMAL(10,2) for two-place numeric scale was discussed, not separately executed. These are illustrative discounts.
+- CEILING rounds toward positive infinity; FLOOR toward negative infinity; ABS returns magnitude (preserve sign when meaningful); POWER exponentiation; SQRT square root; SIGN returns -1/0/1; RAND pseudo-random value; % remainder. Conceptual only.
+- Production: reconciliation, currency calculations, batching. Avoid integer division when fractions are required; cast operands before division; protect zero denominator with NULLIF (F10 verified). Detailed overflow/integer-division audit pending; F04 covered a conversion overflow example.
+Interview: ROUND vs CAST? Rounding value vs changing data type/scale. CEILING(-125.4)=-125; FLOOR(-125.4)=-126.
+
+F14 — ADDITIONAL JOINS (conceptual)
+SELF JOIN uses two aliases of one table, e.g. employee.manager_id = manager.employee_id; LEFT JOIN retains top-level employee. CROSS JOIN returns every combination (m*n rows), no ON. Composite JOIN uses all required matching columns, e.g. order_id AND product_id; check uniqueness/cardinality, not merely matching column names. Multiple table JOINs combine customer, order and product information. Example schema was illustrative, not executed. One-to-many expansion may be valid; unexpected duplicates must be investigated before using DISTINCT. Check join grain, row counts, unmatched keys and business totals.
+Interview: why can a JOIN multiply rows? Nonunique keys or incomplete predicates; verify intended grain and cardinality.
+
+F15 — MODELING AND NORMALIZATION (conceptual)
+Design tables, keys, relationships and grain. ER diagrams show entities and relationships. Normalize to reduce redundancy and update anomalies. 1NF: atomic values/no repeating groups. 2NF: no partial dependency of non-key attributes on a candidate key. 3NF: avoid transitive non-key dependencies (simplified). Denormalize deliberately for analytical workloads when justified; not all OLAP requires duplication. OLTP=transaction processing; OLAP=analytical processing. Star/snowflake, fact/dimension modeling deferred to dedicated module.
+Interview: why normalize? Reduce redundancy and integrity anomalies; why denormalize? Simplify reads/analytics when tradeoffs justify it.
+
+F16 — CONDITIONAL AGGREGATION (verified)
+SUM(CASE WHEN status matches THEN 1 ELSE 0 END) counts matching rows. COUNT(*) counts all rows. Verified total=5, delivered=3, pending=1, cancelled=1. Unknown/NULL statuses may require a separate bucket; empty input makes SUM return NULL, so use an explicit policy. Production: KPI validation and pipeline counts. Conditional amount aggregation follows the same pattern with the amount instead of 1.
+Interview: how to count several statuses in one query? Conditional SUM or COUNT(CASE...).
+
+F17 — SET OPERATORS (conceptual revision)
+UNION removes duplicate result rows, UNION ALL preserves them; INTERSECT returns distinct common rows; EXCEPT returns distinct left-only rows. Match column count/order and compatible data types. EXCEPT is directional; check both directions for reconciliation and compare multiplicities separately when duplicates matter. Production: source/target reconciliation and data integration. No new lab.
+
+F18 — METADATA (conceptual revision)
+INFORMATION_SCHEMA.TABLES/COLUMNS inspect tables, columns, types and nullability. sys.tables, sys.columns, sys.indexes, sys.foreign_keys, sys.views provide SQL Server catalog details; sp_help gives object details. Production: schema drift, onboarding and metadata-driven ingestion. Metadata visibility depends on permissions; INFORMATION_SCHEMA does not expose every engine-specific property. No new lab.
+
+F19 — CONTROL FLOW (conceptual)
+DECLARE/SET create and assign variables; IF/ELSE chooses statements, BEGIN/END groups them, WHILE repeats, BREAK exits, CONTINUE skips to next iteration. TRY/CATCH handles catchable execution errors; ERROR_MESSAGE() reads the error, THROW propagates it. Prefer set-based processing where practical; do not silently swallow failures. Detailed transaction/error behavior and batch scope pending. Reminder: GO is a client batch separator, not T-SQL; local variables normally do not survive GO. No new lab.
+
+F20 — SECURITY (conceptual)
+GRANT permits, REVOKE removes explicit permission, DENY explicitly blocks (effective permissions depend on roles and exceptions). db_datareader reads user tables/views, db_datawriter changes user-table rows, db_owner has broad database control. Least privilege: grant only needed rights; don't use sa/db_owner for ordinary pipeline access. Parameterized queries separate SQL structure from data to prevent injection; avoid concatenating input. Azure Key Vault, managed identity, RBAC and Microsoft Entra ID introduced; hands-on permissions and parameterization deferred. Azure resource RBAC and SQL data permissions are distinct.
+
+F21 — DATE REPORTING (conceptual)
+Use half-open ranges: order_date >= '20261001' AND order_date < '20261101'. Avoid equality for whole-day datetime filters; use start inclusive and next day exclusive. Group by year/month; delivered-only October revenue expected 3500 from known seed data, not executed in this topic. Direct range predicates may help index use. Fiscal calendar boundaries need dedicated coverage; business period and time-zone rules must be agreed.
+
+F22 — REPRODUCIBILITY (conceptual)
+Same inputs/conditions should yield predictable results. Idempotency means reruns do not create unintended extra effects. TOP with ORDER BY order_date, order_id gives stable selection for unchanged data and unique ordering. Use version control, parameterization, validations and safe reruns. Detailed reproducible schema/seed scripts, cleanup, negative/integration tests and data dictionary remain pending. Revisit during pipeline and advanced SQL work.
+
+Evidence: user-reported F11, F12, F13, F16 interactive outputs; remaining topics conceptual. No claim of full practical or exam coverage. No full F11-F22 assessment performed. Earlier F01-F03 partial audit statuses remain unchanged. Consolidated replay execution and outputs are tracked separately.
+Next: resume Day 6 Topic 5 — CTE vs temporary tables, first lab pending.
+END F11-F22 LEARNING RECORD
+============================================================
