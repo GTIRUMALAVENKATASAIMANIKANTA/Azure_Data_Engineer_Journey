@@ -120,9 +120,9 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 
 | ID | Existing lesson gap to repair | Status |
 |---|---|---|
-| F01 | All SQL data types: numeric, string, binary, date/time and specialized types | Partial — concept review |
-| F02 | Decimal precision/scale, rounding, overflow and storage | Partial — concept review |
-| F03 | CHAR/VARCHAR/NCHAR/NVARCHAR, Unicode/UTF-8 and collations | Partial — concept review |
+| F01 | All SQL data types: numeric, string, binary, date/time and specialized types | CONCEPT REVIEWED — ranges, storage and type selection; detailed labs deferred |
+| F02 | Decimal precision/scale, rounding, overflow and storage | CONCEPT REVIEWED — precision, scale, DECIMAL/MONEY/FLOAT; detailed labs deferred |
+| F03 | CHAR/VARCHAR/NCHAR/NVARCHAR, Unicode/UTF-8 and collations | CONCEPT REVIEWED — Unicode, UTF-8, collation; detailed labs deferred |
 | F04 | CAST, CONVERT, TRY_CAST, TRY_CONVERT and implicit conversions | Verified locally — 8/8 tests passed |
 | F05 | CREATE/ALTER/DROP/TRUNCATE and safe schema changes | Verified local — practiced subset |
 | F06 | DEFAULT, UNIQUE, IDENTITY, composite keys and FK cascades | Verified local — core labs; cascades reviewed |
@@ -131,17 +131,17 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 | F09 | CASE WHEN, IIF and conditional logic | Verified local — 7 practicals |
 | F10 | ISNULL, COALESCE and NULLIF | Verified locally — 10 practicals; assessment 8/8 |
 | F11 | TRIM, SUBSTRING, REPLACE, CONCAT and other string functions | VERIFIED LOCAL — selected labs; remaining functions concept reviewed |
-| F12 | DATEADD, DATEDIFF, DATEPART, EOMONTH and time zones | VERIFIED LOCAL — 3 labs; other functions concept reviewed |
-| F13 | ROUND, CEILING, FLOOR, numeric edge cases and safe division | VERIFIED LOCAL — ROUND lab; remaining numeric topics concept reviewed / audit gaps retained |
-| F14 | SELF/CROSS/composite-key JOINs | CONCEPT REVIEWED — JOIN labs not run |
+| F12 | DATEADD, DATEDIFF, DATEPART, EOMONTH and time zones | VERIFIED LOCAL — 3 earlier labs; time-zone conversion reviewed conceptually |
+| F13 | ROUND, CEILING, FLOOR, numeric edge cases and safe division | VERIFIED LOCAL — ROUND lab; integer division and overflow reviewed conceptually |
+| F14 | SELF/CROSS/composite-key JOINs | CONCEPT REVIEWED — JOIN cardinality and duplication validation; labs not run |
 | F15 | ER diagrams, relations and 1NF/2NF/3NF | CONCEPT REVIEWED — modeling labs deferred |
 | F16 | Conditional aggregation and KPI validation | VERIFIED LOCAL — status-count practical |
 | F17 | UNION/UNION ALL, EXCEPT, INTERSECT | CONCEPT REVIEWED — no new lab |
 | F18 | sys catalogs, INFORMATION_SCHEMA and database metadata | CONCEPT REVIEWED — no new lab |
-| F19 | DECLARE/SET, IF/ELSE, WHILE and batch scope | CONCEPT REVIEWED — batch scope and detailed error handling pending |
-| F20 | Parameterized queries, basic permissions and SQL injection protection | CONCEPT REVIEWED — permissions and parameterization labs deferred |
-| F21 | Date-wise/month-wise trend reporting and fiscal boundaries | CONCEPT REVIEWED — fiscal boundaries pending |
-| F22 | Reproducible schema/seed scripts, cleanup, negative tests, data dictionary | CONCEPT REVIEWED — detailed seed/cleanup/integration/data dictionary work pending |
+| F19 | DECLARE/SET, IF/ELSE, WHILE and batch scope | CONCEPT REVIEWED — batch scope and error propagation; transaction labs deferred |
+| F20 | Parameterized queries, basic permissions and SQL injection protection | CONCEPT REVIEWED — parameters and permissions; security labs deferred |
+| F21 | Date-wise/month-wise trend reporting and fiscal boundaries | CONCEPT REVIEWED — fiscal boundaries and date reporting; no new lab |
+| F22 | Reproducible schema/seed scripts, cleanup, negative tests, data dictionary | CONCEPT REVIEWED — seed, cleanup, negative/integration tests and data dictionary; full implementation deferred |
 
 **Sequence:** F01–F04 → F05–F07 → F08–F13 → F14–F18 → F19–F22. Each item requires simple teaching, hands-on proof, Q&A and repository documentation. Use separate safe test data; preserve historical RetailOps360 records.
 <!-- END SUPPLEMENTARY SQL PREREQUISITES -->
@@ -149,7 +149,7 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 <!-- BEGIN F01-F09 PROGRESS -->
 ### Supplementary foundations F01–F09 — interactive practice update
 
-- F01–F03: concept review; remaining verification gaps recorded above.
+- F01–F03: initial concept review; follow-up conceptual coverage recorded below.
 - F04: conversion practical verified locally; 8/8 tests passed.
 - F05: CREATE/ALTER/TRUNCATE/DROP tested on a separate table.
 - F06: CHECK, IDENTITY, DEFAULT, UNIQUE and composite keys tested; FK cascade rules reviewed.
@@ -174,11 +174,17 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 - F12: date component extraction, DATEADD and DATEDIFF verified (5 orders each); other date/time functions reviewed.
 - F13: ROUND discount calculation verified (5 orders); output retains decimal scale. Other numeric functions reviewed.
 - F16: total 5, delivered 3, pending 1, cancelled 1 verified.
-- F14–F15 and F17–F22: conceptual review; detailed audit gaps retained below. F01–F03 earlier partial statuses are unchanged.
-- Outstanding depth: F12 time-zone conversion; F13 integer-division/overflow edge cases (related earlier examples are not a full audit); F19 batch scope; F20 parameterized-query and permission labs; F21 fiscal boundaries; F22 reproducible schema/seed, cleanup, negative/integration tests and data dictionary. Advanced modules will revisit relevant gaps.
+- F14–F15 and F17–F22: conceptual review; see follow-up coverage below. Earlier lab evidence remains unchanged.
+- Outstanding practical depth: see foundation gap review below; advanced labs remain deferred, not verified.
 - Replay: [`sql/f11_f22_foundations.sql`](sql/f11_f22_foundations.sql). Only interactively verified queries are replayed; original business tables remain read-only. Consolidated replay status is not inferred from interactive results.
 - Next learning checkpoint: Day 6 Topic 5 — CTE vs temporary tables (first practical pending). Advanced audit topics remain tracked; no full mastery claim.
 <!-- END F11-F22 PROGRESS -->
+
+<!-- BEGIN FOUNDATION GAP REVIEW -->
+### Foundation gap review
+
+Foundational gap review: F01–F03, F12–F14 and F19–F22 reviewed conceptually. Earlier verified practicals remain unchanged. No new SQL labs were executed during this review. Detailed storage/encoding edge cases, JOIN validation, transaction/security tests, reproducible setup and integration tests remain practical follow-ups; dedicated modeling and advanced A-topics remain tracked. Consolidated replay validation is separate. Next: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).
+<!-- END FOUNDATION GAP REVIEW -->
 
 
 ### Day 2 — SQL Querying and Data Quality (Completed)

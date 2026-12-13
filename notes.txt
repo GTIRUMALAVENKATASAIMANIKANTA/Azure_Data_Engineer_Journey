@@ -5637,3 +5637,21 @@ Evidence: user-reported F11, F12, F13, F16 interactive outputs; remaining topics
 Next: resume Day 6 Topic 5 — CTE vs temporary tables, first lab pending.
 END F11-F22 LEARNING RECORD
 ============================================================
+
+============================================================
+BEGIN FOUNDATION GAP REVIEW
+F01–F22 supplementary foundation pass — follow-up concept review
+F01 — TINYINT: 0..255 (1 byte); SMALLINT: -32768..32767 (2 bytes); INT: -2147483648..2147483647 (4 bytes); BIGINT: -9223372036854775808..9223372036854775807 (8 bytes). Choose types based on range, growth, storage and business rules. BIT for flags, suitable DECIMAL for amounts, DATETIME2 for timestamps, and Unicode-capable text types for multilingual data. Earlier specialized type overview retained.
+F02 — DECIMAL(p,s) is exact with specified precision and scale; MONEY is exact with fixed scale 4; FLOAT is approximate. Prefer suitable DECIMAL for financial arithmetic; consider intermediate precision, rounding and overflow. Prior F04 conversion and F13 ROUND outputs remain verified; no new lab.
+F03 — CHAR/NCHAR fixed-length; VARCHAR/NVARCHAR variable-length. UTF-8 collations allow Unicode in CHAR/VARCHAR; NVARCHAR uses UTF-16 or UCS-2 depending on collation. ASCII uses one UTF-8 byte; other code points may need 2–4. CI/CS control case sensitivity, AI/AS accent sensitivity. Collation differences may affect joins/sorting; byte length is not always character count. No new lab.
+F12 — Store UTC where appropriate. Example: SYSUTCDATETIME() AT TIME ZONE 'UTC' AT TIME ZONE 'India Standard Time' converts a UTC timestamp to IST with an offset. Time-zone names depend on server support; consider daylight-saving rules for other zones. Conceptual review, not a new lab.
+F13 — Integer division 5/2 = 2; 5.0/2 = 2.5. Cast before dividing or adding to avoid integer truncation/overflow. INT maximum + 1 overflows; casting the operand to BIGINT before arithmetic avoids that example. Preserve fractional monetary values with DECIMAL; do not cast them to BIGINT for aggregation. No new lab.
+F14 — One order with two shipments yields two joined rows; summing repeated order amounts can double revenue. Check grain, key uniqueness, unmatched rows, row counts and totals; pre-aggregate when appropriate. Duplicate-key check: GROUP BY order_id HAVING COUNT(*) > 1. Do not hide problems with DISTINCT. Conceptual only in this follow-up.
+F19 — GO is a client batch separator; local variables do not survive it, while local temporary tables created at session scope normally do. TRY/CATCH can capture ERROR_NUMBER() and ERROR_MESSAGE(); THROW; inside CATCH rethrows the failure. Do not swallow pipeline failures. Detailed transaction handling deferred.
+F20 — Parameter binding separates SQL syntax from supplied values; declaring a variable illustrates reuse but is not by itself proof of injection protection. Use driver-bound parameters or correctly parameterized sp_executesql. GRANT allows, REVOKE removes an explicit permission, DENY explicitly denies subject to engine permission rules. Least privilege; hands-on permission/security testing deferred.
+F21 — Illustrative Indian financial year 2026–27: order_date >= '20260401' AND order_date < '20270401'. April–March quarters; use actual company fiscal calendar and timezone. Half-open boundaries include start and exclude next period. Conceptual only.
+F22 — Seed scripts provide repeatable test inputs; cleanup removes only owned test artifacts; negative tests verify expected rejection; integration tests verify interfaces and source/target reconciliation; data dictionaries document column meanings, types and constraints. Prior CHECK/duplicate-key negative tests remain verified; full reproducible schema/seed, integration and data dictionary implementation not performed here.
+Evidence: follow-up conceptual teaching only; earlier interactive SQL evidence unchanged. No new replay or assessment claimed. Detailed advanced labs remain tracked.
+Next: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).
+END FOUNDATION GAP REVIEW
+============================================================

@@ -50,15 +50,15 @@
 
 **Exact pause point:** Day 6 Topic 5 — CTE vs temporary table: introduction given; first temp-table practical **NOT YET VERIFIED**. Repair foundational gaps before resuming.
 
-**Current learning checkpoint: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).** F11–F22 selected labs and concept review recorded in README and notes. Detailed audit gaps, F01–F03 partial coverage and advanced A-topics remain tracked separately; consolidated replay evidence is separate.
+**Current learning checkpoint: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).** Follow-up foundation gap review recorded; advanced A-topics and outstanding practical evidence remain tracked separately.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
 | ID | Topic that still needs complete theory + lab + Q&A | Audit status |
 |---|---|---|
-| F01 | Data types: all families, signed/unsigned ranges, storage sizes, type choices | PARTIAL — CONCEPT REVIEW |
-| F02 | Precision, scale, decimal/money vs float, rounding and overflow | PARTIAL — CONCEPT REVIEW |
-| F03 | Unicode, CHAR/VARCHAR/NCHAR/NVARCHAR, bytes, collation | PARTIAL — CONCEPT REVIEW |
+| F01 | Data types: all families, signed/unsigned ranges, storage sizes, type choices | CONCEPT REVIEWED — ranges, storage and type selection; detailed labs deferred |
+| F02 | Precision, scale, decimal/money vs float, rounding and overflow | CONCEPT REVIEWED — precision, scale, DECIMAL/MONEY/FLOAT; detailed labs deferred |
+| F03 | Unicode, CHAR/VARCHAR/NCHAR/NVARCHAR, bytes, collation | CONCEPT REVIEWED — Unicode, UTF-8, collation; detailed labs deferred |
 | F04 | CAST/CONVERT/TRY_CAST/TRY_CONVERT, style codes, implicit conversion | VERIFIED LOCAL — 8/8 tests passed |
 | F05 | CREATE/ALTER/DROP/TRUNCATE, safe schema evolution | VERIFIED LOCAL — PRACTICED SUBSET |
 | F06 | IDENTITY, DEFAULT, UNIQUE, composite keys, constraints and cascades | VERIFIED LOCAL — CORE LABS; CASCADES REVIEWED |
@@ -67,17 +67,17 @@
 | F09 | CASE WHEN, IIF and conditional expressions | VERIFIED LOCAL — 7 PRACTICALS |
 | F10 | ISNULL, COALESCE, NULLIF and NULL-safe metrics | VERIFIED LOCAL — 10 PRACTICALS; ASSESSMENT 8/8 |
 | F11 | String functions, TRIM, SUBSTRING, CONCAT, REPLACE, CHARINDEX, STRING_AGG | VERIFIED LOCAL — selected labs; remaining functions concept reviewed |
-| F12 | Date/time functions DATEADD, DATEDIFF, DATEPART, EOMONTH, UTC | VERIFIED LOCAL — 3 labs; other functions concept reviewed |
-| F13 | Arithmetic, ROUND, CEILING, FLOOR, integer division, overflow | VERIFIED LOCAL — ROUND lab; remaining numeric topics concept reviewed / audit gaps retained |
-| F14 | SELF JOIN, CROSS JOIN, composite joins, duplication traps | CONCEPT REVIEWED — JOIN labs not run |
+| F12 | Date/time functions DATEADD, DATEDIFF, DATEPART, EOMONTH, UTC | VERIFIED LOCAL — 3 earlier labs; time-zone conversion reviewed conceptually |
+| F13 | Arithmetic, ROUND, CEILING, FLOOR, integer division, overflow | VERIFIED LOCAL — ROUND lab; integer division and overflow reviewed conceptually |
+| F14 | SELF JOIN, CROSS JOIN, composite joins, duplication traps | CONCEPT REVIEWED — JOIN cardinality and duplication validation; labs not run |
 | F15 | ER diagrams, PK/FK modeling, normalization 1NF/2NF/3NF | CONCEPT REVIEWED — modeling labs deferred |
 | F16 | Conditional aggregates and reconciled business metrics | VERIFIED LOCAL — status-count practical |
 | F17 | UNION, UNION ALL, EXCEPT, INTERSECT | CONCEPT REVIEWED — no new lab |
 | F18 | Metadata: INFORMATION_SCHEMA, sys schema/catalog views | CONCEPT REVIEWED — no new lab |
-| F19 | T-SQL DECLARE, SET, IF/ELSE, WHILE, batches and GO | CONCEPT REVIEWED — batch scope and detailed error handling pending |
-| F20 | SQL permissions, parameterization, injection defense | CONCEPT REVIEWED — permissions and parameterization labs deferred |
-| F21 | Daily/monthly and fiscal-date reporting | CONCEPT REVIEWED — fiscal boundaries pending |
-| F22 | Reproducible schema, seed data, integration checks, clean-up | CONCEPT REVIEWED — detailed seed/cleanup/integration/data dictionary work pending |
+| F19 | T-SQL DECLARE, SET, IF/ELSE, WHILE, batches and GO | CONCEPT REVIEWED — batch scope and error propagation; transaction labs deferred |
+| F20 | SQL permissions, parameterization, injection defense | CONCEPT REVIEWED — parameters and permissions; security labs deferred |
+| F21 | Daily/monthly and fiscal-date reporting | CONCEPT REVIEWED — fiscal boundaries and date reporting; no new lab |
+| F22 | Reproducible schema, seed data, integration checks, clean-up | CONCEPT REVIEWED — seed, cleanup, negative/integration tests and data dictionary; full implementation deferred |
 
 **Repair order:** F01–F04 → F05–F07 → F08–F13 → F14–F18 → F19–F22. The statuses describe **structured teaching/lab evidence**, not whether a function was ever mentioned.
 
@@ -241,3 +241,9 @@ Status (NOT STARTED / PARTIAL / IN PROGRESS / VERIFIED LOCAL / VERIFIED CLOUD / 
 - [GitHub Actions docs](https://docs.github.com/en/actions)
 
 **Review rule:** New version -> new audit -> update feature inventory. A checked heading is not proof of every parameter; break down each source's feature/options when that technology starts.
+
+<!-- BEGIN FOUNDATION GAP REVIEW -->
+### Foundation gap review
+
+Foundational gap review: F01–F03, F12–F14 and F19–F22 reviewed conceptually. Earlier verified practicals remain unchanged. No new SQL labs were executed during this review. Detailed storage/encoding edge cases, JOIN validation, transaction/security tests, reproducible setup and integration tests remain practical follow-ups; dedicated modeling and advanced A-topics remain tracked. Consolidated replay validation is separate. Next: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).
+<!-- END FOUNDATION GAP REVIEW -->
