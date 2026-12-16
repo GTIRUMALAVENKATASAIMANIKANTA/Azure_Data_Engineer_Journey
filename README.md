@@ -517,6 +517,84 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
 
 
+## Module 03 — Python for Azure Data Engineering + AI
+
+- [x] Python environment verification
+- [x] VS Code Python setup
+- [x] Introduction to programming and Python
+- [x] print() function
+- [x] String and numerical expressions
+- [x] Multiple print() arguments
+- [x] RetailOps360 record count practical
+- [x] Interview Q&A and notes
+- [ ] Variables
+
+**Python Version:** 3.14.8
+
+**Practical Assessment:** 5/5
+
+**Practical File:** [01_print_function.py](python/01_print_function.py)
+
+**Learning Scope:** Job-relevant Python for Azure Data Engineering and AI.
+
+<!-- BEGIN PYTHON TOPICS -->
+
+### Topic 01 — Introduction to Python
+
+**Concepts Covered:**
+- Programming and programming languages.
+- Python fundamentals.
+- Python interpreter and code execution.
+- Python usage in Azure Data Engineering.
+- Data processing and automation.
+
+**Environment:**
+- Ubuntu 24.04 LTS
+- Python 3.14.8
+- Visual Studio Code
+- Microsoft Python Extension
+
+**Status:** Conceptual learning and environment
+verification completed.
+
+### Topic 02 — print() Function
+
+**Concepts Covered:**
+- Built-in functions.
+- Function calling syntax.
+- Strings and numerical expressions.
+- Multiple arguments.
+- Default space and newline behavior.
+
+**Business Requirement:**
+Display RetailOps360 pipeline messages and calculate
+the total customer records received from two cities.
+
+**Verified Practical Results:**
+
+| Validation | Result |
+|---|---|
+| Hyderabad customer records | 7500 |
+| Chennai customer records | 4500 |
+| Total customer records | 12000 |
+| Program execution | Successful |
+| Practical assessment | 5/5 |
+
+**Engineering Lessons:**
+- Use print() for quick local debugging.
+- Validate intermediate calculation results.
+- Prefer logging for production monitoring.
+- Never display credentials or sensitive data.
+
+**Python Implementation:**
+[01_print_function.py](python/01_print_function.py)
+
+**Status:** Hands-on completed and verified locally.
+
+**Current Checkpoint:** Topic 03 — Python Variables.
+
+<!-- END PYTHON TOPICS -->
+
 ## Flagship Project — RetailOps 360
 
 ### Production-Style Azure Data Reliability and Revenue Analytics Platform
@@ -570,23 +648,3 @@ This repository distinguishes conceptual learning, local simulations, and actual
 - Logs are stored in ignored `logs/`. The disposable database is retained for inspection; the original `RetailOps360` is not modified. No password is stored or committed.
 - **Replay status:** All 13 SQL learning scripts executed successfully in an isolated local replay database. Final baseline validation checks passed: 8 customers, 5 orders, total amount 6400.00, 3 delivered orders, delivered amount 3500.00. Individual output-row comparison remains pending. Exit success plus final checks is not proof of every individual result or full SQL mastery.
 <!-- END LOCAL SQL REPLAY GUIDE -->
-
-## Python for Azure Data Engineering + AI — Progress
-
-- [x] Python environment verification
-- [x] VS Code Python setup
-- [x] Introduction to programming and Python
-- [x] print() function
-- [x] String and numerical expressions
-- [x] Multiple print() arguments
-- [x] RetailOps360 record count practical
-- [x] Interview Q&A and notes
-- [ ] Variables
-
-**Python Version:** 3.14.8
-
-**Practical Assessment:** 5/5
-
-**Practical File:** [01_print_function.py](python/01_print_function.py)
-
-**Learning Scope:** Job-relevant Python for Azure Data Engineering and AI.
