@@ -22,8 +22,8 @@
 | Module | Coverage | Actual status |
 |---|---|---|
 | 01 | DE fundamentals, ETL/ELT, system and data concepts | Intro completed locally |
-| 02 | Microsoft SQL Server 2025 and T-SQL | Day 1–6 Topic 4 verified; prerequisites/advanced pending |
-| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | Planned in this repository |
+| 02 | Microsoft SQL Server 2025 and T-SQL | Core coverage complete; selected local labs verified; practical depth and assessment follow-ups remain |
+| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | Next — environment verification pending |
 | 04 | Azure foundation, Azure SQL, ADLS Gen2 | Planned |
 | 05 | Azure Data Factory, orchestration and integration runtimes | Planned |
 | 06 | Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow | Planned |
@@ -48,9 +48,9 @@
 
 **Source evidence:** `notes.txt`, `README.md` and nine `sql/day01_*.sql` to `sql/day06_*.sql` files already tracked. The presence of a script proves only its described exercise, not all adjacent language features.
 
-**Exact pause point:** Day 6 Topic 5 — CTE vs temporary table: introduction given; first temp-table practical **NOT YET VERIFIED**. Repair foundational gaps before resuming.
+**Exact pause point:** Module 03 — Python environment verification; SQL core coverage complete, selected labs verified.
 
-**Current learning checkpoint: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).** Follow-up foundation gap review recorded; advanced A-topics and outstanding practical evidence remain tracked separately.
+**Current learning checkpoint:** Module 03 — Python environment verification. SQL deferred labs and assessments remain tracked below.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
@@ -245,5 +245,35 @@ Status (NOT STARTED / PARTIAL / IN PROGRESS / VERIFIED LOCAL / VERIFIED CLOUD / 
 <!-- BEGIN FOUNDATION GAP REVIEW -->
 ### Foundation gap review
 
-Foundational gap review: F01–F03, F12–F14 and F19–F22 reviewed conceptually. Earlier verified practicals remain unchanged. No new SQL labs were executed during this review. Detailed storage/encoding edge cases, JOIN validation, transaction/security tests, reproducible setup and integration tests remain practical follow-ups; dedicated modeling and advanced A-topics remain tracked. Consolidated replay validation is separate. Next: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).
+Foundational gap review: F01–F03, F12–F14 and F19–F22 reviewed conceptually. Earlier verified practicals remain unchanged. No new SQL labs were executed during this review. Detailed storage/encoding edge cases, JOIN validation, transaction/security tests, reproducible setup and integration tests remain practical follow-ups; dedicated modeling and advanced A-topics remain tracked. Consolidated replay validation is separate. Historical checkpoint (now superseded): Day 6 Topic 5 — CTE vs temporary tables.
 <!-- END FOUNDATION GAP REVIEW -->
+
+<!-- BEGIN ADVANCED SQL EVIDENCE -->
+## Advanced SQL A01–A15 — coverage and evidence
+
+| ID | Topic | Evidence / status |
+|---|---|---|
+| A01 | CTE scope, recursive CTE, MAXRECURSION | Concept reviewed; prior CTE labs verified; recursive lab deferred |
+| A02 | Temporary tables, table variables, TVPs, tempdb | Local temp table: 3 delivered orders, total 3500; other forms concept only; TVP implementation deferred |
+| A03 | Ranking and partitioned ROW_NUMBER | Ranking output verified for distinct amounts; ties and NTILE conceptual; latest order per customer: 4 rows |
+| A04 | LAG/LEAD, frames and running totals | Verified: adjacent order amounts and running totals 1500, 4000, 4750, 5150, 6400 |
+| A05 | PIVOT/UNPIVOT, CROSS/OUTER APPLY | Concept reviewed; labs deferred |
+| A06 | ROLLUP, CUBE, GROUPING SETS | Concept reviewed; labs deferred |
+| A07 | Views, UDFs, procedures, dynamic SQL | Verified view 3 rows, scalar UDF 5 discounts, procedure 3 rows; other UDFs/dynamic SQL conceptual |
+| A08 | ACID, transactions, isolation, locks, deadlocks | Verified rollback: 2000 to 1500; isolation and locking conceptual |
+| A09 | TRY/CATCH, THROW, XACT_STATE, savepoints | Concept reviewed; dedicated failure lab deferred |
+| A10 | Indexes, plans, statistics, Query Store, tuning | Verified index creation and plan: clustered scan, actual/estimated 2 rows, 2 logical reads, 0 physical reads; other tuning conceptual |
+| A11 | Columnstore, partitioning, compression, bulk loads | Concept reviewed; labs deferred |
+| A12 | JSON, XML, OPENROWSET, SQL Server 2025 enhancements | OPENJSON verified: 2 rows; XML, external files and version-specific features conceptual |
+| A13 | Watermark, CDC, Change Tracking, MERGE, temporal tables | ID-watermark extraction verified: 1004 and 1005; full incremental pipeline and other labs deferred |
+| A14 | Permissions, encryption, RLS, masking, audit | Concept reviewed; security labs deferred |
+| A15 | Warehouse, facts/dimensions, SCD, reconciliation | Verified source/view counts 3 and totals 3500; independent target, warehouse and SCD labs deferred |
+
+Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with selected local practicals verified through user-reported sqlcmd output. This is not exhaustive practical mastery or Azure deployment. Specialized SQL features received a brief reference overview. Detailed feature checkboxes remain open where evidence is incomplete.
+
+Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
+
+Next checkpoint: Module 03 — Python, Pandas, APIs and ETL, environment verification. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay has not yet been run or verified.
+
+Replay: `sql/day06_advanced_sql.sql`. Broad feature inventory remains unchecked where not fully verified.
+<!-- END ADVANCED SQL EVIDENCE -->

@@ -30,8 +30,8 @@ The learning roadmap includes:
 | Module | Core Topics and Tools | Status |
 |---|---|---|
 | 01 — Data Engineering Fundamentals | ETL/ELT, OLTP/OLAP, batch/streaming, business requirements, SLAs, data contracts, file formats; Linux/bash, Git/GitHub workflow; requirements and data contracts | Completed |
-| 02 — SQL and Advanced Database Development | SQL Server, joins, CTEs, window functions, views, stored procedures, transactions, indexes, execution plans, query tuning; data types, type conversions, DDL/DML, conditional/date/string functions, NULL semantics; advanced/rare SQL reference | In Progress |
-| 03 — Python, Pandas, APIs, and ETL | Python, Pandas, Requests, PyArrow, Pytest, CSV/JSON/Parquet, logging, exception handling; Python types/OOP/typing/async, API pagination/auth/retries, NumPy, Arrow/Parquet internals, automated tests | Planned |
+| 02 — SQL and Advanced Database Development | SQL Server, joins, CTEs, window functions, views, stored procedures, transactions, indexes, execution plans, query tuning; data types, type conversions, DDL/DML, conditional/date/string functions, NULL semantics; advanced/rare SQL reference | Core coverage completed; selected local labs verified |
+| 03 — Python, Pandas, APIs, and ETL | Python, Pandas, Requests, PyArrow, Pytest, CSV/JSON/Parquet, logging, exception handling; Python types/OOP/typing/async, API pagination/auth/retries, NumPy, Arrow/Parquet internals, automated tests | Next — environment verification pending |
 | 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security; Entra ID/managed identity, Key Vault, private endpoints/DNS, cost budgets, ADLS ACLs and Azure SQL performance | Planned |
 | 05 — Azure Data Factory | Linked services, datasets, integration runtimes, copy activities, data flows, parameters, triggers, retries, monitoring; control-flow activities, expressions, schema drift, self-hosted IR, idempotent replay, managed VNet | Planned |
 | 06 — Azure Databricks and PySpark | Spark architecture, DataFrames, transformations, joins, partitioning, shuffles, Unity Catalog, Auto Loader, Lakeflow Jobs; Spark driver/executors/Catalyst, shuffle/skew/AQE, Structured Streaming, state/checkpoints, Unity Catalog | Planned |
@@ -58,7 +58,7 @@ Every module follows the complete learning workflow:
 9. Professional README documentation.
 10. Git commit and GitHub push.
 
-A topic is marked completed only after hands-on verification.
+Core topic coverage and hands-on verification are recorded separately; conceptual review is not proof of implementation.
 
 ## Module 01 — Data Engineering Fundamentals
 
@@ -114,9 +114,9 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 
 
 <!-- BEGIN SUPPLEMENTARY SQL PREREQUISITES -->
-### Supplementary Day 1–5 SQL foundations — pending prerequisite repairs
+### Supplementary Day 1–5 SQL foundations — historical prerequisite repair record
 
-**Original Day 1–6 lab history remains completed where verified.** These are *additional prerequisites discovered during the audit*, not new course modules or completed exercises. Finish them before resuming Day 6 Topic 5 (CTE vs temporary tables). A feature used in a query does not mean its full syntax/options have been taught.
+**Original Day 1–6 lab history remains completed where verified.** These are *additional prerequisites discovered during the audit*, not new course modules or completed exercises. The core prerequisite review and Day 6 continuation are now recorded below. A feature used in a query does not mean its full syntax/options have been taught.
 
 | ID | Existing lesson gap to repair | Status |
 |---|---|---|
@@ -157,7 +157,7 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 - F08: BETWEEN (2 rows), NOT BETWEEN (3), LIKE patterns, TOP (2); additional options reviewed.
 - F09: all seven CASE/IIF exercises verified against the existing retail seed data. City validation: 6 nonblank, 1 empty, 1 NULL; IIF: 3 high, 2 low.
 - Replay script: [`sql/f01_f09_foundations.sql`](sql/f01_f09_foundations.sql). Interactive evidence is distinct from consolidated replay validation. The script uses session-local test tables and reads the original customers/orders without changing them.
-- F10 subsequently completed; see F10 progress below. Day 6 Topic 5 remains pending.
+- F10 subsequently completed; see F10 progress below. Day 6 Topic 5 was subsequently verified; see advanced SQL progress.
 <!-- END F01-F09 PROGRESS -->
 
 <!-- BEGIN F10 PROGRESS -->
@@ -165,7 +165,7 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 - ISNULL, COALESCE, NULLIF: 10 interactive SQL practicals verified against user-reported outputs; assessment 8/8.
 - Covered NULL replacement, numeric calculations, return type/length, silent truncation, ordered fallback, zero and empty strings, standardization, nested functions and division-by-zero prevention.
 - SQL practice: [`sql/f10_null_handling.sql`](sql/f10_null_handling.sql). Consolidated F10 replay validation is separate from interactive evidence.
-- F11–F22 subsequent learning is recorded in the batch progress below. Day 6 Topic 5 remains pending.
+- F11–F22 subsequent learning is recorded in the batch progress below. Day 6 Topic 5 was subsequently verified; see advanced SQL progress.
 <!-- END F10 PROGRESS -->
 
 <!-- BEGIN F11-F22 PROGRESS -->
@@ -177,13 +177,13 @@ SQL DDL, DML, database schemas, primary keys, data integrity, troubleshooting, a
 - F14–F15 and F17–F22: conceptual review; see follow-up coverage below. Earlier lab evidence remains unchanged.
 - Outstanding practical depth: see foundation gap review below; advanced labs remain deferred, not verified.
 - Replay: [`sql/f11_f22_foundations.sql`](sql/f11_f22_foundations.sql). Only interactively verified queries are replayed; original business tables remain read-only. Consolidated replay status is not inferred from interactive results.
-- Next learning checkpoint: Day 6 Topic 5 — CTE vs temporary tables (first practical pending). Advanced audit topics remain tracked; no full mastery claim.
+- Historical checkpoint (now superseded): Day 6 Topic 5 — CTE vs temporary tables. Advanced audit topics remain tracked; no full mastery claim.
 <!-- END F11-F22 PROGRESS -->
 
 <!-- BEGIN FOUNDATION GAP REVIEW -->
 ### Foundation gap review
 
-Foundational gap review: F01–F03, F12–F14 and F19–F22 reviewed conceptually. Earlier verified practicals remain unchanged. No new SQL labs were executed during this review. Detailed storage/encoding edge cases, JOIN validation, transaction/security tests, reproducible setup and integration tests remain practical follow-ups; dedicated modeling and advanced A-topics remain tracked. Consolidated replay validation is separate. Next: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).
+Foundational gap review: F01–F03, F12–F14 and F19–F22 reviewed conceptually. Earlier verified practicals remain unchanged. No new SQL labs were executed during this review. Detailed storage/encoding edge cases, JOIN validation, transaction/security tests, reproducible setup and integration tests remain practical follow-ups; dedicated modeling and advanced A-topics remain tracked. Consolidated replay validation is separate. Historical checkpoint (now superseded): Day 6 Topic 5 — CTE vs temporary tables.
 <!-- END FOUNDATION GAP REVIEW -->
 
 
@@ -487,27 +487,33 @@ reporting delivered order counts.
 
 
 <!-- BEGIN REMAINING ADVANCED SQL -->
-### Day 6 continuation and remaining advanced SQL — planned, not yet verified
+### Day 6 continuation and advanced SQL — core coverage
 
-| ID | Planned coverage |
-|---|---|
-| A01 | CTE scope, recursive CTEs, MAXRECURSION and errors |
-| A02 | Local/global temporary tables, table variables, TVPs and tempdb |
-| A03 | ROW_NUMBER, RANK, DENSE_RANK, NTILE and ties |
-| A04 | LAG/LEAD, window frames and running totals |
-| A05 | PIVOT/UNPIVOT, CROSS APPLY/OUTER APPLY |
-| A06 | ROLLUP, CUBE, GROUPING SETS |
-| A07 | Views, UDFs, procedures and parameterized dynamic SQL |
-| A08 | ACID transactions, isolation, locks and deadlocks |
-| A09 | TRY/CATCH, THROW, XACT_STATE, savepoints and recovery |
-| A10 | Indexes, statistics, execution plans, Query Store and tuning |
-| A11 | Columnstore, partitioning, compression and bulk load |
-| A12 | JSON/XML, OPENJSON/OPENROWSET and SQL Server 2025-specific features |
-| A13 | Watermarks, CDC/Change Tracking, MERGE/UPSERT and temporal tables |
-| A14 | Roles, permissions, encryption, RLS, masking and auditing |
-| A15 | Data warehouse SQL, facts/dimensions, SCD and reconciliation |
+| ID | Topic | Evidence / status |
+|---|---|---|
+| A01 | CTE scope, recursive CTE, MAXRECURSION | Concept reviewed; prior CTE labs verified; recursive lab deferred |
+| A02 | Temporary tables, table variables, TVPs, tempdb | Local temp table: 3 delivered orders, total 3500; other forms concept only; TVP implementation deferred |
+| A03 | Ranking and partitioned ROW_NUMBER | Ranking output verified for distinct amounts; ties and NTILE conceptual; latest order per customer: 4 rows |
+| A04 | LAG/LEAD, frames and running totals | Verified: adjacent order amounts and running totals 1500, 4000, 4750, 5150, 6400 |
+| A05 | PIVOT/UNPIVOT, CROSS/OUTER APPLY | Concept reviewed; labs deferred |
+| A06 | ROLLUP, CUBE, GROUPING SETS | Concept reviewed; labs deferred |
+| A07 | Views, UDFs, procedures, dynamic SQL | Verified view 3 rows, scalar UDF 5 discounts, procedure 3 rows; other UDFs/dynamic SQL conceptual |
+| A08 | ACID, transactions, isolation, locks, deadlocks | Verified rollback: 2000 to 1500; isolation and locking conceptual |
+| A09 | TRY/CATCH, THROW, XACT_STATE, savepoints | Concept reviewed; dedicated failure lab deferred |
+| A10 | Indexes, plans, statistics, Query Store, tuning | Verified index creation and plan: clustered scan, actual/estimated 2 rows, 2 logical reads, 0 physical reads; other tuning conceptual |
+| A11 | Columnstore, partitioning, compression, bulk loads | Concept reviewed; labs deferred |
+| A12 | JSON, XML, OPENROWSET, SQL Server 2025 enhancements | OPENJSON verified: 2 rows; XML, external files and version-specific features conceptual |
+| A13 | Watermark, CDC, Change Tracking, MERGE, temporal tables | ID-watermark extraction verified: 1004 and 1005; full incremental pipeline and other labs deferred |
+| A14 | Permissions, encryption, RLS, masking, audit | Concept reviewed; security labs deferred |
+| A15 | Warehouse, facts/dimensions, SCD, reconciliation | Verified source/view counts 3 and totals 3500; independent target, warehouse and SCD labs deferred |
 
-**Rare/legacy/reference coverage** is also tracked: spatial, hierarchyid, vector/version support, graph, cursors, triggers, linked servers, CLR, Service Broker, XQuery, legacy types, server backup and recovery. Official version-specific references determine lab suitability. Detailed subfeature and parameter checkboxes are in [MASTER_SKILL_COVERAGE.md](MASTER_SKILL_COVERAGE.md).
+Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with selected local practicals verified through user-reported sqlcmd output. This is not exhaustive practical mastery or Azure deployment. Specialized SQL features received a brief reference overview. Detailed feature checkboxes remain open where evidence is incomplete.
+
+Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
+
+Next checkpoint: Module 03 — Python, Pandas, APIs and ETL, environment verification. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay has not yet been run or verified.
+
+Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
 
 
