@@ -532,13 +532,11 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 
 **Python Version:** 3.14.8
 
-**Practical Assessment:** 5/5
-
-**Practical File:** [01_print_function.py](python/01_print_function.py)
-
 **Learning Scope:** Job-relevant Python for Azure Data Engineering and AI.
 
 <!-- BEGIN PYTHON TOPICS -->
+
+---
 
 ### Topic 01 — Introduction to Python
 
@@ -557,6 +555,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 
 **Status:** Conceptual learning and environment
 verification completed.
+
+---
 
 ### Topic 02 — print() Function
 
@@ -591,6 +591,8 @@ the total customer records received from two cities.
 [01_print_function.py](python/01_print_function.py)
 
 **Status:** Hands-on completed and verified locally.
+
+---
 
 ### Topic 03 — Python Variables
 
@@ -636,6 +638,8 @@ RetailOps360 customer and order record reconciliation.
 [02_variables.py](python/02_variables.py)
 
 **Status:** Concepts and guided practicals completed.
+
+---
 
 **Current Checkpoint:** Topic 04 — Python Data Types and None.
 
