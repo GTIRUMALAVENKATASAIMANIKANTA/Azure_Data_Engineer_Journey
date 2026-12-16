@@ -5746,3 +5746,102 @@ python/01_print_function.py
 Practical Assessment: 5/5
 Practical Status: Completed
 ==================================================
+
+==================================================
+TOPIC 03: PYTHON VARIABLES
+==================================================
+
+Variable:
+A name that references a value.
+
+Syntax:
+customer_count = 5000
+
+Assignment operator:
+= assigns a value to a variable name.
+
+Naming Rules:
+- Do not start with a number.
+- Do not use spaces or hyphens.
+- Do not use reserved keywords.
+- Underscores are allowed.
+- Python is case-sensitive.
+
+Naming Convention:
+Use meaningful snake_case variable names.
+
+Reassignment:
+Assigning a new value to an existing variable.
+
+Logical Error:
+Code executes successfully but produces an
+incorrect business result.
+
+Professional Data Engineering Example:
+
+initial_orders = 8000
+additional_orders = 4000
+duplicate_orders = 300
+invalid_orders = 100
+
+total_orders = initial_orders + additional_orders
+rejected_orders = duplicate_orders + invalid_orders
+valid_orders = total_orders - rejected_orders
+
+print("Total orders:", total_orders)
+print("Rejected orders:", rejected_orders)
+print("Valid orders:", valid_orders)
+
+Verified Output:
+Total orders: 12000
+Rejected orders: 400
+Valid orders: 11600
+
+Industry Usage:
+- Record count reconciliation
+- Pipeline configuration
+- Batch processing
+- File paths
+- Data validation
+- Processing dates
+
+Best Practices:
+- Preserve original values.
+- Use meaningful variable names.
+- Avoid unnecessary reassignment.
+- Validate intermediate results.
+- Ensure rejection categories do not overlap.
+
+Interview Questions:
+
+Q1: What is a variable?
+A: A name that references a value.
+
+Q2: What is reassignment?
+A: Assigning a new value to an existing variable.
+
+Q3: What is snake_case?
+A: Lowercase words separated by underscores.
+
+Q4: Is Python case-sensitive?
+A: Yes.
+
+Q5: What is a logical error?
+A: Successful execution with incorrect results.
+
+Q6: How do Data Engineers use variables?
+A: For record counts, configuration, file paths,
+batch IDs and validation results.
+
+Assessment:
+Naming rules: 6/8
+Naming rules retest: 5/5
+Guided practicals: Passed
+Independent implementation: Pending further practice
+
+Practical File:
+python/02_variables.py
+
+Next Topic:
+P04 - Python Data Types and None.
+==================================================

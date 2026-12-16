@@ -23,7 +23,7 @@
 |---|---|---|
 | 01 | DE fundamentals, ETL/ELT, system and data concepts | Intro completed locally |
 | 02 | Microsoft SQL Server 2025 and T-SQL | Core coverage complete; selected local labs verified; practical depth and assessment follow-ups remain |
-| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — Python introduction and print() completed |
+| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — Python introduction, print() and variables covered |
 | 04 | Azure foundation, Azure SQL, ADLS Gen2 | Planned |
 | 05 | Azure Data Factory, orchestration and integration runtimes | Planned |
 | 06 | Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow | Planned |
@@ -48,9 +48,9 @@
 
 **Source evidence:** `notes.txt`, `README.md` and nine `sql/day01_*.sql` to `sql/day06_*.sql` files already tracked. The presence of a script proves only its described exercise, not all adjacent language features.
 
-**Exact pause point:** Module 03 — Python Variables; SQL core coverage complete, selected labs verified.
+**Exact pause point:** Module 03 — Python Data Types and None; SQL core coverage complete, selected labs verified.
 
-**Current learning checkpoint:** Module 03 — Python Variables. SQL deferred labs and assessments remain tracked below.
+**Current learning checkpoint:** Module 03 — Python Data Types and None. SQL deferred labs and assessments remain tracked below.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
@@ -104,6 +104,16 @@ All checkboxes start unchecked unless explicitly verified above. Break grouped c
 - [ ] SQL production project: stable retail dataset, full schema, audit metrics, edge cases, tests, tuning and incident runbook.
 
 ### Python, APIs, Pandas, NumPy, Arrow, Parquet
+
+- [x] P03: Variable fundamentals and assignment.
+- [x] Variable naming rules and snake_case.
+- [x] Reassignment and case sensitivity.
+- [x] Guided record reconciliation practicals.
+- [x] Logical error troubleshooting.
+- [x] Naming assessment: 6/8; retest: 5/5.
+- [ ] Independent variables implementation.
+- [ ] P04: Data Types and None.
+
 
 - [ ] Python grammar, types, casting, truthiness, operators, functions, comprehensions, generator/iterator protocol, closures, decorators, classes, dataclasses.
 - [ ] Standard library modules, pathlib/IO, CSV/JSON, datetime/time zones, regular expressions, logging, argparse, typing, context managers, errors.
@@ -273,7 +283,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Variables. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Data Types and None. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: `sql/day06_advanced_sql.sql`. Broad feature inventory remains unchecked where not fully verified.
 <!-- END ADVANCED SQL EVIDENCE -->

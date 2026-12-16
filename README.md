@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Variables. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Data Types and None. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -527,7 +527,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Multiple print() arguments
 - [x] RetailOps360 record count practical
 - [x] Interview Q&A and notes
-- [ ] Variables
+- [x] Variables — concepts and guided practicals
+- [ ] Data Types and None
 
 **Python Version:** 3.14.8
 
@@ -591,7 +592,52 @@ the total customer records received from two cities.
 
 **Status:** Hands-on completed and verified locally.
 
-**Current Checkpoint:** Topic 03 — Python Variables.
+### Topic 03 — Python Variables
+
+**Concepts Covered:**
+- Variables and value assignment.
+- Variable naming rules and snake_case.
+- Case sensitivity and reassignment.
+- Meaningful variable names.
+- Logical error identification and correction.
+- Readable and maintainable coding practices.
+
+**Business Requirement:**
+RetailOps360 customer and order record reconciliation.
+
+**Verified Practical Results:**
+
+| Validation | Result |
+|---|---:|
+| Total customer records | 12000 |
+| Reassigned customer count | 8000 |
+| Total received records | 20000 |
+| After duplicate removal | 19500 |
+| Final valid customer records | 19300 |
+| Total orders | 12000 |
+| Rejected orders | 400 |
+| Valid orders | 11600 |
+
+**Assessment:**
+- Naming rules: 6/8.
+- Naming rules retest: 5/5.
+- Guided practicals: All expected results matched.
+- Independent implementation: Further practice required.
+
+**Engineering Lessons:**
+- Preserve original record counts.
+- Use meaningful intermediate variables.
+- Separate total, rejected and valid records.
+- Validate business logic, not only syntax.
+- Prefer readable and maintainable code.
+- Rejected record categories must not overlap.
+
+**Python Implementation:**
+[02_variables.py](python/02_variables.py)
+
+**Status:** Concepts and guided practicals completed.
+
+**Current Checkpoint:** Topic 04 — Python Data Types and None.
 
 <!-- END PYTHON TOPICS -->
 
