@@ -1,0 +1,31 @@
+
+
+# BEGIN LEARNING REPO IGNORE
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+# Local credentials and configuration (never commit secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+# Local logs and database artifacts
+logs/
+*.log
+*.bak
+*.mdf
+*.ldf
+# Local documentation updaters
+/update_sql_completion.py
+/improve_repository.py
+# END LEARNING REPO IGNORE

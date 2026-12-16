@@ -43,7 +43,7 @@ The learning roadmap includes:
 | 12 — RetailOps 360 Capstone Project | End-to-end Azure pipelines, data quality, incremental loads, Power BI, AI integration, monitoring, security, testing, documentation; real sprint tickets, failure drills, independent debugging, operational runbooks and interviews | Planned |
 
 
-**Daily Study Target:** 10 hours
+**Learning approach:** Consistent, focused daily study with production-oriented practice.
 
 Every module follows the complete learning workflow:
 
@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python, Pandas, APIs and ETL, environment verification. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay has not yet been run or verified.
+Next checkpoint: Module 03 — Python, Pandas, APIs and ETL, environment verification. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -559,3 +559,14 @@ Each topic follows a practical learning workflow:
 ## Project Integrity
 
 This repository distinguishes conceptual learning, local simulations, and actual Azure deployments. Only verified implementations will be documented as completed projects.
+
+<!-- BEGIN LOCAL SQL REPLAY GUIDE -->
+## Reproducible local SQL replay
+
+- Setup: [`sql/00_replay_setup.sql`](sql/00_replay_setup.sql) creates a separate, uniquely named `RetailOps360_Replay_*` database with the final learning fixtures (8 customers, 5 orders), practice view, function, procedure and index. It refuses to overwrite an existing database.
+- Runner: [`scripts/run_sql_replay.py`](scripts/run_sql_replay.py) redirects all 13 original learning scripts to this disposable database and stops on SQL errors.
+- Final checks: [`sql/99_replay_validation.sql`](sql/99_replay_validation.sql) asserts the baseline counts and totals, missing-city fixtures, rollback amount and view totals.
+- From the repository root, run `python3 scripts/run_sql_replay.py` on the local SQL Server host; enter the SQL login password when prompted. Use `--user` for a different local login with the necessary database creation and inspection permissions. Local development only; no production connection.
+- Logs are stored in ignored `logs/`. The disposable database is retained for inspection; the original `RetailOps360` is not modified. No password is stored or committed.
+- **Replay status:** All 13 SQL learning scripts executed successfully in an isolated local replay database. Final baseline validation checks passed: 8 customers, 5 orders, total amount 6400.00, 3 delivered orders, delivered amount 3500.00. Individual output-row comparison remains pending. Exit success plus final checks is not proof of every individual result or full SQL mastery.
+<!-- END LOCAL SQL REPLAY GUIDE -->

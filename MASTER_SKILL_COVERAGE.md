@@ -23,7 +23,7 @@
 |---|---|---|
 | 01 | DE fundamentals, ETL/ELT, system and data concepts | Intro completed locally |
 | 02 | Microsoft SQL Server 2025 and T-SQL | Core coverage complete; selected local labs verified; practical depth and assessment follow-ups remain |
-| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | Next — environment verification pending |
+| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — environment verification pending |
 | 04 | Azure foundation, Azure SQL, ADLS Gen2 | Planned |
 | 05 | Azure Data Factory, orchestration and integration runtimes | Planned |
 | 06 | Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow | Planned |
@@ -273,7 +273,13 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python, Pandas, APIs and ETL, environment verification. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay has not yet been run or verified.
+Next checkpoint: Module 03 — Python, Pandas, APIs and ETL, environment verification. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: `sql/day06_advanced_sql.sql`. Broad feature inventory remains unchecked where not fully verified.
 <!-- END ADVANCED SQL EVIDENCE -->
+
+<!-- BEGIN REPLAY PREPARATION -->
+### Reproducible SQL replay follow-up
+
+Schema/seed fixtures, isolated replay runner and final baseline checks are prepared; All 13 SQL learning scripts executed successfully in an isolated local replay database. Final baseline validation checks passed: 8 customers, 5 orders, total amount 6400.00, 3 delivered orders, delivered amount 3500.00. Individual output-row comparison remains pending. The runner covers the 13 existing SQL learning scripts without modifying the original RetailOps360 database. See README for instructions. Deferred practicals and interview assessment remain unchanged.
+<!-- END REPLAY PREPARATION -->

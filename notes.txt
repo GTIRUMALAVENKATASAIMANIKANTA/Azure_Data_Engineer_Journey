@@ -5525,7 +5525,7 @@ F09 — CASE / IIF (seven interactive local exercises verified)
 7. IIF >=1000: high (3), low (2). FALSE/UNKNOWN takes false branch.
 - CASE expressions in SELECT do not modify source data; use explicit NULL rules when needed.
 Evidence: user-reported interactive SQL outputs. Consolidated replay script is separate; results must be checked locally before claiming replay verification.
-Next: F10 ISNULL, COALESCE, NULLIF. Advanced Day 6 Topic 5 remains pending.
+Historical checkpoint (superseded): Next: F10 ISNULL, COALESCE, NULLIF. Advanced Day 6 Topic 5 remains pending.
 ============================================================
 
 ============================================================
@@ -5573,7 +5573,7 @@ INTERVIEW Q&A
 
 ASSESSMENT: 8/8 (100%). Answers: B, B, B, A, C, C, B, A.
 Evidence: interactive outputs verified; consolidated F10 replay is separate.
-Next: F11 String Functions. Advanced Day 6 Topic 5 remains pending.
+Historical checkpoint (superseded): Next: F11 String Functions. Advanced Day 6 Topic 5 remains pending.
 ============================================================
 
 ============================================================
@@ -5634,7 +5634,7 @@ F22 — REPRODUCIBILITY (conceptual)
 Same inputs/conditions should yield predictable results. Idempotency means reruns do not create unintended extra effects. TOP with ORDER BY order_date, order_id gives stable selection for unchanged data and unique ordering. Use version control, parameterization, validations and safe reruns. Detailed reproducible schema/seed scripts, cleanup, negative/integration tests and data dictionary remain pending. Revisit during pipeline and advanced SQL work.
 
 Evidence: user-reported F11, F12, F13, F16 interactive outputs; remaining topics conceptual. No claim of full practical or exam coverage. No full F11-F22 assessment performed. Earlier F01-F03 partial audit statuses remain unchanged. Consolidated replay execution and outputs are tracked separately.
-Next: resume Day 6 Topic 5 — CTE vs temporary tables, first lab pending.
+Historical checkpoint (superseded): Next: resume Day 6 Topic 5 — CTE vs temporary tables, first lab pending.
 END F11-F22 LEARNING RECORD
 ============================================================
 
@@ -5652,7 +5652,7 @@ F20 — Parameter binding separates SQL syntax from supplied values; declaring a
 F21 — Illustrative Indian financial year 2026–27: order_date >= '20260401' AND order_date < '20270401'. April–March quarters; use actual company fiscal calendar and timezone. Half-open boundaries include start and exclude next period. Conceptual only.
 F22 — Seed scripts provide repeatable test inputs; cleanup removes only owned test artifacts; negative tests verify expected rejection; integration tests verify interfaces and source/target reconciliation; data dictionaries document column meanings, types and constraints. Prior CHECK/duplicate-key negative tests remain verified; full reproducible schema/seed, integration and data dictionary implementation not performed here.
 Evidence: follow-up conceptual teaching only; earlier interactive SQL evidence unchanged. No new replay or assessment claimed. Detailed advanced labs remain tracked.
-Next: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).
+Historical checkpoint (superseded): Next: Day 6 Topic 5 — CTE vs temporary tables (first practical pending).
 END FOUNDATION GAP REVIEW
 ============================================================
 
@@ -5679,5 +5679,9 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python, Pandas, APIs and ETL, environment verification. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay has not yet been run or verified.
+Next checkpoint: Module 03 — Python, Pandas, APIs and ETL, environment verification. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 END ADVANCED SQL LEARNING RECORD
+
+BEGIN REPOSITORY HYGIENE RECORD
+Prepared an isolated SQL replay setup, 13-script runner, final baseline checks and .gitignore for Python environments, credentials, logs and local updaters. Original SQL learning data is not modified. All 13 SQL learning scripts executed successfully in an isolated local replay database. Final baseline validation checks passed: 8 customers, 5 orders, total amount 6400.00, 3 delivered orders, delivered amount 3500.00. Individual output-row comparison remains pending. Current checkpoint: Module 03 — Python environment verification. Earlier pending checkpoints are historical.
+END REPOSITORY HYGIENE RECORD
