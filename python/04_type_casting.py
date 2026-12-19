@@ -36,12 +36,6 @@ print("Data type:", type(total_records))
 
 ###valueError example
 
-chennai_orders = "N/A"
-
-chennai_count = int(chennai_orders)
-
-print("chennai_count:", chennai_count)
-
 ###Introduction to Error Handling
 
 chennai_orders = "N/A"
