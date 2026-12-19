@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Data Types and None. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Type Casting. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -528,7 +528,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] RetailOps360 record count practical
 - [x] Interview Q&A and notes
 - [x] Variables — concepts and guided practicals
-- [ ] Data Types and None
+- [x] Data Types and None
+- [ ] Type Casting
 
 **Python Version:** 3.14.8
 
@@ -641,7 +642,27 @@ RetailOps360 customer and order record reconciliation.
 
 ---
 
-**Current Checkpoint:** Topic 04 — Python Data Types and None.
+### Topic 04 — Python Data Types and None
+
+**DE-103 · RetailOps360 simulation** — Flag missing contact fields without changing the source value.
+
+| Practical | Observed result |
+| --- | --- |
+| Integer counts | 10,000 received, 250 failed, 9,750 successful |
+| Float durations | 40.5 seconds (sample data) |
+| Pipeline status and validation | str and bool |
+| Missing city | NoneType, missing flag True |
+| Guided email checks | None, empty and whitespace → True. Populated → False. |
+| Independent mobile check | Whitespace → True. Other mobile inputs pending. |
+
+**Assessment** — Boolean 6/6, equality 4/4, OR retest 4/4. Corrected a NameError.
+Practice explaining short-circuit evaluation in English.
+
+**Python Implementation:** [03_data_types.py](python/03_data_types.py)
+
+---
+
+**Current Checkpoint:** Topic 05 — Python Type Casting.
 
 <!-- END PYTHON TOPICS -->
 

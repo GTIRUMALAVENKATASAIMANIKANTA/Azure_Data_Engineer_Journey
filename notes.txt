@@ -5842,6 +5842,22 @@ Independent implementation: Pending further practice
 Practical File:
 python/02_variables.py
 
-Next Topic:
-P04 - Python Data Types and None.
+Next topic at the end of P03: P04 - Python Data Types and None.
+==================================================
+
+MODULE 03 | P04 - Python Data Types and None
+File: python/03_data_types.py
+int counts, float durations, str identifiers, bool checks, None for absence.
+type(value) identifies its type. Keep identifiers as strings to preserve leading zeros.
+= assigns a value. == compares values. is None checks for absence.
+DE-103: For string or None inputs, check missing contact values with
+is_missing = value is None or value.strip() == ""
+If the first check passes, Python skips the second. This prevents AttributeError.
+strip() removes surrounding whitespace without modifying the source string.
+This checks presence only. Format validation is separate.
+Expected and observed email results: None True, empty True, spaces True, populated False.
+Independent mobile whitespace: expected True, observed True (bool).
+Debugging: check the last traceback line and variable names for NameError.
+Interview: I check for None first so Python skips strip() when the value is absent.
+Next topic: P05 - Type Casting.
 ==================================================
