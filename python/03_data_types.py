@@ -48,7 +48,7 @@ print("Has duplicates:", has_duplicates)
 print("Data type:", type(data_valid))
 
 
-## None data type example
+###None data type example
 
 customer_id = 102
 customer_name = "suresh"
@@ -59,7 +59,7 @@ print("customer_name:", customer_name)
 print("customer_city:", customer_city)
 print("Data type:", type(customer_city))
 
-## is None data type example
+###is None data type example
 customer_id = 102
 customer_city = None
 
@@ -81,7 +81,7 @@ print("CUSTOMER_NAME:", CUSTOMER_NAME)
 print("CUSTOMER_EMAIL missing:", is_CUSTOMER_EMAIL_missing)
 print("Data type:", type(is_CUSTOMER_EMAIL_missing))
 
-## detecting None & Empty Strings
+###Detecting None & Empty Strings
 
 customer_email = ""
 
@@ -89,7 +89,7 @@ is_email_missing = (customer_email  is None or customer_email == "")
 
 print("Email_missing:", is_email_missing)
 
-## Whitespace Handling Using Strip()
+###Whitespace Handling Using Strip()
 
 customer_email = "   "
 
@@ -99,10 +99,46 @@ is_email_missing = cleaned_email == ""
 
 print("Email missing:", is_email_missing)
 
+###Combined Check for None and Empty Strings
+
+###1 
+
 customer_email = ""
 
 is_email_missing = ( customer_email is None or customer_email.strip() == "" )
 
 print("Email missing:", is_email_missing)
 
+###2
+customer_email = "   "
 
+is_email_missing = ( customer_email is None or customer_email.strip() == "" )
+
+print("Email missing:", is_email_missing)
+
+###3
+
+customer_email = None
+
+is_email_missing = ( customer_email is None or customer_email.strip() == "" )
+
+print("Email missing:", is_email_missing)
+
+###4
+
+customer_email = "ravi@example.com"
+
+is_email_missing = ( customer_email is None or customer_email.strip() == "" )
+
+print("Email missing:", is_email_missing)
+
+###My own example
+
+customer_id = 108
+customer_mobile = "   "
+
+is_customer_mobile_missing = ( customer_mobile is None or customer_mobile.strip() == "" )
+
+print("customer_id:", customer_id)
+print("customer_mobile_missing:", is_customer_mobile_missing)
+print("data type:", type(is_customer_mobile_missing))
