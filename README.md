@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Type Casting. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Operators. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -529,7 +529,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Interview Q&A and notes
 - [x] Variables — concepts and guided practicals
 - [x] Data Types and None
-- [ ] Type Casting
+- [x] Type Casting — guided mixed assessment
+- [ ] Python Operators
 
 **Python Version:** 3.14.8
 
@@ -662,7 +663,27 @@ Practice explaining short-circuit evaluation in English.
 
 ---
 
-**Current Checkpoint:** Topic 05 — Python Type Casting.
+### Topic 05 — Python Type Casting
+
+**RetailOps360 · DEV simulation** — Convert source text into usable counts, durations, filenames and configuration flags while keeping original values for troubleshooting.
+
+| Exercise | Observed result |
+| --- | --- |
+| Branch reconciliation | Text concatenation produced 75004500. Integer addition produced 12000. |
+| DE-104 · Three branches | 20,000 orders |
+| DE-105–107 · Conversion errors | Invalid strings and None mapped to None. Valid count 6500 preserved. |
+| DE-108–109 · Measurements | 40.5 seconds and 476.5 MB |
+| DE-110–111 · Dynamic filenames | customers_105.csv and orders_Vijayawada_205.csv after prefix correction |
+| DE-113 · Rejected records | 250 rejected records → True |
+| DE-114 · Mixed summary | 25,000 total, 500 failed, 24,500 successful, 45.75 seconds, enabled True, failures True, customers_305.csv |
+
+**Assessment** — DE-107 and DE-109 completed independently. DE-114 completed with guidance. The observed pipeline name was `customer_Ingestion`. Recheck capitalization against `Customer_Ingestion` and repeat independently.
+
+**Source** — [04_type_casting.py](python/04_type_casting.py)
+
+---
+
+**Current Checkpoint:** Topic 06 — Python Operators.
 
 <!-- END PYTHON TOPICS -->
 

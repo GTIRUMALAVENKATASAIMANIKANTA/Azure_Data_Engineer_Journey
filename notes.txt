@@ -5859,5 +5859,21 @@ Expected and observed email results: None True, empty True, spaces True, populat
 Independent mobile whitespace: expected True, observed True (bool).
 Debugging: check the last traceback line and variable names for NameError.
 Interview: I check for None first so Python skips strip() when the value is absent.
-Next topic: P05 - Type Casting.
+Next topic after P04: P05 - Type Casting.
+==================================================
+
+MODULE 03 | P05 - Python Type Casting
+File: python/04_type_casting.py
+Keep raw inputs. Assign converted values to separate variables.
+int("7500") + int("4500") gives 12000. String addition gives "75004500".
+float("45.75") gives a numeric duration. str(305) gives text for a filename.
+int("N/A") raises ValueError. int(None) raises TypeError.
+For this exercise, except (ValueError, TypeError) assigns None. Missing is not zero.
+bool("0") and bool("False") are True because both strings contain characters.
+For validated counts, bool(int("0")) is False. For known true/false text,
+strip().lower() == "true" checks the flag. Reject unexpected flags separately.
+DE-114 expected and observed: 25000 - 500 = 24500, 45.75 seconds, both flags True,
+customers_305.csv. Name casing differed: customer_Ingestion vs Customer_Ingestion.
+Guided completion. Repeat independently during revision.
+Next topic: P06 - Python Operators.
 ==================================================
