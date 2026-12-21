@@ -5875,5 +5875,22 @@ strip().lower() == "true" checks the flag. Reject unexpected flags separately.
 DE-114 expected and observed: 25000 - 500 = 24500, 45.75 seconds, both flags True,
 customers_305.csv. Name casing differed: customer_Ingestion vs Customer_Ingestion.
 Guided completion. Repeat independently during revision.
-Next topic: P06 - Python Operators.
+Next topic after P05: P06 - Python Operators.
+==================================================
+
+MODULE 03 | P06 - Python Operators
+File: python/05_operators.py
+Arithmetic: + adds, - subtracts, * multiplies, / divides, ** raises to a power.
+For positive batch sizes, // counts full batches and % returns leftover rows.
+Use += for running totals. Copy the original count before applying -= to a derived count.
+Use == and != for equality and inequality. < and > exclude equality, <= and >= include it.
+For Boolean checks: and requires both, or requires at least one, not reverses the result.
+Check formats with in / not in. Use is None / is not None for missing values.
+Parentheses: ((total - failed) / total) * 100 gives the success percentage for total > 0.
+A zero total makes the rate undefined. In the separate zero-total lab the result was None.
+DE-125 guided DEV simulation: 25000 source, 24500 target, 1000 per batch, 3% inclusive limit.
+Expected and observed: 500 assumed failures, 2.0%, 24 full batches, 500 rows left.
+Match False, within limit True, supported True, continue True, send alert False.
+Reconciliation: 24 * 1000 + 500 = 24500. Investigate the gap before classifying failures.
+Next topic: P07 - Conditional Statements.
 ==================================================

@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Operators. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Conditional Statements. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -530,7 +530,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Variables — concepts and guided practicals
 - [x] Data Types and None
 - [x] Type Casting — guided mixed assessment
-- [ ] Python Operators
+- [x] Python Operators — guided practice
+- [ ] Conditional Statements
 
 **Python Version:** 3.14.8
 
@@ -683,7 +684,36 @@ Practice explaining short-circuit evaluation in English.
 
 ---
 
-**Current Checkpoint:** Topic 06 — Python Operators.
+### Topic 06 — Python Operators
+
+**RetailOps360 · DEV simulation** — Calculate batch metrics and decide whether processing may continue. No live pipeline or alert was triggered.
+
+- Arithmetic and assignment: running totals, percentages, full batches, remainder and retry delay.
+- Comparison and logic: inclusive thresholds, file readiness and alert conditions.
+- Membership and identity: supported formats and missing values.
+- Precedence: parentheses corrected the success rate from 9995.0 to 95.0.
+
+**DE-125 · Guided run** — Source 25,000, target 24,500, batch size 1,000, allowed failure rate 3%, CSV, enabled.
+
+| Check | Expected | Observed |
+| --- | --- | --- |
+| Assumed failed records | 500 | 500 |
+| Failure percentage | 2.0% | 2.0% |
+| Complete batches | 24 | 24 |
+| Remaining records | 500 | 500 |
+| Records match | False | False |
+| Within limit | True | True |
+| File supported | True | True |
+| Can continue | True | True |
+| Send alert | False | False |
+
+**Scope** — This exercise treats the entire count gap as failed rows. Investigate unexplained differences before making a production decision. Independent testing remains pending.
+
+**Source** — [05_operators.py](python/05_operators.py)
+
+---
+
+**Current Checkpoint:** Topic 07 — Conditional Statements.
 
 <!-- END PYTHON TOPICS -->
 

@@ -23,7 +23,7 @@
 |---|---|---|
 | 01 | DE fundamentals, ETL/ELT, system and data concepts | Intro completed locally |
 | 02 | Microsoft SQL Server 2025 and T-SQL | Core coverage complete; selected local labs verified; practical depth and assessment follow-ups remain |
-| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — P05 guided assessment complete, P06 next |
+| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — P06 guided practice complete, P07 next |
 | 04 | Azure foundation, Azure SQL, ADLS Gen2 | Planned |
 | 05 | Azure Data Factory, orchestration and integration runtimes | Planned |
 | 06 | Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow | Planned |
@@ -48,9 +48,9 @@
 
 **Source evidence:** `notes.txt`, `README.md` and nine `sql/day01_*.sql` to `sql/day06_*.sql` files already tracked. The presence of a script proves only its described exercise, not all adjacent language features.
 
-**Exact pause point:** Module 03 — Python Operators; SQL core coverage complete, selected labs verified.
+**Exact pause point:** Module 03 — Python Conditional Statements; SQL core coverage complete, selected labs verified.
 
-**Current learning checkpoint:** Module 03 — Python Operators. SQL deferred labs and assessments remain tracked below.
+**Current learning checkpoint:** Module 03 — Python Conditional Statements. SQL deferred labs and assessments remain tracked below.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
@@ -116,7 +116,9 @@ All checkboxes start unchecked unless explicitly verified above. Break grouped c
 - [ ] Follow-up: mobile None, empty and populated inputs. Repeat without guidance.
 - [x] P05: Type Casting — guided mixed assessment, independent conversion exercises.
 - [ ] P05 follow-up: independently combine conversions, validate unexpected flags and recheck pipeline name casing.
-- [ ] P06: Python Operators.
+- [x] P06: Python Operators — guided exercises, DE-125 matched 9/9 expected outputs in one scenario.
+- [ ] P06 independent follow-up: guard zero source and invalid batch size, investigate target surplus, test threshold equality and unsupported format.
+- [ ] P07: Conditional Statements.
 
 **Production practice across the existing 12 modules**
 - P0: Daily SQL reconciliation, Python/API/file validation, Azure SQL, ADLS, ADF, PySpark, Delta, incremental loads, tests, access controls and incident recovery.
@@ -293,7 +295,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Operators. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Conditional Statements. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: `sql/day06_advanced_sql.sql`. Broad feature inventory remains unchecked where not fully verified.
 <!-- END ADVANCED SQL EVIDENCE -->
