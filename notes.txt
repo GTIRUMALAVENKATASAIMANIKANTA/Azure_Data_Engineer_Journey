@@ -5932,4 +5932,25 @@ Eight digits alone cannot establish a valid calendar date. Revisit in P17.
 Seven guided runs matched: one accepted CSV and six rejected inputs.
 The simulation only printed a destination path. No Azure files were written.
 
-Next topic: P09 - Lists.
+Next topic after P08: P09 - Lists.
+
+
+MODULE 03 | P09 - Lists
+RetailOps360 DEV simulation | DE-149 to DE-165
+File: python/08_lists.py
+
+Lists retain order, allow duplicates and support item updates.
+Index 0 selects the first item. Index -1 selects the last. Slices exclude the stop index.
+append adds one item, extend adds each item from an iterable, insert adds at a position.
+remove deletes the first matching value. pop removes and returns an item by index.
+sort changes the list. sorted returns a new list. copy makes a shallow copy.
+count checks occurrences. Use in and not in for mandatory files.
+Five branches: sum 30000, min 4000, max 8000, average 6000.0.
+Check for empty input before min, max or division. [0] contains one item.
+DE-165: 4/4 guided runs matched. Ready (4), duplicate orders (5),
+missing customer (3), empty input (0). Counts are after test file filtering.
+Empty input also means customers.csv is missing. The first matching branch wins.
+
+Reference only: clear() empties a list, reverse() reverses it in place,
+and index(value) returns the first matching position or raises ValueError.
+Next topic: P10 - Tuples.

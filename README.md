@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Lists. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Tuples. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -533,7 +533,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Python Operators — guided practice
 - [x] Conditional Statements — guided practice
 - [x] String Operations — guided practice
-- [ ] Lists
+- [x] Lists — guided practice
+- [ ] Tuples
 
 **Python Version:** 3.14.8
 
@@ -770,7 +771,31 @@ The exercise builds a path locally. Calendar validation, file content checks and
 
 ---
 
-**Current Checkpoint:** Topic 09 — Lists.
+### Topic 09 — Lists
+
+**RetailOps360 | Simulated DEV tickets DE-149 to DE-165**
+
+- Selected files by index, sliced batches and updated list entries.
+- Compared append, extend, insert, remove and pop. Used a copy to preserve the original batch.
+- Sorted files, checked membership and counted occurrences of a specific filename.
+- Summarized 30,000 records across five branches. Checked for empty input before calculating the average.
+
+**DE-165 file validation** — All four guided manual runs matched expectations.
+
+| Scenario | Files after filtering | Expected and observed decision |
+|---|---:|---|
+| Valid morning and evening batches | 4 | Pipeline ready to start |
+| orders.csv in both batches | 5 | Error: Duplicate orders detected |
+| customers.csv missing | 3 | Error: Customer file missing |
+| Both batches empty | 0 | Warning: No files received |
+
+The empty-list check runs first. The duplicate check covers only `orders.csv`, and `remove()` excludes only the first matching test file. This local simulation prints a decision without running an Azure pipeline.
+
+**Python implementation** — [08_lists.py](python/08_lists.py)
+
+---
+
+**Current Checkpoint:** Topic 10 — Tuples.
 
 <!-- END PYTHON TOPICS -->
 
