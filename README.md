@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Conditional Statements. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python String Operations. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -531,7 +531,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Data Types and None
 - [x] Type Casting — guided mixed assessment
 - [x] Python Operators — guided practice
-- [ ] Conditional Statements
+- [x] Conditional Statements — guided practice
+- [ ] String Operations
 
 **Python Version:** 3.14.8
 
@@ -713,7 +714,33 @@ Practice explaining short-circuit evaluation in English.
 
 ---
 
-**Current Checkpoint:** Topic 07 — Conditional Statements.
+### Topic 07 — Conditional Statements
+
+**RetailOps360 | Simulated tickets DE-126 to DE-134**
+
+Used `if`, `elif`, `else`, nested checks and logical operators to validate incoming files and classify pipeline runs. A missing file takes priority over file format and row count checks.
+
+**DE-134 guided test results**
+
+| Total | Failed | Expected | Observed |
+| ---: | ---: | --- | --- |
+| 25,000 | 500 | WARNING | WARNING, 2% |
+| 25,000 | 2,000 | CRITICAL | CRITICAL, 8% |
+| 0 | 0 | EMPTY | EMPTY |
+| 1,000 | 1,500 | ERROR | Invalid failed records |
+| 25,000 | 0 | SUCCESS | SUCCESS, 0% |
+| 25,000 | -500 | ERROR | Negative record count |
+| 25,000 | 1,250 | WARNING | WARNING, 5% on rerun |
+
+Validate counts before division. For a nonempty valid batch, zero failures mean success. Positive rates through 5% trigger a warning. Higher rates are critical.
+
+**Assessment** — 7/7 guided cases matched across manual runs. Independent implementation pending.
+
+**Python implementation** — [06_conditional_statements.py](python/06_conditional_statements.py)
+
+---
+
+**Current Checkpoint:** Topic 08 — String Operations.
 
 <!-- END PYTHON TOPICS -->
 

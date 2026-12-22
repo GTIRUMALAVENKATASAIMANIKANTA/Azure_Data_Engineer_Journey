@@ -5892,5 +5892,24 @@ DE-125 guided DEV simulation: 25000 source, 24500 target, 1000 per batch, 3% inc
 Expected and observed: 500 assumed failures, 2.0%, 24 full batches, 500 rows left.
 Match False, within limit True, supported True, continue True, send alert False.
 Reconciliation: 24 * 1000 + 500 = 24500. Investigate the gap before classifying failures.
-Next topic: P07 - Conditional Statements.
+Next topic after P06: P07 - Conditional Statements.
 ==================================================
+
+
+MODULE 03 | P07 - Conditional Statements
+RetailOps360 simulation | DE-126 to DE-134
+File: python/06_conditional_statements.py
+
+In an if/elif/else chain, Python runs only the first matching branch.
+An unindented final print runs after the chain in these examples.
+Check file availability before format. Block unsupported formats.
+Reject negative counts and failures greater than the total.
+Handle an empty batch before dividing by total_records.
+Successful records = total_records - failed_records
+Failure percentage = (failed_records / total_records) * 100
+0% SUCCESS, above 0% through 5% WARNING, above 5% CRITICAL.
+At 1,250 failures out of 25,000, 23,750 succeeded. The rate was exactly 5%.
+If a REPL result looks stale, rerun the assignments and logic together.
+Guided manual tests matched 7/7 after rerun. Independent practice pending.
+
+Next topic: P08 - String Operations.
