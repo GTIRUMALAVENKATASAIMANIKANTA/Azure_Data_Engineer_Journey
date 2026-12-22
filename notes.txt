@@ -5912,4 +5912,24 @@ At 1,250 failures out of 25,000, 23,750 succeeded. The rate was exactly 5%.
 If a REPL result looks stale, rerun the assignments and logic together.
 Guided manual tests matched 7/7 after rerun. Independent practice pending.
 
-Next topic: P08 - String Operations.
+Next topic after P07: P08 - String Operations.
+
+
+MODULE 03 | P08 - String Operations
+RetailOps360 DEV simulation | DE-135 to DE-148
+File: python/07_string_operations.py
+
+strip() trims both ends. lstrip() and rstrip() trim one side.
+lower(), upper(), title() change case. replace() changes matching text.
+split() produces a list. join() combines strings with a separator.
+startswith() and endswith() check filename conventions.
+find() returns the first matching index or -1. count() counts non-overlapping matches.
+Check len() before indexing. A slice excludes its stop index.
+Use f-strings for paths. Preserve the source name separately.
+isalpha() rejects spaces and digits. isspace() returns False for an empty string.
+DE-148 accepts customers, alphabetic branch, eight digits and csv or parquet.
+Eight digits alone cannot establish a valid calendar date. Revisit in P17.
+Seven guided runs matched: one accepted CSV and six rejected inputs.
+The simulation only printed a destination path. No Azure files were written.
+
+Next topic: P09 - Lists.

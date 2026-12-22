@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python String Operations. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Lists. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -532,7 +532,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Type Casting — guided mixed assessment
 - [x] Python Operators — guided practice
 - [x] Conditional Statements — guided practice
-- [ ] String Operations
+- [x] String Operations — guided practice
+- [ ] Lists
 
 **Python Version:** 3.14.8
 
@@ -740,7 +741,36 @@ Validate counts before division. For a nonempty valid batch, zero failures mean 
 
 ---
 
-**Current Checkpoint:** Topic 08 — String Operations.
+### Topic 08 — String Operations
+
+**RetailOps360 | Simulated DEV tickets DE-135 to DE-148**
+
+- Clean whitespace, normalize case and remove unwanted separators.
+- Split filenames into fields, join strings and build paths with f-strings.
+- Check prefixes, suffixes, character types and length. Locate and count log messages.
+- Validate the number of fields before indexing. Slice the date into year, month and day.
+
+**DE-148 customer file validation** — All seven guided manual runs matched the expected results.
+
+| Input case | Expected and observed result |
+|---|---|
+| Mixed case CSV with surrounding spaces | Ready for ingestion |
+| XLSX extension | Unsupported file format |
+| Missing branch segment | Invalid filename structure |
+| Date containing AB | Invalid date format |
+| Orders dataset | Unsupported dataset |
+| Branch ending in 123 | Invalid branch name |
+| Double extension .csv.zip | Invalid file extension structure |
+
+Generated path: `bronze/customers/2026/12/22/customers_hyderabad_20261222.csv`
+
+The exercise builds a path locally. Calendar validation, file content checks and independent implementation remain open.
+
+**Python implementation** — [07_string_operations.py](python/07_string_operations.py)
+
+---
+
+**Current Checkpoint:** Topic 09 — Lists.
 
 <!-- END PYTHON TOPICS -->
 
