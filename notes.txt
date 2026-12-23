@@ -5970,4 +5970,24 @@ Guided results: CSV 25000 ready, XLSX 25000 unsupported, CSV 0 empty,
 Parquet -500 invalid. A supported format alone cannot establish readiness.
 The checks assume consistent metadata and an integer count.
 
-Next topic: P11 - Sets.
+Next topic after P10: P11 - Sets.
+
+
+MODULE 03 | P11 - Sets
+RetailOps360 DEV simulation | DE-172 to DE-182
+File: python/10_sets.py
+
+Sets store unique values without positional indexing. Use set() for an empty set.
+add inserts one item. update accepts multiple items from an iterable.
+remove raises KeyError for an absent item. discard tolerates absence.
+union combines unique IDs. intersection finds shared IDs.
+source_ids.difference(target_ids) finds missing IDs. Reverse it for extras.
+symmetric_difference returns both groups together. isdisjoint checks for no overlap.
+required.issubset(received) and received.issuperset(required) check column presence.
+Keep original lists. len(records) - len(set(records)) counts extra occurrences.
+DE-182 guided results: six matching keys passed. Equal counts hid missing 103
+and extra 107. Repeated 106 caused a duplicate error despite matching key sets.
+Both lists empty triggered the source warning before the success branch.
+Review non-key fields separately before declaring full row reconciliation.
+
+Next topic: P12 - Dictionaries.
