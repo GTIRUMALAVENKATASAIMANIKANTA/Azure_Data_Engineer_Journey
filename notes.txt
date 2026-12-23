@@ -5953,4 +5953,21 @@ Empty input also means customers.csv is missing. The first matching branch wins.
 
 Reference only: clear() empties a list, reverse() reverses it in place,
 and index(value) returns the first matching position or raises ValueError.
-Next topic: P10 - Tuples.
+Next topic after P09: P10 - Tuples.
+
+
+MODULE 03 | P10 - Tuples
+RetailOps360 DEV simulation | DE-166 to DE-171
+File: python/09_tuples.py
+
+Tuples preserve order and allow duplicates. A slice returns a tuple.
+Assigning to an item raises TypeError. A one-item tuple needs a comma, e.g. ("csv",).
+Plain unpacking assigns values in order and requires matching counts.
+count returns zero for a missing value. index raises ValueError if the value is absent.
+Use in or not in to check whether a declared format is supported.
+DE-171 unpacked file_name, file_format, total_records from file_metadata.
+Guided results: CSV 25000 ready, XLSX 25000 unsupported, CSV 0 empty,
+Parquet -500 invalid. A supported format alone cannot establish readiness.
+The checks assume consistent metadata and an integer count.
+
+Next topic: P11 - Sets.

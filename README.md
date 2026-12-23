@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Tuples. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Sets. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -534,7 +534,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Conditional Statements — guided practice
 - [x] String Operations — guided practice
 - [x] Lists — guided practice
-- [ ] Tuples
+- [x] Tuples — guided practice
+- [ ] Sets
 
 **Python Version:** 3.14.8
 
@@ -795,7 +796,29 @@ The empty-list check runs first. The duplicate check covers only `orders.csv`, a
 
 ---
 
-**Current Checkpoint:** Topic 10 — Tuples.
+### Topic 10 — Tuples
+
+**RetailOps360 | Simulated DEV tickets DE-166 to DE-171**
+
+- Used indexing and slicing to read supported formats. Handled the TypeError raised by item assignment.
+- Unpacked a customer row and file metadata by position. Checked membership, counts and first matching positions.
+
+**DE-171 file ingestion validation** — All four guided manual runs matched expectations.
+
+| File | Records | Format supported | Expected and observed result |
+|---|---:|---|---|
+| customers.csv | 25,000 | Yes | Ready for ingestion |
+| customers.xlsx | 25,000 | No | Unsupported file format |
+| customers.csv | 0 | Yes | Empty file warning |
+| customers.parquet | -500 | Yes | Invalid record count |
+
+The simulation checks the supplied metadata. It does not inspect file contents or start an Azure pipeline.
+
+**Python implementation** — [09_tuples.py](python/09_tuples.py)
+
+---
+
+**Current Checkpoint:** Topic 11 — Sets.
 
 <!-- END PYTHON TOPICS -->
 
