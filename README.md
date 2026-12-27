@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Loops. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Functions. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -537,7 +537,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Tuples — guided practice
 - [x] Sets — guided practice
 - [x] Dictionaries — guided practice
-- [ ] Loops
+- [x] Loops — guided practice
+- [ ] Functions
 
 **Python Version:** 3.14.8
 
@@ -867,7 +868,33 @@ The successful case uses batch 305 in DEV. This synthetic exercise validates key
 
 ---
 
-**Current Checkpoint:** Topic 13 — Loops.
+### Topic 13 — Loops
+
+**RetailOps360 | Simulated DEV tickets DE-196 to DE-209**
+
+- Iterated files and records using for, range(), dictionary items() and lists of dictionaries.
+- Used counters and accumulators, enumerate() and zip() for batch monitoring and record-count reconciliation.
+- Controlled iteration with break, continue and pass; simulated bounded retry attempts with while.
+- Practiced nested loops and list comprehensions for file selection.
+
+**DE-209 batch metadata validation** — Guided practical, one mixed scenario.
+
+| Validation | Observed result |
+|---|---:|
+| Total files | 7 |
+| Accepted files | 2 |
+| Rejected files | 5 |
+| Accepted records | 35000 |
+
+Accepted customers.csv and orders.parquet. Rejected test.csv, a duplicate orders.parquet, products.xlsx, and two files with invalid or empty counts.
+
+The exercise uses synthetic metadata, not actual file ingestion. Duplicate checking tracks previously accepted names. Unexpected metadata types, partial batches, real API retries and independent implementation remain follow-ups.
+
+**Python implementation** — [12_loops.py](python/12_loops.py)
+
+---
+
+**Current Checkpoint:** Topic 14 — Functions.
 
 <!-- END PYTHON TOPICS -->
 

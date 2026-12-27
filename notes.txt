@@ -6013,4 +6013,27 @@ None email rejected, blank email rejected. Four guided cases passed.
 The exercise assumes appropriately typed fields and performs limited validation.
 It does not ingest data into Azure or prove independent implementation.
 
-Next topic: P13 - Loops.
+Next topic after P12: P13 - Loops.
+
+
+MODULE 03 | P13 - Loops
+RetailOps360 DEV simulation | DE-196 to DE-209
+File: python/12_loops.py
+
+A for loop iterates over items; range() generates a sequence of integers.
+Counters start at zero and increase per relevant item.
+Accumulators start at zero and add each count to the running total.
+Dictionary items() gives key-value pairs; enumerate() adds an index.
+zip() pairs items and normally stops at the shortest input.
+break exits the current loop; continue skips to the next iteration.
+pass does nothing and can serve as a placeholder.
+while repeats while a condition is true; bound retry attempts.
+Nested loops iterate combinations. List comprehensions build filtered lists.
+DE-209: 7 files, 2 accepted, 5 rejected, 35000 accepted records.
+Rejections: test file, duplicate accepted filename, unsupported format,
+and two invalid or empty counts. Accepted plus rejected equals total.
+This is a guided metadata simulation, not actual Azure ingestion.
+Follow-ups: partial batches, input types, duplicate policy, true retries,
+pagination and independent implementation.
+
+Next topic: P14 - Functions.
