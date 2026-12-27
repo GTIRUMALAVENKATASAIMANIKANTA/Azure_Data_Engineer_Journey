@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Dictionaries. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Loops. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -536,7 +536,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Lists — guided practice
 - [x] Tuples — guided practice
 - [x] Sets — guided practice
-- [ ] Dictionaries
+- [x] Dictionaries — guided practice
+- [ ] Loops
 
 **Python Version:** 3.14.8
 
@@ -842,7 +843,31 @@ The exercise assumes one row per customer ID. Matching keys alone cannot confirm
 
 ---
 
-**Current Checkpoint:** Topic 12 — Dictionaries.
+### Topic 12 — Dictionaries
+
+**RetailOps360 | Simulated DEV tickets DE-183 to DE-195**
+
+- Created key-value records, accessed values by key and handled absent keys using get().
+- Added, updated and removed fields. Inspected keys(), values() and items().
+- Extracted nested values and fields from lists of dictionaries.
+- Checked mandatory keys using sets, distinguished NULL and blank email values, and preserved a flat source record with copy().
+
+**DE-195 customer API record validation** — Four guided manual runs matched expectations.
+
+| Scenario | Observed decision |
+|---|---|
+| Complete record with spaces and mixed case | Cleaned record and added processing metadata |
+| Missing email key | Mandatory fields missing |
+| Email set to None | Customer email missing |
+| Whitespace-only email | Customer email missing |
+
+The successful case uses batch 305 in DEV. This synthetic exercise validates key presence and email availability, then cleans string fields. It does not call a REST API, validate every field's type or email syntax, or write data to Azure. Avoid logging actual customer details.
+
+**Python implementation** — [11_dictionaries.py](python/11_dictionaries.py)
+
+---
+
+**Current Checkpoint:** Topic 13 — Loops.
 
 <!-- END PYTHON TOPICS -->
 

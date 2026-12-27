@@ -5990,4 +5990,27 @@ and extra 107. Repeated 106 caused a duplicate error despite matching key sets.
 Both lists empty triggered the source warning before the success branch.
 Review non-key fields separately before declaring full row reconciliation.
 
-Next topic: P12 - Dictionaries.
+Next topic after P11: P12 - Dictionaries.
+
+
+MODULE 03 | P12 - Dictionaries
+RetailOps360 DEV simulation | DE-183 to DE-195
+File: python/11_dictionaries.py
+
+Dictionaries store key-value pairs. Key access with [] raises KeyError if absent.
+get() returns None or the specified default for an absent key.
+An existing key assignment replaces its value. A new key assignment adds a pair.
+update() merges pairs in place and overwrites matching keys.
+keys(), values(), items() are dynamic views of the dictionary.
+pop removes and returns a value. del removes a field.
+Use nested access for nested dictionaries and list indexes for a list of records.
+Compare required keys with received keys using set difference.
+A present key can have a None or whitespace-only value.
+Short-circuit evaluation prevents strip() on None in the email example.
+copy() makes a shallow copy; nested mutable objects may remain shared.
+DE-195: valid record cleaned and enriched, missing key rejected,
+None email rejected, blank email rejected. Four guided cases passed.
+The exercise assumes appropriately typed fields and performs limited validation.
+It does not ingest data into Azure or prove independent implementation.
+
+Next topic: P13 - Loops.
