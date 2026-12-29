@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Date and Time Handling. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python File Handling and CSV. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -541,7 +541,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Functions — guided practice
 - [x] Exception Handling — guided practice
 - [x] Modules, Packages and Virtual Environments — guided practice
-- [ ] Date and Time Handling
+- [x] Date and Time Handling — guided practice
+- [ ] File Handling and CSV
 
 **Python Version:** 3.14.8
 
@@ -976,7 +977,34 @@ The environment reproduction was verified on the same local Ubuntu/Python platfo
 
 ---
 
-**Current Checkpoint:** Topic 17 — Date and Time Handling.
+### Topic 17 — Date and Time Handling
+
+**RetailOps360 | Simulated DEV tickets DE-245 to DE-252**
+
+- Created date and datetime objects, extracted date/time attributes and generated date-based filenames and partition paths with strftime().
+- Parsed and standardized dates with strptime(); invalid calendar dates were rejected.
+- Used timedelta for historical load dates and calculated a simulated duration of 2730 seconds.
+- Converted an IST timestamp to UTC using zoneinfo and astimezone().
+- Applied incremental watermark filtering with an exclusive lower bound and inclusive upper bound; revised the equivalent SQL WHERE predicate.
+
+**DE-252 UTC incremental selection and validation** — Guided practical with five synthetic records.
+
+| Validation | Observed result |
+|---|---|
+| Incremental candidate IDs | 102, 103 |
+| Rejected IDs | 105 |
+| Candidate count | 2 |
+| Destination | bronze/customers/2026/12/29/ |
+| Batch status | BLOCKED |
+| Watermark unchanged | 2026-12-28 10:00:00 UTC |
+
+The exact lower boundary was excluded; the exact upper boundary was included. The invalid calendar timestamp was rejected. No actual data ingestion, folder creation or watermark persistence occurred. The exercise assumes dictionary keys and timestamp strings are present. Test missing timezones, malformed metadata, successful commit, identical timestamps arriving late, late data, safe reruns and independent implementation separately.
+
+**Python implementation** — [16_date_time_handling.py](python/16_date_time_handling.py)
+
+---
+
+**Current Checkpoint:** Topic 18 — File Handling and CSV.
 
 <!-- END PYTHON TOPICS -->
 

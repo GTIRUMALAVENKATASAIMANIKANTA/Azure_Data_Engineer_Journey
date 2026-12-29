@@ -6129,4 +6129,33 @@ Use approved dependencies and review versions before production installation.
 Actual REST API calls, cross-platform reproduction, independent implementation
 and broader packaging/deployment validation remain follow-ups.
 
-Next topic: P17 - Date and Time Handling.
+Next topic after P16: P17 - Date and Time Handling.
+
+
+MODULE 03 | P17 - Date and Time Handling
+RetailOps360 DEV simulation | DE-245 to DE-252
+File: python/16_date_time_handling.py
+
+date.today() returns the current local date; datetime.now() returns a
+local datetime without timezone information unless a timezone is supplied.
+Extract year, month, day, hour, minute and second using attributes.
+strftime formats datetime as a string. strptime parses an expected format
+and raises ValueError for invalid calendar dates or incompatible formats.
+%Y, %m, %d, %H, %M, %S represent year, month, day, hour, minute and second.
+Use timedelta to add or subtract time; total_seconds gives duration.
+The simulated pipeline duration was 45 minutes 30 seconds (2730 seconds).
+ZoneInfo("Asia/Kolkata") and astimezone(timezone.utc) converted IST 15:30
+to UTC 10:00 for the same instant. Use aware timestamps consistently.
+A watermark marks the last successfully committed processing boundary.
+Filter with last_watermark < updated_at <= current_watermark.
+The equivalent SQL predicate uses > and <=. Do not commit the new
+watermark until the target write and validations complete successfully.
+DE-252 parsed ISO timestamp strings with fromisoformat, normalized to UTC,
+selected candidate IDs 102 and 103, rejected invalid timestamp ID 105.
+The old boundary was excluded, the new boundary included. Destination:
+bronze/customers/2026/12/29/. BLOCKED; prior UTC watermark unchanged.
+No actual file writes, database loading or persistent watermark updates.
+Follow-ups: valid filename calendar parsing, missing offsets/metadata,
+late arrivals, tied timestamps, idempotency, commit failure and testing.
+
+Next topic: P18 - File Handling and CSV.
