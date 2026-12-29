@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python REST APIs. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Pandas and NumPy. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -544,7 +544,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Date and Time Handling — guided practice
 - [x] File Handling and CSV — guided practice
 - [x] JSON Handling — guided practice
-- [ ] REST APIs
+- [x] REST APIs — guided practice
+- [ ] Pandas and NumPy
 
 **Python Version:** 3.14.8
 
@@ -1060,7 +1061,35 @@ The exercise assumes known customer/order structure. Full schema and ID validati
 
 ---
 
-**Current Checkpoint:** Topic 20 — REST APIs.
+### Topic 20 — REST APIs
+
+**RetailOps360 | Simulated DEV tickets DE-272 to DE-280**
+
+- Used Requests to retrieve a JSON object and a list of records from the public JSONPlaceholder practice API. Verified status codes, response types, query parameters and filtering.
+- Investigated HTTP 200 and 404 responses, handled HTTP and connection exceptions, and used request timeouts and Accept headers. API keys, bearer tokens and OAuth discussed conceptually; no real credentials used.
+- Practiced offset pagination with a page limit, duplicate ID and oversized-page checks. Retrieved three pages containing 4, 4 and 2 records.
+- Configured a Requests Session with bounded GET retries, status-specific retry policy and backoff. The observed request succeeded without retries; failure recovery was not exercised.
+- Practiced POST with a synthetic batch report and received HTTP 201 and simulated ID 101. The practice service does not persist the submitted report.
+
+**DE-280 local API ETL** — Guided public API extraction, validation and local JSON outputs.
+
+| Validation | Observed result |
+|---|---:|
+| Source records | 10 |
+| Valid records | 10 |
+| Rejected records | 0 |
+| Count reconciliation | Passed |
+| Expected IDs matched | Passed |
+
+Validated integer IDs, userId filter and duplicate accepted IDs; expected IDs 11–20 matched. Raw, valid and rejected outputs were written to ignored logs/p20_practice/. Reconciliation was in memory; output file read-back was not verified. No enterprise API credentials or Azure writes were used.
+
+Follow-ups: malformed payload/row tests, authentication, cursor/link pagination contracts, retry exhaustion and rate-limit simulation, full schema validation, atomic publishing, read-back and independent implementation.
+
+**Python implementation** — [19_rest_apis.py](python/19_rest_apis.py)
+
+---
+
+**Current Checkpoint:** Topic 21 — Pandas and NumPy.
 
 <!-- END PYTHON TOPICS -->
 

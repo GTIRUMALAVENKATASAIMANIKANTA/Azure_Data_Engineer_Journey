@@ -6216,4 +6216,34 @@ No live API, Azure storage or database ingestion occurred.
 Follow-ups: malformed payload shape, full ID/type validation, precision,
 large input handling, safe publication, tests and independent work.
 
-Next topic: P20 - REST APIs.
+Next topic after P19: P20 - REST APIs.
+
+
+MODULE 03 | P20 - REST APIs
+RetailOps360 DEV simulation | DE-272 to DE-280
+File: python/19_rest_apis.py
+
+An API allows applications to exchange data. REST commonly uses HTTP.
+Requests retrieves JSON via GET; a single object becomes a dictionary,
+and an array becomes a list. Query parameters filter responses.
+HTTP 200 indicates success; 404 means the requested resource was
+not found; 201 indicates creation. Check HTTP errors before processing.
+Use timeouts and handle Requests exceptions. Request headers describe
+accepted formats; API keys, bearer tokens and OAuth were conceptual.
+Never put credentials into source files or Git.
+Offset pagination with _start and _limit was specific to this practice
+API; other APIs may use cursor tokens or next links.
+The userId=2 example fetched 4 + 4 + 2 records with bounded paging
+and duplicate/oversized-page guards.
+Session reuses connections; bounded GET retries can mitigate transient
+failures. Retry configuration was practiced but the observed request
+needed zero retries. POST returned simulated ID 101 and HTTP 201;
+JSONPlaceholder did not persist the report.
+DE-280 collected 10 records, validated 10 and rejected 0.
+Count reconciliation and expected IDs 11–20 matched in memory.
+Raw, valid and rejected JSON outputs were written in logs/p20_practice/.
+File read-back was not verified. No enterprise credentials or Azure writes.
+Follow-ups: malformed payloads, authentication, full schema, retry
+failure tests, rate limits, atomic publication, read-back and independent work.
+
+Next topic: P21 - Pandas and NumPy.
