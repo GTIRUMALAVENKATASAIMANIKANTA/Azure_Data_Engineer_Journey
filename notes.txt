@@ -6036,4 +6036,34 @@ This is a guided metadata simulation, not actual Azure ingestion.
 Follow-ups: partial batches, input types, duplicate policy, true retries,
 pagination and independent implementation.
 
-Next topic: P14 - Functions.
+Next topic after P13: P14 - Functions.
+
+
+MODULE 03 | P14 - Functions
+RetailOps360 DEV simulation | DE-210 to DE-226
+File: python/13_functions.py
+
+def defines a function; calling it executes its body.
+Parameters receive arguments. Positional arguments follow parameter order.
+Keyword arguments identify parameters by name; defaults apply when omitted.
+return passes a result to the caller and exits the function; print displays text.
+Multiple returned values form a tuple, which can be unpacked.
+*args collects extra positional values into a tuple; **kwargs collects
+extra keyword arguments into a dictionary.
+Prefer explicit parameters and returned values over mutable global state.
+Conditional and loop-based functions support reusable validation and cleaning.
+lambda is a single-expression anonymous function; sorted(key=...) extracts
+a sorting key. map applies a function and filter selects truthy matches.
+Both map and filter return iterators; list materializes their results.
+Validate data types and count relationships before division. None is not zero.
+A docstring describes behavior. Type hints document expected types but do
+not automatically enforce them. Use safe, explicit validation.
+DE-224: five safe-metrics cases matched expected statuses.
+DE-226: six pipelines; SUCCESS 1, WARNING 2, CRITICAL 1, EMPTY 1, ERROR 1.
+Status rules include the 5 percent warning boundary.
+Functions separate validation, classification and aggregation.
+This is a guided simulation, not a live Azure integration or proof of
+independent competence. Missing keys, invalid thresholds and automated
+regression tests remain follow-ups. Do not expose sensitive metadata.
+
+Next topic: P15 - Exception Handling.

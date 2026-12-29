@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Functions. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Exception Handling. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -538,7 +538,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Sets — guided practice
 - [x] Dictionaries — guided practice
 - [x] Loops — guided practice
-- [ ] Functions
+- [x] Functions — guided practice
+- [ ] Exception Handling
 
 **Python Version:** 3.14.8
 
@@ -894,7 +895,34 @@ The exercise uses synthetic metadata, not actual file ingestion. Duplicate check
 
 ---
 
-**Current Checkpoint:** Topic 14 — Functions.
+### Topic 14 — Functions
+
+**RetailOps360 | Simulated DEV tickets DE-210 to DE-226**
+
+- Defined and called reusable functions with parameters, positional and keyword arguments, defaults, and return values (including tuple unpacking).
+- Practiced variable-length arguments (*args and **kwargs), local/global scope, conditional and loop-based functions.
+- Used lambda for sorting, map() for conversion, and filter() for selecting valid counts.
+- Validated numeric inputs before calculation; used early returns to prevent division by zero. Five guided cases matched expected results.
+- Added docstrings and type hints; hints do not enforce types at runtime.
+
+**DE-226 modular pipeline health monitor** — Guided practical using synthetic metadata.
+
+| Validation | Observed result |
+|---|---:|
+| Total pipelines | 6 |
+| SUCCESS | 1 |
+| WARNING | 2 |
+| CRITICAL | 1 |
+| EMPTY | 1 |
+| ERROR | 1 |
+
+Separate functions validate counts, classify pipeline status and summarize results. The simulation uses a 5% warning threshold; the exact boundary was exercised in Returns (5%). Negative, non-integer and impossible counts are invalid. Empty source has no measurable failure percentage. Actual Azure monitoring, malformed metadata handling, configurable threshold validation, automated tests and independent implementation remain follow-ups.
+
+**Python implementation** — [13_functions.py](python/13_functions.py)
+
+---
+
+**Current Checkpoint:** Topic 15 — Exception Handling.
 
 <!-- END PYTHON TOPICS -->
 
