@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Modules, Packages and Virtual Environments. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Date and Time Handling. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -540,7 +540,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Loops — guided practice
 - [x] Functions — guided practice
 - [x] Exception Handling — guided practice
-- [ ] Modules, Packages and Virtual Environments
+- [x] Modules, Packages and Virtual Environments — guided practice
+- [ ] Date and Time Handling
 
 **Python Version:** 3.14.8
 
@@ -949,7 +950,33 @@ Rejected invalid count text (ValueError), None (TypeError), absent record-count 
 
 ---
 
-**Current Checkpoint:** Topic 16 — Modules, Packages and Virtual Environments.
+### Topic 16 — Modules, Packages and Virtual Environments
+
+**RetailOps360 | Simulated DEV tickets DE-237 to DE-244**
+
+- Used math and statistics, explicit imports, aliases, custom modules and a regular package.
+- Reused validation and reconciliation functions from validation_utils.py and calculations from retail_utils.
+- Verified that the main guard runs a test during direct execution, but not when the module is imported.
+- Created and activated .venv on Ubuntu after resolving missing ensurepip support; verified the project interpreter and Python 3.14.8.
+- Installed requests 2.34.2 using pip, captured five pinned packages in requirements.txt and verified a separate fresh virtual environment.
+
+| Validation | Observed result |
+|---|---|
+| Total batches for 25500 / 5000 | 6 |
+| Source-to-target difference | 500 |
+| Successful records / failure percentage | 24500 / 2.0% |
+| Main guard during module import | Test output absent |
+| Virtual environment active | True |
+| Requests installed and reproduced | 2.34.2 |
+| Dependency compatibility in reproduced environment | No broken requirements found |
+
+**Source:** [15_modules_packages.py](python/15_modules_packages.py), [validation_utils.py](python/validation_utils.py), [retail_utils](python/retail_utils/), [requirements.txt](requirements.txt).
+
+The environment reproduction was verified on the same local Ubuntu/Python platform via cached package distributions. It is not a cross-platform or production deployment test. Keep .venv, caches and credentials out of Git. Actual API calls, secure dependency review and independent implementation remain follow-ups.
+
+---
+
+**Current Checkpoint:** Topic 17 — Date and Time Handling.
 
 <!-- END PYTHON TOPICS -->
 

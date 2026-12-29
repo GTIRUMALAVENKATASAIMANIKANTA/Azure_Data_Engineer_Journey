@@ -6097,4 +6097,36 @@ No actual ingestion, connection or quarantine writes were performed.
 Follow-ups: real resource handling, nonretryable and exhausted attempts,
 jitter, idempotency, secure logs, tests and independent implementation.
 
-Next topic: P16 - Modules, Packages and Virtual Environments.
+Next topic after P15: P16 - Modules, Packages and Virtual Environments.
+
+
+MODULE 03 | P16 - Modules, Packages and Virtual Environments
+RetailOps360 DEV simulation | DE-237 to DE-244
+Files: python/15_modules_packages.py, python/validation_utils.py,
+       python/retail_utils/__init__.py, python/retail_utils/calculations.py,
+       requirements.txt
+
+A module organizes reusable code; a regular package groups modules.
+Use explicit imports and meaningful aliases. Avoid wildcard imports.
+math.ceil rounds up; math.floor rounds down. statistics supports averages
+and medians. For 25500 records at batch size 5000, six batches are required.
+Custom validation module returned a count difference of 500.
+Package functions produced 24500 successful records and 2.0 percent failure.
+The main guard executes its block during direct execution, not import.
+Other top-level module code still executes during import.
+A virtual environment isolates project package installations from system Python.
+On Ubuntu, missing ensurepip support blocked initial venv creation;
+Python 3.14 venv support was installed and .venv creation succeeded.
+Verified Python 3.14.8 and sys.prefix != sys.base_prefix.
+Activate using source .venv/bin/activate; deactivate exits the environment.
+Use python -m pip to install packages into the intended interpreter.
+pip freeze records installed versions; pip check checks dependency compatibility.
+requirements.txt records five pinned packages, including requests 2.34.2.
+A temporary separate venv installed all five pinned packages; pip check passed
+and requests 2.34.2 imported. Reproduction was verified on the same platform.
+Never commit .venv, bytecode, local logs or credentials.
+Use approved dependencies and review versions before production installation.
+Actual REST API calls, cross-platform reproduction, independent implementation
+and broader packaging/deployment validation remain follow-ups.
+
+Next topic: P17 - Date and Time Handling.
