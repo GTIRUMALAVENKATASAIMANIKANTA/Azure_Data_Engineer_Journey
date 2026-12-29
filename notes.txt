@@ -6189,4 +6189,31 @@ Follow-ups: missing/ragged records, empty CSV, schema drift, permissions,
 encoding, duplicate rules, atomic publication, bounded-memory processing,
 row-level reconciliation and independent problem solving.
 
-Next topic: P19 - JSON Handling.
+Next topic after P18: P19 - JSON Handling.
+
+
+MODULE 03 | P19 - JSON Handling
+RetailOps360 DEV simulation | DE-263 to DE-271
+File: python/18_json_handling.py
+
+JSON is a structured interchange format; objects become dictionaries,
+arrays become lists, true/false become True/False, null becomes None.
+json.loads parses a JSON string; json.dumps serializes to a string.
+json.load reads JSON from a file; json.dump writes JSON to a file.
+Use UTF-8 and a context manager; indent improves readability.
+Nested objects and arrays can be traversed using keys and loops.
+Flattening one-to-many orders repeats the parent key for each order.
+JSONDecodeError signals invalid JSON; syntactically valid JSON still
+needs shape, required-field, type and business-rule validation.
+JSON Lines stores one JSON value per line; the practical used
+one object per line and processed the file iteratively.
+DE-271 generated six synthetic orders, flattened and validated them.
+Negative/missing amounts and duplicate accepted IDs were rejected.
+Three valid and three rejected outputs were re-read; valid amount 7000.
+Count reconciliation passed. This does not prove row-level correctness.
+All generated fixtures are kept in ignored logs/p19_practice/.
+No live API, Azure storage or database ingestion occurred.
+Follow-ups: malformed payload shape, full ID/type validation, precision,
+large input handling, safe publication, tests and independent work.
+
+Next topic: P20 - REST APIs.

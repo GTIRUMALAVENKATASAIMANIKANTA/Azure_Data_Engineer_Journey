@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python JSON Handling. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python REST APIs. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -543,7 +543,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Modules, Packages and Virtual Environments — guided practice
 - [x] Date and Time Handling — guided practice
 - [x] File Handling and CSV — guided practice
-- [ ] JSON Handling
+- [x] JSON Handling — guided practice
+- [ ] REST APIs
 
 **Python Version:** 3.14.8
 
@@ -1032,7 +1033,34 @@ Count reconciliation is not proof of full row-level correctness. Missing/ragged 
 
 ---
 
-**Current Checkpoint:** Topic 19 — JSON Handling.
+### Topic 19 — JSON Handling
+
+**RetailOps360 | Simulated DEV tickets DE-263 to DE-271**
+
+- Converted JSON strings to Python objects and back using loads() and dumps().
+- Read and wrote local JSON files using load() and dump(), mapping JSON objects, arrays, booleans and null to Python types.
+- Extracted nested customer/order values and flattened one-to-many orders into tabular records.
+- Handled malformed JSON and checked mandatory field presence. Read and wrote JSON Lines one record at a time.
+
+**DE-271 local JSON ETL** — Guided practical on synthetic nested orders.
+
+| Validation | Observed result |
+|---|---:|
+| Source orders | 6 |
+| Valid output orders | 3 |
+| Rejected output orders | 3 |
+| Total valid amount | 7000 |
+| Count reconciliation | Passed |
+
+Validated amounts as nonnegative integers, rejected repeated accepted order IDs and retained rejection reasons. Output JSON files were re-read for counts and the accepted amount. Generated practice files remain in ignored logs/p19_practice/. No live API calls or cloud writes occurred.
+
+The exercise assumes known customer/order structure. Full schema and ID validation, malformed envelopes, duplicate policy, decimal monetary precision, row-level reconciliation, large-file processing, secure logs and independent implementation remain follow-ups.
+
+**Python implementation** — [18_json_handling.py](python/18_json_handling.py)
+
+---
+
+**Current Checkpoint:** Topic 20 — REST APIs.
 
 <!-- END PYTHON TOPICS -->
 
