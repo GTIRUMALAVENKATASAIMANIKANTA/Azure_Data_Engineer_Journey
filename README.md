@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Exception Handling. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Modules, Packages and Virtual Environments. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -539,7 +539,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Dictionaries — guided practice
 - [x] Loops — guided practice
 - [x] Functions — guided practice
-- [ ] Exception Handling
+- [x] Exception Handling — guided practice
+- [ ] Modules, Packages and Virtual Environments
 
 **Python Version:** 3.14.8
 
@@ -922,7 +923,33 @@ Separate functions validate counts, classify pipeline status and summarize resul
 
 ---
 
-**Current Checkpoint:** Topic 15 — Exception Handling.
+### Topic 15 — Exception Handling
+
+**RetailOps360 | Simulated DEV tickets DE-227 to DE-236**
+
+- Practiced try/except, specific exception types, multiple handlers and grouped exception handling with as e.
+- Used else for successful operations and finally for cleanup simulation.
+- Raised business-rule exceptions and defined custom DataQualityError and BatchValidationError classes.
+- Simulated bounded connection retries with exponential backoff, success on the third attempt, and a re-raise branch for exhausted attempts.
+- Combined reusable validation, rejection summaries and a simulated downstream readiness check.
+
+**DE-236 batch validation** — Guided practical with synthetic file metadata.
+
+| Validation | Observed result |
+|---|---:|
+| Total files | 6 |
+| Accepted files | 2 |
+| Rejected files | 4 |
+| Accepted record count | 35000 |
+| Batch status | BLOCKED |
+
+Rejected invalid count text (ValueError), None (TypeError), absent record-count key (KeyError), and a negative count (BatchValidationError). BLOCKED is a printed status, not an enforced orchestration failure. The exercises do not open actual files, establish API/database connections, or persist rejected records. Exhausted retries, nonretryable errors, jitter, idempotency, malformed metadata, secure logging, actual failure propagation and independent implementation remain follow-ups.
+
+**Python implementation** — [14_exception_handling.py](python/14_exception_handling.py)
+
+---
+
+**Current Checkpoint:** Topic 16 — Modules, Packages and Virtual Environments.
 
 <!-- END PYTHON TOPICS -->
 

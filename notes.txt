@@ -6066,4 +6066,35 @@ This is a guided simulation, not a live Azure integration or proof of
 independent competence. Missing keys, invalid thresholds and automated
 regression tests remain follow-ups. Do not expose sensitive metadata.
 
-Next topic: P15 - Exception Handling.
+Next topic after P14: P15 - Exception Handling.
+
+
+MODULE 03 | P15 - Exception Handling
+RetailOps360 DEV simulation | DE-227 to DE-236
+File: python/14_exception_handling.py
+
+try attempts operations; except handles matching exceptions.
+ValueError occurs for invalid values, TypeError for incompatible types,
+ZeroDivisionError for division by zero, KeyError for absent dictionary keys,
+and IndexError for unavailable sequence indices.
+FileNotFoundError, PermissionError and NameError were discussed.
+Use specific handlers; multiple except blocks distinguish different failures.
+An exception tuple can group handlers; as e binds the exception object.
+type(e).__name__ identifies the exception; str(e) gives its message.
+Avoid exposing sensitive values or credentials in logs.
+else runs when try completes without an exception.
+finally normally runs on success or failure and supports resource cleanup.
+The connection cleanup example only prints simulated actions.
+raise generates an exception or re-raises the currently handled exception.
+Custom exceptions express business failures and inherit from Exception.
+Only transient failures should be retried; bound attempts and use backoff.
+DE-235 simulated failed attempts 1 and 2, waits of 1 and 2 seconds,
+then success on attempt 3. The exhausted-retry branch was not executed.
+DE-236: six files, two accepted, four rejected, 35000 accepted records.
+Errors: ValueError, TypeError, KeyError and BatchValidationError.
+BLOCKED is a simulated status; actual mandatory failures must propagate.
+No actual ingestion, connection or quarantine writes were performed.
+Follow-ups: real resource handling, nonretryable and exhausted attempts,
+jitter, idempotency, secure logs, tests and independent implementation.
+
+Next topic: P16 - Modules, Packages and Virtual Environments.
