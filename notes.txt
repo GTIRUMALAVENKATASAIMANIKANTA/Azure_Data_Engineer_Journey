@@ -6158,4 +6158,35 @@ No actual file writes, database loading or persistent watermark updates.
 Follow-ups: valid filename calendar parsing, missing offsets/metadata,
 late arrivals, tied timestamps, idempotency, commit failure and testing.
 
-Next topic: P18 - File Handling and CSV.
+Next topic after P17: P18 - File Handling and CSV.
+
+
+MODULE 03 | P18 - File Handling and CSV
+RetailOps360 DEV simulation | DE-253 to DE-262
+File: python/17_file_handling_csv.py
+
+open() opens a file; with closes it even when an exception occurs.
+r reads, w creates or truncates, a appends, x creates only if absent.
+Specify UTF-8 encoding. Use line iteration instead of reading large files
+entirely into memory. Repeated append operations can duplicate messages.
+Path joins locations and supports mkdir, name, suffix, parent, exists,
+is_file and stat().st_size. Run the examples from the repository root.
+Missing files raise FileNotFoundError. PermissionError was discussed
+and handled in code but the access-denied case was not exercised.
+CSV is comma-separated tabular data. Use the csv module and newline=""
+when opening CSV files. writerow writes one row; writerows writes many.
+reader yields lists; next(reader) consumes the header (empty files need
+a guard). DictReader maps headers to values; default values are strings.
+DictWriter uses fieldnames; writeheader records column names.
+DE-262 generated a synthetic six-row source, validated headers, cleaned
+names and cities, checked positive customer IDs and tracked accepted IDs.
+Valid and rejected outputs were written separately with rejection reasons.
+Re-reading outputs returned two valid and four rejected; 6 = 2 + 4.
+Count checks alone cannot establish row-level equality.
+Practice artifacts in logs/p18_practice/ are ignored by Git and reproducible
+from the script. No cloud data or production files were touched.
+Follow-ups: missing/ragged records, empty CSV, schema drift, permissions,
+encoding, duplicate rules, atomic publication, bounded-memory processing,
+row-level reconciliation and independent problem solving.
+
+Next topic: P19 - JSON Handling.

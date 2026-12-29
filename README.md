@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python File Handling and CSV. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python JSON Handling. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -542,7 +542,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Exception Handling — guided practice
 - [x] Modules, Packages and Virtual Environments — guided practice
 - [x] Date and Time Handling — guided practice
-- [ ] File Handling and CSV
+- [x] File Handling and CSV — guided practice
+- [ ] JSON Handling
 
 **Python Version:** 3.14.8
 
@@ -1004,7 +1005,34 @@ The exact lower boundary was excluded; the exact upper boundary was included. Th
 
 ---
 
-**Current Checkpoint:** Topic 18 — File Handling and CSV.
+### Topic 18 — File Handling and CSV
+
+**RetailOps360 | Simulated DEV tickets DE-253 to DE-262**
+
+- Created, read and appended local text files with context managers and explicit UTF-8 encoding; read logs line by line.
+- Used pathlib for folders, paths, file names, extensions, existence checks and size metadata.
+- Handled a missing source file; discussed permission errors and file modes.
+- Wrote and read CSV data using writer(), reader(), DictReader() and DictWriter(), with headers and explicit numeric conversion.
+- Validated synthetic customer records, standardized strings, identified duplicate IDs and retained rejected rows with reasons.
+
+**DE-262 local CSV data quality pipeline** — Guided practical.
+
+| Validation | Observed result |
+|---|---:|
+| Source records | 6 |
+| Valid output records | 2 |
+| Rejected output records | 4 |
+| Count reconciliation | Passed |
+
+Output files were re-read and counted. Rejection rules cover invalid IDs, blank mandatory fields and duplicate accepted IDs. Generated synthetic input/output files remain in ignored logs/p18_practice/; the source script recreates them. No Azure storage or database writes occurred.
+
+Count reconciliation is not proof of full row-level correctness. Missing/ragged rows, empty CSVs, encoding and permission failures, duplicate policy, safe publication, streaming at scale and independent implementation remain follow-ups.
+
+**Python implementation** — [17_file_handling_csv.py](python/17_file_handling_csv.py)
+
+---
+
+**Current Checkpoint:** Topic 19 — JSON Handling.
 
 <!-- END PYTHON TOPICS -->
 
