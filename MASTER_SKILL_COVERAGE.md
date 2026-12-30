@@ -23,7 +23,7 @@
 |---|---|---|
 | 01 | DE fundamentals, ETL/ELT, system and data concepts | Intro completed locally |
 | 02 | Microsoft SQL Server 2025 and T-SQL | Core coverage complete; selected local labs verified; practical depth and assessment follow-ups remain |
-| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — P23 guided practice complete, P24 next |
+| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — P24 guided practice complete, P25 next |
 | 04 | Azure foundation, Azure SQL, ADLS Gen2 | Planned |
 | 05 | Azure Data Factory, orchestration and integration runtimes | Planned |
 | 06 | Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow | Planned |
@@ -48,9 +48,9 @@
 
 **Source evidence:** `notes.txt`, `README.md` and nine `sql/day01_*.sql` to `sql/day06_*.sql` files already tracked. The presence of a script proves only its described exercise, not all adjacent language features.
 
-**Exact pause point:** Module 03 — Python Data Quality and Automated Testing; SQL core coverage complete, selected labs verified.
+**Exact pause point:** Module 03 — End-to-End Python ETL Project; SQL core coverage complete, selected labs verified.
 
-**Current learning checkpoint:** Module 03 — Python Data Quality and Automated Testing. SQL deferred labs and assessments remain tracked below.
+**Current learning checkpoint:** Module 03 — End-to-End Python ETL Project. SQL deferred labs and assessments remain tracked below.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
@@ -150,7 +150,9 @@ All checkboxes start unchecked unless explicitly verified above. Break grouped c
 - [ ] P22 follow-up: rerun guard validation on local machine, schema evolution/nullability/decimal types, corruption, row-group/partition sizing, measured I/O, atomic/idempotent publishing, cloud integration and independent implementation.
 - [x] P23: Logging and Debugging — DE-311 to DE-317 guided exercises; severity filters, formatted/named logs, file and console handlers, exception tracebacks, reconciliation and simulated batch monitoring. Final 3 pipelines, 2 successful, 1 failed, Orders difference 500, batch BLOCKED.
 - [ ] P23 follow-up: file read-back, secure structured logs/correlation IDs, UTC/rotation, central logging/alerts, confirmed root cause and missing-ID investigation, exception propagation, real orchestration and independent debugging.
-- [ ] P24: Data Quality and Automated Testing.
+- [x] P24: Data Quality and Automated Testing — DE-318 to DE-327 guided exercises; required columns/type, null/blank, duplicate keys, business rules, count/ID reconciliation, assertions, pytest unit/integration/regression tests (7 passed), and local quality gate (6 source, 2 valid, 4 rejected, count matched, BLOCKED).
+- [ ] P24 follow-up: robust full-schema/type validation, strict counter types, missing keys, duplicate and quality-gate test cases, reason tracking, read-back, CI/CD integration and independent implementation.
+- [ ] P25: End-to-End Python ETL Project.
 
 **Production practice across the existing 12 modules**
 - P0: Daily SQL reconciliation, Python/API/file validation, Azure SQL, ADLS, ADF, PySpark, Delta, incremental loads, tests, access controls and incident recovery.
@@ -327,7 +329,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Data Quality and Automated Testing. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — End-to-End Python ETL Project. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: `sql/day06_advanced_sql.sql`. Broad feature inventory remains unchecked where not fully verified.
 <!-- END ADVANCED SQL EVIDENCE -->

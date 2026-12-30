@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Data Quality and Automated Testing. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — End-to-End Python ETL Project. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -548,7 +548,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] Pandas and NumPy — guided practice
 - [x] PyArrow and Parquet — guided practice
 - [x] Logging and Debugging — guided practice
-- [ ] Data Quality and Automated Testing
+- [x] Data Quality and Automated Testing — guided practice
+- [ ] End-to-End Python ETL Project
 
 **Python Version:** 3.14.8
 
@@ -1190,7 +1191,38 @@ Follow-ups: secure structured logs and correlation IDs, UTC, rotation/retention,
 
 ---
 
-**Current Checkpoint:** Topic 24 — Data Quality and Automated Testing.
+### Topic 24 — Data Quality and Automated Testing
+
+**RetailOps360 | Simulated DEV tickets DE-318 to DE-327**
+
+- Practiced completeness, uniqueness and validity rules; checked required columns and the customer ID dtype, identified NULL/blank fields, flagged all conflicting business-key rows and validated positive amount/quantity business rules.
+- Compared source/target record counts and ID sets, detecting missing ID 503 and unexpected ID 505 despite matching counts.
+- Used assertions for four normal/boundary unit cases; extracted reusable calculation and key-reconciliation functions into a separate module.
+- Created a pytest suite with normal, empty, all-valid, all-rejected, expected-error, temporary CSV integration and equal-count/different-ID regression tests. Pytest 9.2.0 installed and pip check passed.
+
+**Automated tests:** 7 passed locally using `.venv/bin/python -m pytest tests/test_data_quality.py -v`.
+
+**DE-327 — Guided quality gate**
+
+| Validation | Observed result |
+|---|---:|
+| Source orders | 6 |
+| Valid orders | 2 |
+| Rejected orders | 4 |
+| In-memory count reconciliation | Passed |
+| Quality gate | BLOCKED |
+
+The synthetic fixture flags both rows with duplicate order ID 502, invalid amount/quantity for 503 and a missing amount for 505. Combined boolean masks avoid double counting rejected rows. The strict rule blocks the simulated batch when any record is rejected; this is not a deployed pipeline or an actual orchestrator failure.
+
+Follow-ups: robust schema checks before column access, full field/type/finiteness validation, strict integer counter types, missing business keys, duplicate-specific reconciliation tests, actual quality-gate automated pass/blocked tests, rejected-row reason tracking, output read-back, CI/CD integration and independent implementation.
+
+**Python implementation** — [23_data_quality_testing.py](python/23_data_quality_testing.py)  
+**Reusable functions** — [quality_utils.py](python/quality_utils.py)  
+**Automated tests** — [test_data_quality.py](tests/test_data_quality.py)
+
+---
+
+**Current Checkpoint:** Topic 25 — End-to-End Python ETL Project.
 
 <!-- END PYTHON TOPICS -->
 

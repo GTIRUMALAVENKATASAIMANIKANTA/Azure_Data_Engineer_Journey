@@ -6344,4 +6344,37 @@ Local monitoring log is truncated per run, not a retention policy.
 Follow-ups: UTC, run IDs, structured logs, rotation, secure monitoring,
 confirmed RCA, propagated failures and independent investigation.
 
-Next topic: P24 - Data Quality and Automated Testing.
+Next topic after P23: P24 - Data Quality and Automated Testing.
+
+
+MODULE 03 | P24 - Data Quality and Automated Testing
+RetailOps360 DEV simulation | DE-318 to DE-327
+Files: python/23_data_quality_testing.py, python/quality_utils.py,
+       tests/test_data_quality.py
+
+Data quality dimensions include completeness, uniqueness, validity,
+accuracy, consistency and timeliness. Required-column set differences
+detect missing fields; dtype checks verify expected types.
+Use isna plus fillna/strip for missing and blank text values.
+duplicated(subset=key, keep=False) identifies all conflicting key rows;
+do not silently choose a winner without approved business rules.
+Combine failure masks using OR; reverse with ~ for accepted records.
+Equal record counts alone do not establish reconciliation: compare
+keys, uniqueness and values. Source ID 503 was missing while 505 was
+unexpected. Set comparison alone loses duplicate multiplicity.
+Unit tests verify isolated functions using assertions; explicit
+exceptions are required for business validation in production.
+Pytest discovers test functions with test_ names. pytest.raises checks
+that an expected exception occurs. Keep tests separate from logic.
+Pytest 9.2.0 installed in .venv; seven tests passed: four normal or
+boundary count cases, one invalid-count exception, CSV integration
+using tmp_path and one equal-count/different-ID regression scenario.
+DE-327 applied required column, NULL, duplicate-key and business rules.
+Six source rows, two valid, four rejected; reconciliation True.
+The strict simulated quality gate was BLOCKED. No actual downstream
+deployment, published output or automated gate function tests occurred.
+Follow-ups: full schema/type validation before accessing fields, key
+nullability, strict integer counters, duplicate test cases, pass/fail
+gate tests, rejected-row reasons, CI integration and independent work.
+
+Next topic: P25 - End-to-End Python ETL Project.
