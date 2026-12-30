@@ -6438,5 +6438,15 @@ Resource group deletion removes contained resources; review before
 deleting. Tags are not automatically inherited by every child resource.
 No billable workload deployed. Use only synthetic data, no secrets.
 See azure/00_foundation_portal.md for portal steps.
-Next: A05 - Regions & Availability Zones.
 # END MODULE 04 A01-A04
+
+# BEGIN MODULE 04 A05-A08
+A05: Central India, Pune, three availability zones.
+A06: Check IAM scope and inherited roles separately from directory roles.
+A07: A user-assigned managed identity has an Entra service principal.
+A08: Secrets Officer manages secrets. Secrets User reads them.
+Check network access and RBAC separately. Changing outbound IPs caused
+intermittent firewall denials. Practiced versioning and recovery.
+See azure/01_identity_key_vault.md for steps and open checks.
+Next: Module 04 A09.
+# END MODULE 04 A05-A08

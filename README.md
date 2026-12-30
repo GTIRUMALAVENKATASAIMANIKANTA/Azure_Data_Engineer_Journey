@@ -32,7 +32,7 @@ The learning roadmap includes:
 | 01 — Data Engineering Fundamentals | ETL/ELT, OLTP/OLAP, batch/streaming, business requirements, SLAs, data contracts, file formats; Linux/bash, Git/GitHub workflow; requirements and data contracts | Completed |
 | 02 — SQL and Advanced Database Development | SQL Server, joins, CTEs, window functions, views, stored procedures, transactions, indexes, execution plans, query tuning; data types, type conversions, DDL/DML, conditional/date/string functions, NULL semantics; advanced/rare SQL reference | ✅ Core Learning Completed |
 | 03 — Python, Pandas, APIs, and ETL | Python, Pandas, Requests, PyArrow, Pytest, CSV/JSON/Parquet, logging, exception handling; Python types/OOP/typing/async, API pagination/auth/retries, NumPy, Arrow/Parquet internals, automated tests | ✅ Guided learning complete; follow-ups open |
-| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security; Entra ID/managed identity, Key Vault, private endpoints/DNS, cost budgets, ADLS ACLs and Azure SQL performance | In progress — A01–A04 guided foundation; A05 next |
+| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security; Entra ID/managed identity, Key Vault, private endpoints/DNS, cost budgets, ADLS ACLs and Azure SQL performance | In progress — A01–A08 guided labs complete, A09 next |
 | 05 — Azure Data Factory | Linked services, datasets, integration runtimes, copy activities, data flows, parameters, triggers, retries, monitoring; control-flow activities, expressions, schema drift, self-hosted IR, idempotent replay, managed VNet | Planned |
 | 06 — Azure Databricks and PySpark | Spark architecture, DataFrames, transformations, joins, partitioning, shuffles, Unity Catalog, Auto Loader, Lakeflow Jobs; Spark driver/executors/Catalyst, shuffle/skew/AQE, Structured Streaming, state/checkpoints, Unity Catalog | Planned |
 | 07 — Delta Lake, Medallion Architecture, and CDC | Bronze/Silver/Gold, Delta MERGE, UPSERT, CDC, watermarks, checkpointing, schema evolution, OPTIMIZE, VACUUM; Delta transaction log, time travel, schema enforcement, SCD2, idempotent CDC replay, clustering/retention | Planned |
@@ -1286,8 +1286,14 @@ The capstone tests covered the mixed case, a clean case with a passing gate, mis
 
 **Reproducible portal runbook:** [Azure foundation and cost safety](azure/00_foundation_portal.md).
 
-**Current Checkpoint:** A05 — Regions & Availability Zones. Broad cloud permissions, deployment, quotas, CLI, IaC and independent competency remain open.
+**Current Checkpoint:** A09. Broad cloud permissions, deployment, quotas, CLI, IaC and independent competency remain open.
 <!-- END MODULE 04 A01-A04 -->
+
+### Azure regions, identity and Key Vault — A05–A08
+
+Reviewed Central India availability zones and inherited RBAC. Created a user-assigned identity, verified its Entra service principal and deployed a DEV vault. Practiced secret versioning, firewall troubleshooting and recovery.
+
+[Portal steps and verification limits](azure/01_identity_key_vault.md)
 
 ## Flagship Project — RetailOps 360
 
