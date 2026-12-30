@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Pandas and NumPy. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python PyArrow and Parquet. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -545,7 +545,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] File Handling and CSV — guided practice
 - [x] JSON Handling — guided practice
 - [x] REST APIs — guided practice
-- [ ] Pandas and NumPy
+- [x] Pandas and NumPy — guided practice
+- [ ] PyArrow and Parquet
 
 **Python Version:** 3.14.8
 
@@ -1089,7 +1090,38 @@ Follow-ups: malformed payload/row tests, authentication, cursor/link pagination 
 
 ---
 
-**Current Checkpoint:** Topic 21 — Pandas and NumPy.
+### Topic 21 — Pandas and NumPy
+
+**RetailOps360 | Simulated DEV tickets DE-281 to DE-302**
+
+- Created and inspected DataFrames, selected columns and rows, combined boolean conditions, and used label-based loc and position-based iloc.
+- Read local CSV and JSON files, detected missing values, removed exact duplicate rows, converted invalid numeric values to missing values and standardized strings.
+- Added, renamed and removed columns; sorted data; aggregated branch totals with groupby; joined matching customer/order IDs and concatenated branch datasets.
+- Used apply for custom functions, map for dictionary lookups, datetime conversion with invalid dates mapped to NaT, NumPy arrays and reductions, and vectorized subtraction and conditional assignment.
+- Exported a local CSV without the pandas index and checked record counts after reading it back.
+
+**DE-302 — Local guided order ETL**
+
+| Validation | Observed result |
+|---|---:|
+| Source orders | 6 |
+| Valid orders | 3 |
+| Rejected orders | 3 |
+| Total valid amount | 7000.0 |
+| Count reconciliation after read-back | Passed |
+| Expected accepted order IDs (501, 502, 505) | Matched |
+
+The synthetic exercise detected exact repeated source rows, rejected nonnumeric and negative amounts, standardized city names, preserved original amounts and assigned rejection reasons. Valid and rejected CSVs were read back from ignored logs/p21_practice/etl/. Invalid amount takes precedence if a row also matches the duplicate condition. The test did not cover conflicting business keys, full schema checks, currency precision, nonfinite values, all row-level fields, malformed inputs, or real cloud systems.
+
+**Environment:** Pandas 3.1.2 and NumPy 2.6.0 imported successfully in the local virtual environment; pip check reported no broken requirements. The pinned dependency snapshot is in [requirements.txt](requirements.txt).
+
+Follow-ups: additional join types, null-key join behavior, join cardinality validation, deterministic business-key deduplication, nullable dtypes, timezones, memory/performance and chunking, exact monetary types, atomic publishing, fuller negative tests and independent implementation.
+
+**Python implementation** — [20_pandas_numpy.py](python/20_pandas_numpy.py)
+
+---
+
+**Current Checkpoint:** Topic 22 — PyArrow and Parquet.
 
 <!-- END PYTHON TOPICS -->
 

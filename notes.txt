@@ -6246,4 +6246,41 @@ File read-back was not verified. No enterprise credentials or Azure writes.
 Follow-ups: malformed payloads, authentication, full schema, retry
 failure tests, rate limits, atomic publication, read-back and independent work.
 
-Next topic: P21 - Pandas and NumPy.
+Next topic after P20: P21 - Pandas and NumPy.
+
+
+MODULE 03 | P21 - Pandas and NumPy
+RetailOps360 DEV simulation | DE-281 to DE-302
+File: python/20_pandas_numpy.py
+
+Pandas DataFrame stores rows and columns; selecting one column returns
+a Series. Use head, tail, shape, columns, dtypes and info for inspection.
+Boolean masks select rows; combine with & and | and parenthesize
+comparisons. loc uses labels; iloc uses positional indexes.
+read_csv/read_json extract local files. isna and notna identify missing
+values; empty strings or whitespace need separate checks.
+duplicated/drop_duplicates identify and remove repeated rows.
+to_numeric(errors="coerce") marks invalid inputs missing; preserve raw
+values. Use str methods for column cleaning, rename/drop for schema
+transforms and sort_values for ordering.
+groupby plus sum aggregates branch counts. Inner merge combines matching
+IDs; check key uniqueness/cardinality before production joins.
+concat stacks compatible tables, retaining duplicates like UNION ALL.
+apply runs a function on each selected Series value; map converts
+dictionary keys to values and missing keys to missing data.
+to_datetime with a specified input format and errors="coerce" yields
+NaT for invalid dates; dt extracts date components.
+NumPy arrays support reductions; vectorized calculations and np.where
+operate on many elements without writing a manual Python loop.
+to_csv(index=False) omits the DataFrame index. Re-read exported files.
+DE-302: six synthetic source orders; three valid and three rejected.
+Exact source duplicate and invalid/nonnumeric/negative amounts tested.
+Valid amount 7000.0; accepted IDs 501, 502, 505 matched and counts
+reconciled after CSV read-back. Outputs remain under ignored logs.
+The exercise is not a full production quality gate: conflicting keys,
+precision, nonfinite values, entire schema and all field-level matches,
+atomic publishing, large datasets and independent work remain pending.
+Installed Pandas 3.1.2 and NumPy 2.6.0 in .venv and verified imports.
+Pin the environment dependencies in requirements.txt.
+
+Next topic: P22 - PyArrow and Parquet.

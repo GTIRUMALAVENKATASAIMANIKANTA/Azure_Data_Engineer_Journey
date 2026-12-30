@@ -23,7 +23,7 @@
 |---|---|---|
 | 01 | DE fundamentals, ETL/ELT, system and data concepts | Intro completed locally |
 | 02 | Microsoft SQL Server 2025 and T-SQL | Core coverage complete; selected local labs verified; practical depth and assessment follow-ups remain |
-| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — P20 guided practice complete, P21 next |
+| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — P21 guided practice complete, P22 next |
 | 04 | Azure foundation, Azure SQL, ADLS Gen2 | Planned |
 | 05 | Azure Data Factory, orchestration and integration runtimes | Planned |
 | 06 | Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow | Planned |
@@ -48,9 +48,9 @@
 
 **Source evidence:** `notes.txt`, `README.md` and nine `sql/day01_*.sql` to `sql/day06_*.sql` files already tracked. The presence of a script proves only its described exercise, not all adjacent language features.
 
-**Exact pause point:** Module 03 — Python Pandas and NumPy; SQL core coverage complete, selected labs verified.
+**Exact pause point:** Module 03 — Python PyArrow and Parquet; SQL core coverage complete, selected labs verified.
 
-**Current learning checkpoint:** Module 03 — Python Pandas and NumPy. SQL deferred labs and assessments remain tracked below.
+**Current learning checkpoint:** Module 03 — Python PyArrow and Parquet. SQL deferred labs and assessments remain tracked below.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
@@ -144,7 +144,9 @@ All checkboxes start unchecked unless explicitly verified above. Break grouped c
 - [ ] P19 follow-up: schema and type validation, malformed envelopes and missing IDs, duplicate policy, decimal monetary precision, large JSON/JSONL, secure logging and independent implementation.
 - [x] P20: REST APIs — DE-272 to DE-280 guided exercises; GET, query parameters, status handling, headers, offset pagination, bounded retry configuration, simulated POST and local ETL. Final 10 source, 10 valid, 0 rejected; in-memory count and expected IDs matched.
 - [ ] P20 follow-up: malformed responses, real authentication in approved environments, cursor/link pagination, retry exhaustion, rate limits, full schema validation, atomic publishing, file read-back and independent implementation.
-- [ ] P21: Pandas and NumPy.
+- [x] P21: Pandas and NumPy — DE-281 to DE-302 guided exercises; DataFrames, filtering, indexing, CSV/JSON, missing values, exact duplicates, casting, strings, column transforms, sorting, groupby, inner merge, concat, apply/map, dates, NumPy reductions, vectorization and CSV read-back. Final ETL: 6 source, 3 valid, 3 rejected, sum 7000.0, count and expected IDs matched.
+- [ ] P21 follow-up: additional joins, cardinality/null-key validation, business-key deduplication, full schema and negative tests, nullable dtypes, timezones, precision, memory/chunking, atomic publishing, full row-level reconciliation and independent implementation.
+- [ ] P22: PyArrow and Parquet.
 
 **Production practice across the existing 12 modules**
 - P0: Daily SQL reconciliation, Python/API/file validation, Azure SQL, ADLS, ADF, PySpark, Delta, incremental loads, tests, access controls and incident recovery.
@@ -321,7 +323,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Pandas and NumPy. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python PyArrow and Parquet. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: `sql/day06_advanced_sql.sql`. Broad feature inventory remains unchecked where not fully verified.
 <!-- END ADVANCED SQL EVIDENCE -->
