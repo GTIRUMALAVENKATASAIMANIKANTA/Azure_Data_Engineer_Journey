@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python Logging and Debugging. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Data Quality and Automated Testing. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -547,7 +547,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] REST APIs — guided practice
 - [x] Pandas and NumPy — guided practice
 - [x] PyArrow and Parquet — guided practice
-- [ ] Logging and Debugging
+- [x] Logging and Debugging — guided practice
+- [ ] Data Quality and Automated Testing
 
 **Python Version:** 3.14.8
 
@@ -1157,7 +1158,39 @@ Follow-ups: schema evolution, nullability, decimal precision, row-group/partitio
 
 ---
 
-**Current Checkpoint:** Topic 23 — Logging and Debugging.
+### Topic 23 — Logging and Debugging
+
+**RetailOps360 | Simulated DEV tickets DE-311 to DE-317**
+
+- Practiced the five standard log levels (DEBUG, INFO, WARNING, ERROR, CRITICAL), severity filtering, logger names, local timestamps and parameterized log messages using the Python standard library.
+- Configured file and console handlers; redirected the stream to stdout for local VS Code selected-code execution. Used force=True only in isolated examples to replace existing configuration.
+- Logged an intentional ValueError with logger.exception(), observed its traceback and continued the validation attempt.
+- Calculated expected and actual target counts, isolated an unexplained 500-record difference, and distinguished symptom detection from confirmed root cause.
+
+**DE-317 — Simulated batch monitoring**
+
+| Pipeline | Expected | Target | Observed status |
+|---|---:|---:|---|
+| Customers | 9750 | 9750 | SUCCESS |
+| Orders | 24500 | 24000 | FAILED |
+| Payments | 15000 | 15000 | SUCCESS |
+
+| Validation | Observed result |
+|---|---|
+| Total pipelines | 3 |
+| Successful / failed | 2 / 1 |
+| Orders difference | 500 |
+| Batch status | BLOCKED |
+
+The exercise emitted an error for Orders, logged the batch state and reported the local batch_monitoring.log path under ignored logs/p23_practice/. Console results were observed; the log file was not independently read back. The batch status is a simulation, not actual downstream orchestration or a nonzero job exit. The monitoring file is overwritten per local practice run, not a production retention strategy.
+
+Follow-ups: secure structured logs and correlation IDs, UTC, rotation/retention, central logging and alerts, actual investigation of missing IDs and transformation logic, exception propagation, failure exit codes, orchestration integration, and independent debugging.
+
+**Python implementation** — [22_logging_debugging.py](python/22_logging_debugging.py)
+
+---
+
+**Current Checkpoint:** Topic 24 — Data Quality and Automated Testing.
 
 <!-- END PYTHON TOPICS -->
 

@@ -6315,4 +6315,33 @@ Follow-ups: schema evolution, nullability, decimal precision, corruption,
 performance, partition/row-group sizing, atomic publication and
 independent testing. A local create-once guard is not production ACID.
 
-Next topic: P23 - Logging and Debugging.
+Next topic after P22: P23 - Logging and Debugging.
+
+
+MODULE 03 | P23 - Logging and Debugging
+RetailOps360 DEV simulation | DE-311 to DE-317
+File: python/22_logging_debugging.py
+
+Python logging records diagnostic events using standard levels DEBUG,
+INFO, WARNING, ERROR and CRITICAL. A WARNING threshold excludes DEBUG
+and INFO. basicConfig configures format, level and output handlers.
+Use getLogger for a named logger; timestamps used local machine time.
+Parameterized log calls defer message formatting to the logger.
+FileHandler writes logs to a file; StreamHandler writes to a stream.
+Default stream is stderr; stdout was chosen for local VS Code output.
+force=True replaces root configuration in isolated practice examples.
+Never log secrets, sensitive personal data or unnecessary payloads.
+logger.exception inside an except block records error and traceback.
+The intentional int("N/A") produced ValueError; traceback was observed.
+Expected target = source minus rejected records (disjoint categories).
+DE-316 detected an unexplained 500-record difference, not a confirmed
+root cause. Investigate missing keys, filters and joins read-only.
+DE-317 monitored 3 synthetic pipelines: 2 succeeded and Orders failed.
+Orders expected 24500, actual 24000, difference 500; batch BLOCKED.
+Console results and the output log path were observed. No independent
+file read-back, actual downstream block or production alert occurred.
+Local monitoring log is truncated per run, not a retention policy.
+Follow-ups: UTC, run IDs, structured logs, rotation, secure monitoring,
+confirmed RCA, propagated failures and independent investigation.
+
+Next topic: P24 - Data Quality and Automated Testing.
