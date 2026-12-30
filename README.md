@@ -32,7 +32,7 @@ The learning roadmap includes:
 | 01 — Data Engineering Fundamentals | ETL/ELT, OLTP/OLAP, batch/streaming, business requirements, SLAs, data contracts, file formats; Linux/bash, Git/GitHub workflow; requirements and data contracts | Completed |
 | 02 — SQL and Advanced Database Development | SQL Server, joins, CTEs, window functions, views, stored procedures, transactions, indexes, execution plans, query tuning; data types, type conversions, DDL/DML, conditional/date/string functions, NULL semantics; advanced/rare SQL reference | ✅ Core Learning Completed |
 | 03 — Python, Pandas, APIs, and ETL | Python, Pandas, Requests, PyArrow, Pytest, CSV/JSON/Parquet, logging, exception handling; Python types/OOP/typing/async, API pagination/auth/retries, NumPy, Arrow/Parquet internals, automated tests | ✅ Guided learning complete; follow-ups open |
-| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security; Entra ID/managed identity, Key Vault, private endpoints/DNS, cost budgets, ADLS ACLs and Azure SQL performance | Next — not started |
+| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security; Entra ID/managed identity, Key Vault, private endpoints/DNS, cost budgets, ADLS ACLs and Azure SQL performance | In progress — A01–A04 guided foundation; A05 next |
 | 05 — Azure Data Factory | Linked services, datasets, integration runtimes, copy activities, data flows, parameters, triggers, retries, monitoring; control-flow activities, expressions, schema drift, self-hosted IR, idempotent replay, managed VNet | Planned |
 | 06 — Azure Databricks and PySpark | Spark architecture, DataFrames, transformations, joins, partitioning, shuffles, Unity Catalog, Auto Loader, Lakeflow Jobs; Spark driver/executors/Catalyst, shuffle/skew/AQE, Structured Streaming, state/checkpoints, Unity Catalog | Planned |
 | 07 — Delta Lake, Medallion Architecture, and CDC | Bronze/Silver/Gold, Delta MERGE, UPSERT, CDC, watermarks, checkpointing, schema evolution, OPTIMIZE, VACUUM; Delta transaction log, time travel, schema enforcement, SCD2, idempotent CDC replay, clustering/retention | Planned |
@@ -1266,9 +1266,28 @@ The capstone tests covered the mixed case, a clean case with a passing gate, mis
 
 **Module 03 guided learning status:** 25/25 planned topics complete, with locally executed guided practice and 11 passing automated tests for P24/P25. Independent implementation, advanced Python features and production deployment remain open in the skill tracker. No senior-level or job-ready mastery claim.
 
-**Current Checkpoint:** Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 (next; not started).
+**Module 03 handover:** Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2.
 
 <!-- END PYTHON TOPICS -->
+
+<!-- BEGIN MODULE 04 A01-A04 -->
+## Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2
+
+### Azure foundation — A01–A04 (30 December 2026)
+
+| Topic | Coverage | Evidence |
+|---|---|---|
+| A01 — Cloud computing and Azure introduction | Cloud versus on-premises; RetailOps360 architecture | Azure Portal sign-in and active subscription observed |
+| A02 — Service and deployment models | IaaS, PaaS, SaaS; public, private, hybrid | Concept reviewed; no workload deployment |
+| A03 — Portal, subscriptions and budget | Pay-As-You-Go, Owner at subscription scope; cost and alerts | Subscription active; monthly INR 10 budget and all three alert conditions observed |
+| A04 — Tenant, management groups, resource groups and tags | Resource hierarchy, create and verify DEV group, cleanup awareness | Resource group created; Central India; three tags; zero resources shown |
+
+**Verified cloud configuration:** `rg-retailops360-dev` (Central India); Project=RetailOps360, Environment=DEV, Purpose=Learning. Budget `retailops360-learning-budget` resets monthly; actual cost alerts 50% (INR 5) and 100% (INR 10), forecasted cost alert 100% (INR 10); email recipient configured. No billable workload deployed or alert delivery tested. Budgets notify, not a hard cap. Previous resource groups no longer appeared in the portal list after learner cleanup; detailed deletion audit not checked.
+
+**Reproducible portal runbook:** [Azure foundation and cost safety](azure/00_foundation_portal.md).
+
+**Current Checkpoint:** A05 — Regions & Availability Zones. Broad cloud permissions, deployment, quotas, CLI, IaC and independent competency remain open.
+<!-- END MODULE 04 A01-A04 -->
 
 ## Flagship Project — RetailOps 360
 

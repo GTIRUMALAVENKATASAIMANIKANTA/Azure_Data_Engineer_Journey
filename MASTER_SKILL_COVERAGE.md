@@ -24,7 +24,7 @@
 | 01 | DE fundamentals, ETL/ELT, system and data concepts | Intro completed locally |
 | 02 | Microsoft SQL Server 2025 and T-SQL | Core coverage complete; selected local labs verified; practical depth and assessment follow-ups remain |
 | 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | 25/25 planned guided topics complete — advanced and independent follow-ups open |
-| 04 | Azure foundation, Azure SQL, ADLS Gen2 | Next — not started |
+| 04 | Azure foundation, Azure SQL, ADLS Gen2 | In progress — A01–A04 guided foundation; A05 next |
 | 05 | Azure Data Factory, orchestration and integration runtimes | Planned |
 | 06 | Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow | Planned |
 | 07 | Delta Lake, Medallion, CDC and incremental processing | Planned |
@@ -48,9 +48,9 @@
 
 **Source evidence:** `notes.txt`, `README.md` and nine `sql/day01_*.sql` to `sql/day06_*.sql` files already tracked. The presence of a script proves only its described exercise, not all adjacent language features.
 
-**Exact pause point:** Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2; SQL core coverage complete, selected labs verified.
+**Exact pause point:** Module 04 A05 — Regions & Availability Zones; SQL core coverage complete, selected labs verified.
 
-**Current learning checkpoint:** Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2. SQL deferred labs and assessments remain tracked below.
+**Current learning checkpoint:** Module 04 A05 — Regions & Availability Zones. SQL deferred labs and assessments remain tracked below.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
@@ -182,6 +182,14 @@ All checkboxes start unchecked unless explicitly verified above. Break grouped c
 - [ ] Product tickets, Definition of Done, acceptance criteria, daily standups, runbooks, code review and postmortems.
 
 ### Azure Foundation, Azure SQL and ADLS Gen2
+
+<!-- BEGIN MODULE 04 A01-A04 -->
+- A01: REFERENCE REVIEWED — cloud introduction; VERIFIED CLOUD — active subscription and portal access.
+- A02: REFERENCE REVIEWED — IaaS/PaaS/SaaS and public/private/hybrid cloud.
+- A03: VERIFIED CLOUD — subscription overview and INR 10 monthly budget with actual 50%, actual 100%, forecasted 100% email alerts. Alert delivery, real spending and automatic remediation not tested; no hard spending cap.
+- A04: REFERENCE REVIEWED — tenant and management-group hierarchy; VERIFIED CLOUD — creation of empty DEV resource group in Central India and three tags observed. Learner cleanup left zero previous groups listed, but activity-log and dependency audit not independently verified.
+- A05 next: Regions & Availability Zones. Keep broad checklist open until remaining CLI, Bicep, quotas, deployments, cost monitoring, permissions, and recovery evidence is available.
+<!-- END MODULE 04 A01-A04 -->
 
 - [ ] Tenant/subscription/resource groups/regions/tags, Azure Portal, CLI, resource deployment, Bicep, budgets, quotas and safe clean-up.
 - [ ] Microsoft Entra ID, RBAC, Azure ADLS ACLs, managed identity, service principal, Key Vault, least privilege.

@@ -6414,3 +6414,29 @@ Advanced topics, skill assessments and independent work remain tracked.
 Continue SQL/Python revision via downstream practicals.
 
 Next module: Module 04 - Azure Fundamentals, Azure SQL, and ADLS Gen2.
+
+# MODULE 04 - AZURE FUNDAMENTALS, AZURE SQL, ADLS GEN2
+# BEGIN MODULE 04 A01-A04
+Date: 30 December 2026
+A01: Cloud computing uses provider-managed infrastructure and services.
+Azure Portal is the web console for resources. Active Pay-As-You-Go
+subscription and Owner role observed. Subscription ID not recorded.
+A02: IaaS = infrastructure, PaaS = managed platform, SaaS = ready
+software. Public, private and hybrid cloud models concept reviewed.
+A03: Subscription is a billing/access boundary. Configured monthly
+retailops360-learning-budget: INR 10. Verified actual 50% (INR 5),
+actual 100% (INR 10), forecasted 100% (INR 10) and recipient configured.
+Evaluated spend displayed INR 0. Budget alerts do not stop resources;
+evaluation may lag. No notification delivery or cost-cap test.
+A04: Tenant -> management groups -> subscriptions -> resource groups
+-> resources. Created rg-retailops360-dev, Central India; tags Project
+= RetailOps360, Environment = DEV, Purpose = Learning. Overview
+showed no deployed resources and the tags. Group location is metadata
+location; resource locations can differ. Prior group cleanup observed
+via list, but individual deletion audit/dependency check not verified.
+Resource group deletion removes contained resources; review before
+deleting. Tags are not automatically inherited by every child resource.
+No billable workload deployed. Use only synthetic data, no secrets.
+See azure/00_foundation_portal.md for portal steps.
+Next: A05 - Regions & Availability Zones.
+# END MODULE 04 A01-A04
