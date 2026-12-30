@@ -6283,4 +6283,36 @@ atomic publishing, large datasets and independent work remain pending.
 Installed Pandas 3.1.2 and NumPy 2.6.0 in .venv and verified imports.
 Pin the environment dependencies in requirements.txt.
 
-Next topic: P22 - PyArrow and Parquet.
+Next topic after P21: P22 - PyArrow and Parquet.
+
+
+MODULE 03 | P22 - PyArrow and Parquet
+RetailOps360 DEV simulation | DE-303 to DE-310
+File: python/21_pyarrow_parquet.py
+
+Parquet is a column-oriented binary storage format. PyArrow provides
+typed in-memory Arrow tables and Parquet file operations. CSV stores
+text and does not preserve a native typed schema.
+Use to_parquet and read_parquet with engine="pyarrow".
+Column projection reads requested columns; filters can prune partitions
+or row groups using metadata and can filter rows during reading.
+Observed correct projected columns and one matching Hyderabad record,
+but did not measure bytes skipped or performance.
+ParquetFile exposes schema_arrow and metadata without loading all rows.
+Customer file had 3 rows, 3 columns and 1 row group.
+10,000 synthetic rows: CSV 218918 B, Snappy 59852 B, ZSTD 30154 B.
+Compression ratios depend on data; no CPU/latency benchmark performed.
+Partitioned files by year/month; December output IDs 503 and 504.
+Create-once guard added for lesson reruns; complete expected IDs checked
+without deleting existing data. Guard execution must be verified locally.
+DE-310 read three valid P21 orders, selected/renamed target columns,
+defined pa.schema with integer ID and whole-rupee amount plus text city,
+and converted to Arrow Table. Wrote Snappy Parquet and read it back.
+Schema, count and transformed table equality checks passed.
+Files remain in ignored logs/p22_practice/. No cloud writes.
+PyArrow 27.0.0 imported in .venv; pip check passed.
+Follow-ups: schema evolution, nullability, decimal precision, corruption,
+performance, partition/row-group sizing, atomic publication and
+independent testing. A local create-once guard is not production ACID.
+
+Next topic: P23 - Logging and Debugging.

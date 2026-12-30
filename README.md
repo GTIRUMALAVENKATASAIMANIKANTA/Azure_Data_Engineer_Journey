@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — Python PyArrow and Parquet. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 03 — Python Logging and Debugging. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -546,7 +546,8 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] JSON Handling — guided practice
 - [x] REST APIs — guided practice
 - [x] Pandas and NumPy — guided practice
-- [ ] PyArrow and Parquet
+- [x] PyArrow and Parquet — guided practice
+- [ ] Logging and Debugging
 
 **Python Version:** 3.14.8
 
@@ -1121,7 +1122,42 @@ Follow-ups: additional join types, null-key join behavior, join cardinality vali
 
 ---
 
-**Current Checkpoint:** Topic 22 — PyArrow and Parquet.
+### Topic 22 — PyArrow and Parquet
+
+**RetailOps360 | Simulated DEV tickets DE-303 to DE-310**
+
+- Created and read local Parquet files using pandas with the PyArrow engine; inspected preserved column types.
+- Selected only required columns and filtered on city during reads. Observed projection and filtered results; actual bytes/row groups skipped were not measured.
+- Inspected Arrow schema, Parquet footer metadata, row counts and row groups: three records, three columns and one row group for the customer example.
+- Compared CSV, Snappy Parquet and ZSTD Parquet on a 10,000-row synthetic dataset with repeated city/status values.
+
+| File format | Observed size (bytes) |
+|---|---:|
+| CSV | 218918 |
+| Snappy Parquet | 59852 |
+| ZSTD Parquet | 30154 |
+
+- Wrote a Hive-style year/month partitioned dataset and read only December (order IDs 503 and 504). Added a create-once guard and complete ID check to prevent duplicate partition writes during local lesson reruns; the updated code requires a rerun on the learning machine.
+
+**DE-310 — Local CSV-to-Parquet ETL**
+
+| Validation | Observed result |
+|---|---:|
+| Source valid orders (from P21) | 3 |
+| Target orders | 3 |
+| Explicit Arrow schema comparison | Passed |
+| Count reconciliation | Passed |
+| Transformed Arrow table equality after read-back | Passed |
+
+Defined integer order ID, string city and integer whole-rupee amount fields. Converted the validated pandas data to an Arrow Table, wrote Snappy Parquet, and read it back for schema and table-value checks. Local artifacts are in ignored logs/p22_practice/. PyArrow 27.0.0 imported successfully; pip check reported no broken requirements. Dependency snapshot in requirements.txt.
+
+Follow-ups: schema evolution, nullability, decimal precision, row-group/partition sizing, actual I/O and compression benchmarking, corruption checks, atomic publishing/idempotent batch design, integration with cloud storage and independent implementation. The local create-once guard is not a transactional production write strategy.
+
+**Python implementation** — [21_pyarrow_parquet.py](python/21_pyarrow_parquet.py)
+
+---
+
+**Current Checkpoint:** Topic 23 — Logging and Debugging.
 
 <!-- END PYTHON TOPICS -->
 
