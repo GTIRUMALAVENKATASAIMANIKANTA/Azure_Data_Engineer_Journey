@@ -31,8 +31,8 @@ The learning roadmap includes:
 |---|---|---|
 | 01 — Data Engineering Fundamentals | ETL/ELT, OLTP/OLAP, batch/streaming, business requirements, SLAs, data contracts, file formats; Linux/bash, Git/GitHub workflow; requirements and data contracts | Completed |
 | 02 — SQL and Advanced Database Development | SQL Server, joins, CTEs, window functions, views, stored procedures, transactions, indexes, execution plans, query tuning; data types, type conversions, DDL/DML, conditional/date/string functions, NULL semantics; advanced/rare SQL reference | ✅ Core Learning Completed |
-| 03 — Python, Pandas, APIs, and ETL | Python, Pandas, Requests, PyArrow, Pytest, CSV/JSON/Parquet, logging, exception handling; Python types/OOP/typing/async, API pagination/auth/retries, NumPy, Arrow/Parquet internals, automated tests | 🟡 In Progress |
-| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security; Entra ID/managed identity, Key Vault, private endpoints/DNS, cost budgets, ADLS ACLs and Azure SQL performance | Planned |
+| 03 — Python, Pandas, APIs, and ETL | Python, Pandas, Requests, PyArrow, Pytest, CSV/JSON/Parquet, logging, exception handling; Python types/OOP/typing/async, API pagination/auth/retries, NumPy, Arrow/Parquet internals, automated tests | ✅ Guided learning complete; follow-ups open |
+| 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 | Azure Portal, Azure CLI, subscriptions, resource groups, Azure SQL, ADLS Gen2, RBAC, ACLs, storage security; Entra ID/managed identity, Key Vault, private endpoints/DNS, cost budgets, ADLS ACLs and Azure SQL performance | Next — not started |
 | 05 — Azure Data Factory | Linked services, datasets, integration runtimes, copy activities, data flows, parameters, triggers, retries, monitoring; control-flow activities, expressions, schema drift, self-hosted IR, idempotent replay, managed VNet | Planned |
 | 06 — Azure Databricks and PySpark | Spark architecture, DataFrames, transformations, joins, partitioning, shuffles, Unity Catalog, Auto Loader, Lakeflow Jobs; Spark driver/executors/Catalyst, shuffle/skew/AQE, Structured Streaming, state/checkpoints, Unity Catalog | Planned |
 | 07 — Delta Lake, Medallion Architecture, and CDC | Bronze/Silver/Gold, Delta MERGE, UPSERT, CDC, watermarks, checkpointing, schema evolution, OPTIMIZE, VACUUM; Delta transaction log, time travel, schema enforcement, SCD2, idempotent CDC replay, clustering/retention | Planned |
@@ -511,7 +511,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — End-to-End Python ETL Project. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 <!-- END REMAINING ADVANCED SQL -->
@@ -549,7 +549,7 @@ Replay: [`sql/day06_advanced_sql.sql`](sql/day06_advanced_sql.sql).
 - [x] PyArrow and Parquet — guided practice
 - [x] Logging and Debugging — guided practice
 - [x] Data Quality and Automated Testing — guided practice
-- [ ] End-to-End Python ETL Project
+- [x] End-to-End Python ETL Project — guided local capstone
 
 **Python Version:** 3.14.8
 
@@ -1222,7 +1222,51 @@ Follow-ups: robust schema checks before column access, full field/type/finitenes
 
 ---
 
-**Current Checkpoint:** Topic 25 — End-to-End Python ETL Project.
+### Topic 25 — End-to-End Python ETL Project
+
+**RetailOps360 | Guided local capstone — Order Ingestion Pipeline**
+
+1. Generated three synthetic customer rows in CSV and eight synthetic order rows in JSON.
+2. Extracted both sources and checked required column names.
+3. Cleaned names/cities; converted raw amounts and dates while retaining raw order fields.
+4. Quarantined invalid amount/date/quantity and duplicate order IDs; flagged both rows of a conflicting ID.
+5. Enriched orders using a left join with many-to-one cardinality validation and a merge indicator. Rejected orders whose customer was missing from the master.
+6. Wrote valid orders to Snappy Parquet and rejected orders to CSV in local staging. Re-read both outputs and reconciled counts, ID multiplicities using Counter, and accepted table equality.
+7. Encapsulated stages in reusable functions with a main runner, console/file logging, exception propagation, and a JSON audit summary. Staging completed but the strict publishing gate was blocked for the mixed batch. No actual production publication or cloud resource was created.
+8. Executed automated mixed-batch, clean-batch, missing-schema and rerun tests.
+
+**Observed final local execution**
+
+| Validation | Result |
+|---|---|
+| Source customers | 3 |
+| Source orders | 8 |
+| Accepted orders | 3 (501, 502, 507) |
+| Rejected orders | 5 |
+| Accepted amount | 6000.0 |
+| Count reconciliation | Passed |
+| ID multiplicity reconciliation | Passed |
+| Accepted table read-back equality | Passed |
+| Local staging status | STAGING_COMPLETED |
+| Production publishing gate (simulated) | BLOCKED |
+| Automated test suite | 11 passed (7 P24 + 4 P25) |
+
+The capstone tests covered the mixed case, a clean case with a passing gate, missing required column with failed audit status, and repeated local overwrite runs (three accepted rows after rerun). They also checked the accepted IDs and mixed-batch audit JSON. Generated raw/staging/audit/log artifacts are under ignored logs/p25_practice/.
+
+**Reproduce locally**
+
+- Run `.venv/bin/python python/24_etl_project.py` from the repository root.
+- Run `.venv/bin/python -m pytest tests/test_data_quality.py tests/test_retail_etl.py -v` for the 11 automated tests. Fixtures are synthetic; project execution regenerates its local practice inputs and overwrites fixed staging outputs.
+
+**Implementation** — [24_etl_project.py](python/24_etl_project.py), [retail_etl.py](python/retail_etl.py), [test_retail_etl.py](tests/test_retail_etl.py).
+
+**Limitations / follow-up:** Full source/target types and null-key constraints, finite and exact decimal monetary values, malformed/empty payloads, all-rejected case, duplicate master negative test, complete rejected-row content checks, reason precedence/all-reasons capture, safe atomic and versioned output publication, stale artifacts after failed reruns, secure logging, distributed execution, actual Azure deployment, and independent implementation and troubleshooting remain open. The local overwrite rerun test is not proof of production idempotency or transactional safety.
+
+---
+
+**Module 03 guided learning status:** 25/25 planned topics complete, with locally executed guided practice and 11 passing automated tests for P24/P25. Independent implementation, advanced Python features and production deployment remain open in the skill tracker. No senior-level or job-ready mastery claim.
+
+**Current Checkpoint:** Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2 (next; not started).
 
 <!-- END PYTHON TOPICS -->
 

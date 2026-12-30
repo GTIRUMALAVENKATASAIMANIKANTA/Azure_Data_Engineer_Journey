@@ -23,8 +23,8 @@
 |---|---|---|
 | 01 | DE fundamentals, ETL/ELT, system and data concepts | Intro completed locally |
 | 02 | Microsoft SQL Server 2025 and T-SQL | Core coverage complete; selected local labs verified; practical depth and assessment follow-ups remain |
-| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | In progress — P24 guided practice complete, P25 next |
-| 04 | Azure foundation, Azure SQL, ADLS Gen2 | Planned |
+| 03 | Python, REST APIs, Pandas, NumPy, PyArrow, Parquet, ETL | 25/25 planned guided topics complete — advanced and independent follow-ups open |
+| 04 | Azure foundation, Azure SQL, ADLS Gen2 | Next — not started |
 | 05 | Azure Data Factory, orchestration and integration runtimes | Planned |
 | 06 | Azure Databricks, PySpark, Spark SQL, Unity Catalog, Lakeflow | Planned |
 | 07 | Delta Lake, Medallion, CDC and incremental processing | Planned |
@@ -48,9 +48,9 @@
 
 **Source evidence:** `notes.txt`, `README.md` and nine `sql/day01_*.sql` to `sql/day06_*.sql` files already tracked. The presence of a script proves only its described exercise, not all adjacent language features.
 
-**Exact pause point:** Module 03 — End-to-End Python ETL Project; SQL core coverage complete, selected labs verified.
+**Exact pause point:** Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2; SQL core coverage complete, selected labs verified.
 
-**Current learning checkpoint:** Module 03 — End-to-End Python ETL Project. SQL deferred labs and assessments remain tracked below.
+**Current learning checkpoint:** Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2. SQL deferred labs and assessments remain tracked below.
 
 ## Prerequisite repair — 22 grouped SQL gaps
 
@@ -152,7 +152,10 @@ All checkboxes start unchecked unless explicitly verified above. Break grouped c
 - [ ] P23 follow-up: file read-back, secure structured logs/correlation IDs, UTC/rotation, central logging/alerts, confirmed root cause and missing-ID investigation, exception propagation, real orchestration and independent debugging.
 - [x] P24: Data Quality and Automated Testing — DE-318 to DE-327 guided exercises; required columns/type, null/blank, duplicate keys, business rules, count/ID reconciliation, assertions, pytest unit/integration/regression tests (7 passed), and local quality gate (6 source, 2 valid, 4 rejected, count matched, BLOCKED).
 - [ ] P24 follow-up: robust full-schema/type validation, strict counter types, missing keys, duplicate and quality-gate test cases, reason tracking, read-back, CI/CD integration and independent implementation.
-- [ ] P25: End-to-End Python ETL Project.
+- [x] P25: End-to-End Python ETL Project — guided local RetailOps360 capstone. CSV/JSON sources, transformation, validation, guarded many-to-one join, Parquet/CSV staging, count/key multiplicity/accepted-table reconciliation, logging, audit, failure propagation. 8 source orders, 3 valid, 5 rejected, 6000.0 accepted amount; staging completed, publishing gate BLOCKED. All 11 P24/P25 tests passed (4 capstone tests).
+- [ ] P25 follow-up: full typed schema/keys/decimal precision, rejected payload verification, malformed/empty and all-rejected inputs, duplicate master/invalid quantity tests, atomic/versioned publishing, failure recovery, secure logging, orchestration, Azure assets and independent implementation.
+
+**Module 03 checkpoint:** 25/25 planned guided topics complete. Detailed capability checkboxes and independent assessments remain open. P25 adds clean/blocked gate cases, missing-column failure, audit verification and local overwrite rerun testing; it does not close all P24 follow-ups. Next: Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2.
 
 **Production practice across the existing 12 modules**
 - P0: Daily SQL reconciliation, Python/API/file validation, Azure SQL, ADLS, ADF, PySpark, Delta, incremental loads, tests, access controls and incident recovery.
@@ -329,7 +332,7 @@ Core SQL learning pass: 37/37 grouped topics (F01–F22 and A01–A15), with sel
 
 Assessment: Round 1 15/20 (75%; initial pass mark 16/20 not met); targeted retest 7/10; mini retest 3/3. Round 2 AI-assisted query interpretation: Q1 3/4, Q2 3/4 (6/8 attempted); remaining questions and Round 3 deferred at learner request. Continue SQL practice in future projects. No full assessment pass or job-ready claim.
 
-Next checkpoint: Module 03 — End-to-End Python ETL Project. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
+Next checkpoint: Module 04 — Azure Fundamentals, Azure SQL, and ADLS Gen2. The original 12-module roadmap is retained. Prior local SQL history is preserved. Consolidated replay execution and final checks passed; individual output comparison remains pending.
 
 Replay: `sql/day06_advanced_sql.sql`. Broad feature inventory remains unchecked where not fully verified.
 <!-- END ADVANCED SQL EVIDENCE -->

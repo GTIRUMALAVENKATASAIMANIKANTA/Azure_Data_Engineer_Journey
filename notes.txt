@@ -6377,4 +6377,40 @@ Follow-ups: full schema/type validation before accessing fields, key
 nullability, strict integer counters, duplicate test cases, pass/fail
 gate tests, rejected-row reasons, CI integration and independent work.
 
-Next topic: P25 - End-to-End Python ETL Project.
+Next topic after P24: P25 - End-to-End Python ETL Project.
+
+
+MODULE 03 | P25 - End-to-End Python ETL Project
+RetailOps360 guided local capstone | 8 project steps
+Files: python/retail_etl.py, python/24_etl_project.py,
+       tests/test_retail_etl.py
+
+Created synthetic customers CSV (3) and orders JSON (8), extracted
+records and validated required column names. Cleaned customer names
+and cities; retained raw amounts/dates while converting numeric values
+and timestamps. Rejected invalid amount/date/quantity and all
+duplicate order-key rows. Used a left merge, many-to-one validation
+and indicator to find missing customer references. Output staging:
+accepted Snappy Parquet and rejected CSV; read both back.
+Final 8 source orders, 3 accepted (501, 502, 507), 5 rejected
+(503 invalid amount, 504 invalid date, 505 missing customer, both 506
+duplicate key); accepted amount 6000.0. Count, order ID multiplicity,
+and accepted table equality passed.
+Reusable run_pipeline coordinates the stages, logs messages, writes
+audit JSON and propagates actual execution failures. Mixed batch
+staging completed while the strict simulated publishing gate BLOCKED.
+Generated artifacts stay under ignored logs/p25_practice/.
+Final CLI ran once after replacing the earlier incremental runner.
+All 11 pytest tests passed locally (7 P24 + 4 P25): mixed-batch output
+and audit, clean gate pass, missing-column failure, local rerun.
+Fixed staging paths are overwritten; not transactional or atomic.
+Complete rejected-row comparison, typed constraints, exact precision,
+malformed/all-rejected inputs, robust failure recovery, secure logs,
+real cloud deployment and independent implementation remain pending.
+No real company data, Azure deployment or senior competence claimed.
+
+Module 03 guided learning: 25/25 planned topics completed.
+Advanced topics, skill assessments and independent work remain tracked.
+Continue SQL/Python revision via downstream practicals.
+
+Next module: Module 04 - Azure Fundamentals, Azure SQL, and ADLS Gen2.
